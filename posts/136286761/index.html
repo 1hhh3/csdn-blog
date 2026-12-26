@@ -1,0 +1,273 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>线程的介绍和pthread_create的使用 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 线程： 线程是轻量级 的进程。 进程：拥有独立的地址空间，拥有PCB,相当于独居 线程：有PCB,但没有独立的地址空间，多个线程共享进程空间，相当于合租 进程可以蜕变为线程 ps -Lf 进程id --&gt;可以查看此进程的线程 线程共享资源：  文件描述符表 每种信号的处理方式 当前工作目录 用户ID和组ID 内存地址空间  线程非共享资源：  线程id 栈 errno变量 信号屏蔽字">
+<meta property="og:type" content="article">
+<meta property="og:title" content="线程的介绍和pthread_create的使用">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/136286761/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 线程： 线程是轻量级 的进程。 进程：拥有独立的地址空间，拥有PCB,相当于独居 线程：有PCB,但没有独立的地址空间，多个线程共享进程空间，相当于合租 进程可以蜕变为线程 ps -Lf 进程id --&gt;可以查看此进程的线程 线程共享资源：  文件描述符表 每种信号的处理方式 当前工作目录 用户ID和组ID 内存地址空间  线程非共享资源：  线程id 栈 errno变量 信号屏蔽字">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-02-26T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.921Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "线程的介绍和pthread_create的使用",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/136286761/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-02-26T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.921Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/136286761/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '线程的介绍和pthread_create的使用',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">线程的介绍和pthread_create的使用</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">线程的介绍和pthread_create的使用</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-02-26T04:00:00.000Z" title="发表于 2024-02-26 12:00:00">2024-02-26</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.921Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/136286761">原文</a></p>
+<h2 id="线程：">线程：</h2>
+<p>线程是轻量级 的进程。</p>
+<p>进程：拥有独立的地址空间，拥有PCB,相当于独居</p>
+<p>线程：有PCB,但没有独立的地址空间，多个线程共享进程空间，相当于合租</p>
+<p>进程可以蜕变为线程</p>
+<p>ps -Lf 进程id --&gt;可以查看此进程的线程</p>
+<p>线程共享资源：</p>
+<ul>
+<li>文件描述符表</li>
+<li>每种信号的处理方式</li>
+<li>当前工作目录</li>
+<li>用户ID和组ID</li>
+<li>内存地址空间</li>
+</ul>
+<p>线程非共享资源：</p>
+<ul>
+<li>线程id</li>
+<li>栈</li>
+<li>errno变量</li>
+<li>信号屏蔽字</li>
+<li>调度优先级</li>
+</ul>
+<p>特点：</p>
+<ol>
+<li>系统分配资源的基本单位是：进程</li>
+<li>系统调度进程执行的最小单位是：线程</li>
+<li>多个子线程和主线程共享一个地址空间，只有一个相同的PID</li>
+<li>通过使用线程号来区分不同的线程</li>
+<li>除了栈空间的资源，其余资源都可以共享</li>
+<li>主线程和子线程谁先抢到cpu时间片谁先执行</li>
+</ol>
+<h2 id="pthread-create函数">pthread_create函数</h2>
+<p><strong>函数原型：int pthread_create(pthread_t *thread, const pthread_attr_t *attr,<br>
+                          void *(*start_routine) (void *), void *arg);</strong></p>
+<p>返回值：</p>
+<ul>
+<li>成功返回0；</li>
+<li>失败返回错误号；</li>
+</ul>
+<p>函数参数：</p>
+<ul>
+<li>pthread_:传出参数，保存线程id</li>
+<li>attr:通常设为NULL</li>
+<li>star_routine:函数指针</li>
+<li>arg:线程主函数执行期间所使用的参数</li>
+</ul>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;sys/types.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;pthread.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">void</span> *<span class="title">mythread</span><span class="params">(<span class="type">void</span>*arg)</span><span class="comment">//子线程执行函数</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;child thread,pid==[%d],id==[%ld]\n&quot;</span>,<span class="built_in">getpid</span>(),<span class="built_in">pthread_self</span>());</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="comment">//int pthread_create(pthread_t *thread, const pthread_attr_t *attr,</span></span><br><span class="line">	<span class="comment">// void *(*start_routine) (void *), void *arg);</span></span><br><span class="line">	<span class="type">pthread_t</span> thread;</span><br><span class="line">	<span class="type">int</span> ret=<span class="built_in">pthread_create</span>(&amp;thread,<span class="literal">NULL</span>,mythread,<span class="literal">NULL</span>);</span><br><span class="line">	<span class="keyword">if</span>(ret!=<span class="number">0</span>)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="built_in">printf</span>(<span class="string">&quot;pthread_create error:[%s]\n&quot;</span>,<span class="built_in">strerror</span>(ret));</span><br><span class="line">		<span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;father thread,pid==[%d],id==[%ld]\n&quot;</span>,<span class="built_in">getpid</span>(),<span class="built_in">pthread_self</span>());</span><br><span class="line">	<span class="built_in">sleep</span>(<span class="number">1</span>);防止主线程已经结束，进程退出，而子线程还没有执行</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>结果：<br>
+<img src="/csdn-blog/media/csdn/9b49fae70b6571bb3a0b5bda.png" alt=""></p>
+<p>传递参数的使用：</p>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;sys/types.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;pthread.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">void</span> *<span class="title">mythread</span><span class="params">(<span class="type">void</span>*arg)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> *n=(<span class="type">int</span> *)arg;<span class="comment">//强转类型</span></span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;[%d]\n&quot;</span>,*n);</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;child thread,pid==[%d],id==[%ld]\n&quot;</span>,<span class="built_in">getpid</span>(),<span class="built_in">pthread_self</span>());</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="comment">//int pthread_create(pthread_t *thread, const pthread_attr_t *attr,</span></span><br><span class="line">	<span class="comment">// void *(*start_routine) (void *), void *arg);</span></span><br><span class="line">	<span class="type">int</span> n=<span class="number">9</span>;</span><br><span class="line">	<span class="type">pthread_t</span> thread;</span><br><span class="line">	<span class="type">int</span> ret=<span class="built_in">pthread_create</span>(&amp;thread,<span class="literal">NULL</span>,mythread,&amp;n);</span><br><span class="line">	<span class="keyword">if</span>(ret!=<span class="number">0</span>)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="built_in">printf</span>(<span class="string">&quot;pthread_create error:[%s]\n&quot;</span>,<span class="built_in">strerror</span>(ret));</span><br><span class="line">		<span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;father thread,pid==[%d],id==[%ld]\n&quot;</span>,<span class="built_in">getpid</span>(),<span class="built_in">pthread_self</span>());</span><br><span class="line">	<span class="built_in">sleep</span>(<span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/ae759ee3c1868eab2e9390de.png" alt=""></p>
+<p>循环创建五个子线程，并让每个子线程知道自己是第几个线程</p>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;sys/types.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;pthread.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">void</span> *<span class="title">mythread</span><span class="params">(<span class="type">void</span>*arg)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> i=*(<span class="type">int</span> *)arg;<span class="comment">//强转类型</span></span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;[%d]child thread,pid==[%d],id==[%ld]\n&quot;</span>,i,<span class="built_in">getpid</span>(),<span class="built_in">pthread_self</span>());</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="comment">//int pthread_create(pthread_t *thread, const pthread_attr_t *attr,</span></span><br><span class="line"> </span><br><span class="line">	<span class="type">int</span> i=<span class="number">0</span>;	<span class="comment">// void *(*start_routine) (void *), void *arg);</span></span><br><span class="line">	<span class="type">pthread_t</span> thread[<span class="number">5</span>];</span><br><span class="line">	<span class="keyword">for</span>(i=<span class="number">0</span>;i&lt;<span class="number">5</span>;i++)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="type">int</span> ret=<span class="built_in">pthread_create</span>(&amp;thread[i],<span class="literal">NULL</span>,mythread,&amp;i);</span><br><span class="line">		<span class="keyword">if</span>(ret!=<span class="number">0</span>)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="built_in">printf</span>(<span class="string">&quot;pthread_create error:[%s]\n&quot;</span>,<span class="built_in">strerror</span>(ret));</span><br><span class="line">			<span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">		&#125;</span><br><span class="line"> </span><br><span class="line">	&#125;</span><br><span class="line">	<span class="comment">//	printf(&quot;father thread,pid==[%d],id==[%ld]\n&quot;,getpid(),pthread_self());</span></span><br><span class="line">	<span class="built_in">sleep</span>(<span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>这样子每个子线程都是打印出第5个。</p>
+<p><strong>原因：由于i的内存空间只有一块，这块空间由五个子线程共享，而主线程在一个cpu时间片内就可以把五个子线程创建出来，退出循环此时i==5，所以都打印出5.。</strong></p>
+<p><strong>解决方法一：每创建一个子线程，sleep(1)一下,让当前此子线程直接获得cpu时间片</strong></p>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;sys/types.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;pthread.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">void</span> *<span class="title">mythread</span><span class="params">(<span class="type">void</span>*arg)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> i=*(<span class="type">int</span> *)arg;<span class="comment">//强转类型</span></span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;[%d]child thread,pid==[%d],id==[%ld]\n&quot;</span>,i,<span class="built_in">getpid</span>(),<span class="built_in">pthread_self</span>());</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="comment">//int pthread_create(pthread_t *thread, const pthread_attr_t *attr,</span></span><br><span class="line"> </span><br><span class="line">	<span class="type">int</span> i=<span class="number">0</span>;	<span class="comment">// void *(*start_routine) (void *), void *arg);</span></span><br><span class="line">	<span class="type">pthread_t</span> thread[<span class="number">5</span>];</span><br><span class="line">	<span class="keyword">for</span>(i=<span class="number">0</span>;i&lt;<span class="number">5</span>;i++)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="type">int</span> ret=<span class="built_in">pthread_create</span>(&amp;thread[i],<span class="literal">NULL</span>,mythread,&amp;i);</span><br><span class="line">		<span class="keyword">if</span>(ret!=<span class="number">0</span>)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="built_in">printf</span>(<span class="string">&quot;pthread_create error:[%s]\n&quot;</span>,<span class="built_in">strerror</span>(ret));</span><br><span class="line">			<span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">		&#125;</span><br><span class="line">sleep（<span class="number">1</span>）；</span><br><span class="line"> </span><br><span class="line">	&#125;</span><br><span class="line">	<span class="comment">//	printf(&quot;father thread,pid==[%d],id==[%ld]\n&quot;,getpid(),pthread_self());</span></span><br><span class="line">	<span class="built_in">sleep</span>(<span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/555e69e2e36879d11d636fb9.png" alt=""></p>
+<p>解决方法二：创建数组 存放不同的i值，让每个子线程不是共享同一个空间，这样一来子线程的顺序就会变了，谁先获得cpu时间片谁先执行。</p>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;sys/types.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;pthread.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">void</span> *<span class="title">mythread</span><span class="params">(<span class="type">void</span>*arg)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="type">int</span> i=*(<span class="type">int</span> *)arg;<span class="comment">//强转类型</span></span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;[%d]child thread,pid==[%d],id==[%ld]\n&quot;</span>,i,<span class="built_in">getpid</span>(),<span class="built_in">pthread_self</span>());</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="comment">//int pthread_create(pthread_t *thread, const pthread_attr_t *attr,</span></span><br><span class="line"> </span><br><span class="line">	<span class="type">int</span> i=<span class="number">0</span>;	<span class="comment">// void *(*start_routine) (void *), void *arg);</span></span><br><span class="line">	<span class="type">int</span> arr[<span class="number">5</span>];</span><br><span class="line">	<span class="type">pthread_t</span> thread[<span class="number">5</span>];</span><br><span class="line">	<span class="keyword">for</span>(i=<span class="number">0</span>;i&lt;<span class="number">5</span>;i++)</span><br><span class="line">	&#123;</span><br><span class="line">		arr[i]=i;</span><br><span class="line">		<span class="type">int</span> ret=<span class="built_in">pthread_create</span>(&amp;thread[i],<span class="literal">NULL</span>,mythread,&amp;arr[i]);</span><br><span class="line">		<span class="keyword">if</span>(ret!=<span class="number">0</span>)</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="built_in">printf</span>(<span class="string">&quot;pthread_create error:[%s]\n&quot;</span>,<span class="built_in">strerror</span>(ret));</span><br><span class="line">			<span class="keyword">return</span> <span class="number">-1</span>;</span><br><span class="line">		&#125;</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="comment">//	printf(&quot;father thread,pid==[%d],id==[%ld]\n&quot;,getpid(),pthread_self());</span></span><br><span class="line">	<span class="built_in">sleep</span>(<span class="number">1</span>);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/fcfdca2655976414c3ef9a60.png" alt=""></p>
+<p>这里子线程共享了栈里的内容，因为这是在主线程里创建的栈，等到主线程结束时才会释放，所以不同子线程可以共享主线程创建的栈（主线程没结束），不同子线程创建的栈不可以共享。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/136328546/" title="Linux中如何在创建子线程的时候设置为分离属性"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Linux中如何在创建子线程的时候设置为分离属性</div></div><div class="info-2"><div class="info-item-1">原文 123456789101112131415161718192021222324252627282930313233343536373839#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;sys/types.h&gt;#include&lt;unistd.h&gt;#include &lt;pthread.h&gt;void *mythread(void *arg)&#123;	printf(&quot;id==[%ld]\n&quot;,pthread_self());&#125;int main()&#123;//定义pthread_attr_t类型的变量	pthread_attr_t attr;//初始化attr变量	pthread_attr_init(&amp;attr);//设置attr为分离属性	pthread_attr_setdetachstate(&amp;attr,PTHREAD_CREATE_DETACHED);	//int pthread...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136112141/" title="Linux中alarm/setitimer函数（信号函数）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Linux中alarm/setitimer函数（信号函数）</div></div><div class="info-2"><div class="info-item-1">原文 alarm函数  函数原型： unsigned int alarm(unsigned int seconds);  函数描述：设置定时器 （闹钟）。在指定seconds后，内核会给当前进程发送 14）SIGALRM信号。进程收到该信号，默认动作终止。每个进程都有且唯一的一个定时器。 函数返回值：返回0或者剩余的秒数，无失败。 123alarm() returns the number of seconds remaining  until  any  previously       scheduled alarm was due to be delivered, or zero if there was no previ‐       ously scheduled alarm.  alarm（5）-----------sleep(2)----------&gt;alarm(5)-&gt;接下来还是5秒后产生SIGALRM信号 return 0;                                               return 3(之前的定时器还差...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/136436743/" title="socketAPI函数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-04</div><div class="info-item-2">socketAPI函数</div></div><div class="info-2"><div class="info-item-1">原文 int socket (int domain, int type, int protocol); 函数说明：创建socket 函数说明： domain:协议 版本，一般用AF_INET 123456789101112131415161718Name         Purpose                                    Man page      AF_UNIX      Local communication                        unix(7)      AF_LOCAL     Synonym for AF_UNIX      AF_INET      IPv4 Internet protocols                    ip(7)      AF_AX25      Amateur radio AX.25 protocol               ax25(4)      AF_IPX       IPX - Novell protocols      AF_APPLETALK AppleTa...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/140617427/" title="SpringMVC入门"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-07-25</div><div class="info-item-2">SpringMVC入门</div></div><div class="info-2"><div class="info-item-1">原文 目录 SpringMVC概述 SpringMVC快速入门 第一步：创建Maven工程，并导入相关的依赖 第二步：创建控制器类 第三步：初始化SpringMVC环境 第四步：创建Tomcat的Servlet容器配置类 第五步：导入tomcat插件，并设置war方式打包 第六步：启动 测试 注意：需要在main目录下面新建一个webapp目录 请求路径优化 指定请求方法 请求参数处理 六种常规类型 第一种：普通请求参数 第二种：pojo类型请求参数 第三种：数组类型请求参数 第四种：List集合类型 第五种：map集合类型 日期请求参数传递 文件类型参数传递 1.先导入依赖 2.编写文件解析器，并交给SringMVC管理（第三方bean）使用注解@Bean JSON类型参数传递 第一步：导入解析json对象的依赖 第二步：让SpringMVC开启辅助功能，如日期类型转换，json类型转换 第三步：编写Controller类，并使用注解@RequestBody，一个方法只能使用一次(解析前端传来的json对象) ​编辑 数组类型的pojo类型 处理中文请求乱码问题 1.GET请求...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141871419/" title="项目技巧三"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-05</div><div class="info-item-2">项目技巧三</div></div><div class="info-2"><div class="info-item-1">原文 目录 我们现在要实现一个接口功能 1.我们先书写sql语句 2.编写接口 3.书写业务逻辑 4.书写mapper 结果： 缺点：没有根据涨跌幅区间的大小来排序 1.yml文件 2.在value object包下映射这个yml文件 3.开启这个配置类进行映射，并把它交给spring管理 4.修改后的业务逻辑 5.新的结果 6.第二种业务逻辑，使用lambda表达式 实现第二个接口：获取一段时间内，特定的股票每天的最大交易点的信息数据 1.返回的数据格式 2.domain类 3.sql语句分析 4.接口编写 5.业务逻辑 7.mapperXml文件 结果 把复杂的sql语句分步 1.mapper 2.mapperXml文件 3.业务逻辑  我们现在要实现一个接口功能 查询当前时间下股票的涨跌幅度区间统计功能  如果当前日期不在有效时间内，则以最近的一个股票交易时间作为查询点 股票涨跌幅区间定义: &quot;&lt;-7%&quot; 、 &quot;-7~-5%&quot;、 &quot;-5~-3%&quot; 、 &quot;-3~0%&quot; 、&quot;0~3%...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/144160760/" title="项目二技巧一"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-30</div><div class="info-item-2">项目二技巧一</div></div><div class="info-2"><div class="info-item-1">原文 目录 nginx实现根据域名来访问不同的ip端口 配置Maven私服 快照版和发布版的区别 快照版本（Snapshot） 发布版本（Release） 导入发布版的父工程 理清楚授权规则 一.首先浏览器发送/manager/**路径请求 第二步：构造了TokenGatewayFilter方法，并把myConfig对象和当前过滤器对象作为参数传入 第三步：执行了filter方法并校验是否为放行path 第四步：执行AuthFilter的check方法，检验票据的合法性 第五步：执行AuthFilter的auth方法，进行鉴权 第六步：放行 完整的TokenGateWayFilter类 权限管家的api使用  nginx实现根据域名来访问不同的ip端口 nginx.conf配置文件的内容 在server_name中书写域名的名字，只要访问域名的根路径就会把请求反向代理到 proxy_pass http://127.0.0.1:10880 ip端口上   proxy_set_header Host $host;：这行配置设置了代理请求的Host头部，将其设置为原始请求中的Host头...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142899763/" title="Gateway"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-09</div><div class="info-item-2">Gateway</div></div><div class="info-2"><div class="info-item-1">原文 目录 Gateway服务网关 为什么需要网关 gateway快速入门 第一步：创建工程gateway,并导入网关依赖和nacos客户端依赖 第二步：在application.yml配置文件下编写连接nacos的配置，并写gateway网关路由配置 第三步：测试 网关路由的流程图 总结： Gateway断言工厂 GateWay过滤器工厂 ​编辑 路由过滤器的种类 请求头过滤器 默认过滤器（对所有的微服务请求都生效） 总结 全局过滤器 全局过滤器作用 自定义全局过滤器 测试 过滤器执行顺序 使用gateway解决前端和后端跨域问题 使用过滤器跳过路径前缀  Gateway服务网关 Spring Cloud Gateway 是 Spring Cloud 的一个全新项目，该项目是基于 Spring 5.0，Spring Boot 2.0 和 Project Reactor 等响应式编程和事件流技术开发的网关，它旨在为微服务架构提供一种简单有效的统一的 API 路由管理方式。 为什么需要网关 Gateway网关是我们服务的守门神，所有微服务的统一入口。 网关的核心功能特性：  请求路...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136654185/" title="Linux线程池的创建（超详细解析）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-12</div><div class="info-item-2">Linux线程池的创建（超详细解析）</div></div><div class="info-2"><div class="info-item-1">原文 线程池： 若干个线程组合在一起形成线程池； 为什么需要线程池： 多线程 版本服务器一个客户端就需要创建一个线程，如果客户端太多，明显不太合适； 创建思路：我们需要一个线程池结构体 ，然后这个结构体里面包含任务池，这个线程池结构体是全局变量，需要使用互斥锁，当子线程执行回调函数时，把该线程池作为参数传入，然后子线程可以从线程池结构体里面的任务池取出主线程创建的任务。我们也要使用条件变量，当任务池为空时，子线程阻塞等待，当任务池满时，主线程阻塞等待。 这是我们创建的线程池结构体： 123456789101112131415161718192021typedef struct _poolTask&#123;	int tasknum;//该任务的任务编号	void *arg;//任务回调函数的参数	void (*task_func)(void *arg);//任务回调函数&#125;PoolTask;typedef struct _ThreadPool&#123;	int max_job_num;//最大任务量	int job_num;//实际任务量	PoolTask *tasks...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BA%BF%E7%A8%8B%EF%BC%9A"><span class="toc-text">线程：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#pthread-create%E5%87%BD%E6%95%B0"><span class="toc-text">pthread_create函数</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

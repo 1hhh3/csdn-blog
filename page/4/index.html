@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>落落落的技术博客 - Java 后端、Linux 与 AI 的学习记录</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="落落落sss 的 CSDN 文章归档">
+<meta property="og:type" content="website">
+<meta property="og:title" content="落落落的技术博客">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/page/4/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="落落落sss 的 CSDN 文章归档">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:author" content="落落落sss">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json"></script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/page/4/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '落落落的技术博客',
+  isHighlightShrink: false,
+  isToc: false,
+  pageType: 'home'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background: linear-gradient(125deg, #153a38 0%, #075b53 62%, #0c6d68 100%);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">落落落的技术博客</h1><div id="site-subtitle"><span id="subtitle"></span></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143633664/" title="线程隔离和熔断降级并配置对应的服务降级">线程隔离和熔断降级并配置对应的服务降级</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-11-09T04:00:00.000Z" title="发表于 2024-11-09 12:00:00">2024-11-09</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 隔离和降级 FeignClient整合Sentinel 通过Feign设置服务降级 1.创建类实现FallbackFactory接口，并让这个类和使用@FeignClient的接口类绑定 2.让order-service服务的feign开启sentinel 3.测试，只开启order-service服务，而不开启user-order服务 总结： 线程隔离 线程隔离的实现方式 sentinel的线程隔离 1）配置隔离规则 2）jemter测试 总结 熔断降级 慢调用 ​编辑 异常比例、异常数 授权规则 基本规则 如何获取origin 案例：我们需要只能从gateway网关才能访问资源接口 1.在order-service服务中编写类实现RequestOriginParser接口 2.gateway添加origin请求头 3.在sentinel中设置授权规则 4.结果 自定义异常结果 异常类型 自定义异常处理类实现BlockExceptionHandler接口 总结：  隔离和降级 虽然限流可以尽量避免因高并发而引起的服务故障，但服务还是会因为某些原因(服务自己出现问题)...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143492217/" title="Sentinel通过限流对微服务进行保护">Sentinel通过限流对微服务进行保护</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-11-08T04:00:00.000Z" title="发表于 2024-11-08 12:00:00">2024-11-08</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="content">原文 目录 雪崩问题 解决雪崩问题的方法： 我们使用sentinel组件实现微服务的保护 一：下载sentinel 二.启动sentinel 三.访问：localhost:8080 默认的账号和密码都是sentinel 微服务整合sentinel 一.导入sentinel依赖 二.在application.yml配置文件中编写配置sentinel控制台的地址 第三步：启动微服务项目，并访问微服务的某一个接口 Sentinel设置流控 使用jmeter工具测试接口 jmeter介绍 jmeter安装 启动 ​编辑 使用 测试计划添加线程组 添加http请求行为​编辑 ​编辑 添加响应结果监听器 启动线程组 查看结果树，有一个成功，因为设置了sentinel流控设置了一秒只能访问一次这个接口 查看聚合报告 ​编辑 流控模式 直接模式 关联模式 链路模式 总结： 流控效果 warm up 排队等待 热点参数限流 1.给接口使用@SentinelResource注解，标记为资源 2.配置热点参数限流规则​编辑  雪崩问题 微服务调用链路中的某一个服务故障，引起整个链路中所有微服务都不可用...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143273395/" title="实现mysql和es的数据同步以及es的集群">实现mysql和es的数据同步以及es的集群</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-27T04:00:00.000Z" title="发表于 2024-10-27 12:00:00">2024-10-27</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 我们需要实现mysql与es索引库的数据同步 第一种：同步调用 第二种：异步通知 第三种：监听binlog 总结 使用mq消息队列完成消息同步 第一步：创建hotel管理工程，然后导入mq依赖 第二步：编写rabbitmq配置类 第三步：编写mq的主题交换机和消息队列的配置类 第四步：给controller接口添加发送消息的代码 第五步：启动测试 第六步：在hotel子工程也导入amqp依赖和在application.yml文件中编写配置 第七步：启动子工程，可以发现delete的消息队列的消息被消费 es集群 如何解决海量数据的存储问题： 如何解决单节点故障导致这个节点的数据丢失问题 如何搭建es集群 集群脑裂问题 集群职责划分 脑裂问题 解决脑裂的方法是 小结 集群分布式存储 创建集群分片 分片存储测试 分片存储原理 集群分布式查询 集群故障转移  我们需要实现mysql与es索引库的数据同步 我们可以有三种方式  同步调用 异步通知 监听binlog  第一种：同步调用  基本步骤如下：  hotel-demo对外提供接口，用来修改elasticsearch中的...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143258304/" title="es实现自动补全">es实现自动补全</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-26T04:00:00.000Z" title="发表于 2024-10-26 12:00:00">2024-10-26</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 自动补全 拼音分词器 安装拼音分词器 第一步：下载zip包，并解压缩 第二步：去docker找到es-plugins数据卷挂载的位置，并进入这个目录 第三步：把拼音分词器的安装包拖到这个目录下 第四步：重启es 第五步：测试拼音分词器 自定义分词器 如何自定义分词器呢 ​编辑 声明自定义分词器的语法如下： 测试自定义的分词器 总结： 自动补全查询 实现酒店搜索框自动补全 修改酒店索引库的映射结构 修改HotelDoc实体类 批量插入数据到es的hotel库中 自动补全查询的JavaAPI 实现搜索框自动补全 controller service 结果 分析  自动补全 当用户在搜索框输入字符时，我们应该提示出与该字符有关的搜索项，如图：  这种根据用户输入的字母，提示完整词条的功能，就是自动补全了。 因为需要根据拼音字母来推断，因此要用到拼音分词功能。 拼音 分词器 要实现根据字母做补全，就必须对文档按照拼音分词。在 GitHub 上恰好有elasticsearch的拼音分词插件。地址：GitHub - infinilabs/analysis-pinyin: 🛵 T...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143218562/" title="es实现桶聚合">es实现桶聚合</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-25T04:00:00.000Z" title="发表于 2024-10-25 12:00:00">2024-10-25</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 聚合 聚合的分类 DSL实现桶聚合 dsl语句 结果 聚合结果排序 限定聚合范围 总结 聚合必须的三要素： 聚合可配置的属性 DSL实现metric聚合 例如：我们需要获取每个品牌的用户评分的min,max,avg等值 只求socre的max 利用RestHighLevelClient实现聚合 业务需求 dsl语句 java代码 结果 ​编辑  聚合 聚合是根据查询后的结果来聚合的，如果没有写query查询条件，就是对索引库的所有文档进行聚合 聚合的分类 聚合（aggregations）可以实现对文档数据的统计，分析，运算。聚合常见的有三类： 1.桶(Bucket)聚合：用来对文档进行分组，相当于mysql的group by  TermAggregation:按照文档字段值进行分组，注意：这个文档字段不可分词 Date Histogram:按照日期阶梯分组，例如一周为一组，或者一个月为一组  2.度量(Metric)聚合：用来计算一些值，比如：最大值，最小值，平均值 3.管道（pipeline）聚合：其他聚合的结果为基础做聚合 参与聚合的字段类型必须是：  keywo...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143195154/" title="项目集成es">项目集成es</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-24T04:00:00.000Z" title="发表于 2024-10-24 12:00:00">2024-10-24</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 1024程序员节 | 征文  目录 旅游案例采用es搜索数据 酒店搜索和分页 前端发送请求接口 定义实体类 编写contoller接口 服务实现类 酒店结果过滤 传递的参数 修改实体类 修改服务方法 我周边的酒店 修改前端请求封装类 修改hotel实体类，增加location属性 修改服务方法 酒店竞价排名 1.给HotelDoc类添加isAD字段，Boolean类型 2. 挑选几个酒店，给它的文档数据添加isAD字段，值为true 3.修改方法，添加function score功能，给isAD值为true的酒店增加权重 酒店实现价格升序，评分降序排名 酒店查询实现查询关键字高亮显示 酒店竞价排名使用特定字段进行计算算法算分，而不是使用默认的直接权重(weight赋值) 给es索引库添加value字段 给有isAD为true的文档的value值赋值 文档实体类添加value成员变量 修改组装查询的方法 dsl语句  旅游案例采用es搜索数据 我通过旅游的案例来实战演练下之前学习的知识。 我们实现四部分功能：  酒店搜索和分页 酒店结果过滤 我周边的酒店 酒店竞价排名  酒店...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/142706906/" title="MybatisPlus">MybatisPlus</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-23T04:00:00.000Z" title="发表于 2024-10-23 12:00:00">2024-10-23</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 MybatisPlus概述 MybatisPlus特性 MP快速入门 第一步：数据库准备 第二步:导入依赖 第三步：编写实体类 第四步：编写mapper接口 第五步：测试 MP实现增删查改功能 插入功能 主键属性使用的注解@TableId 主键生成策略 普通列注解-@TableField 1.成员变量名和数据库字段名名字不一样，且不符合驼峰映射时 2.类的成员变量不需要进行映射，即没有匹配的数据库字段名 删除功能 修改功能 查询功能 MP实现分页查询 QueryWrapper实现基础查询 QueryWrapper常用API 基础查询实现 OR查询 QueryWrapper模糊查询like 模糊查询常用方法 QueryWrapper排序查询 核心方法 QueryWrapper限定字段查询 QueryWrapper实现分页条件查询 LambdaQueryWrapper查询 使用QueryWrapper开发存在的问题 LambdaQueryWrapper实现条件删除和更新操作 自定义接口 MP实现Service封装 实现流程 快速使用 一.自定义一个接口继承IService...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143129326/" title="RestHighLevelClient操作es查询文档">RestHighLevelClient操作es查询文档</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-21T04:00:00.000Z" title="发表于 2024-10-21 12:00:00">2024-10-21</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 利用RestHighLevelClient客户端操作es查询文档 查询match_all dsl语句： ​编辑 java代码 小结 match字段全文检索查询 dsl语句 java代码 multi_match多字段全文检索查询 dsl语句 java代码 term精确查询 dsl语句 java代码 range范围查询 dsl语句 java代码 bool查询 dsl语句 java代码 算分查询 dsl语句 java代码 排序和分页 dsl语句 java代码 高亮显示 dsl语句 ​编辑 java代码  利用RestHighLevelClient客户端操作es查询文档 查询match_all dsl语句：   java代码   第一步，创建SearchRequest对象，指定索引库名   第二步，利用request.source()构建DSL，DSL中可以包含查询、分页、排序、高亮等  query()：代表查询条件，利用QueryBuilders.matchAllQuery()构建一个match_all查询的DSL    第三步，利用client.search()发送请求，...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143084034/" title="es的DSL查询语句">es的DSL查询语句</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-20T04:00:00.000Z" title="发表于 2024-10-20 12:00:00">2024-10-20</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 DSL查询文档 DSL查询分类 全文检索查询 全文检索查询的基本流程 基本语法 match查询例子 multi_match查询例子 总结 精确查询 基本语法 term查询例子 ​编辑 range查询例子 总结 地理坐标查询 矩形范围查询 地理半径查询 复合查询 function_score算分查询例子 function_score算分查询流程 示例 小结 bool查询例子 语法 示例 小结 搜索结果处理 排序 普通字段排序 ​编辑 地理坐标排序 分页 深度分页问题 小结 高亮 总结  DSL查询文档 elasticsearch的查询依然是基于JSON风格的DSL来实现的。 DSL查询分类 Elasticsearch提供了基于JSON的DSL（Domain Specific Language）来定义查询。常见的查询类型包括：   查询所有：查询出所有数据，一般测试用。例如：match_all   全文检索（full text）查询：利用分词器对用户输入内容分词，然后去倒排索引库中匹配。例如：  match_query multi_match_query    精确查询：...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/143022887/" title="es索引库操作和使用RestHignLevelClient客户端操作es">es索引库操作和使用RestHignLevelClient客户端操作es</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2024-10-17T04:00:00.000Z" title="发表于 2024-10-17 12:00:00">2024-10-17</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 es索引库操作 mapping映射操作 索引库的CURD操作 1.创建索引库和映射 ​编辑 2.查询索引库 3.删除索引库 4.修改索引库 5.总结 文档的CURD操作 1.新增文档 2.查询文档 3.删除文档 4.修改文档 全量修改 增量修改 5.总结 RestAPI 使用API例子 需要的数据库表结构 分析这个数据表的结构，然后构建索引库和mapping 索引库结构说明： 初始化RestClient 1.导入es的RestHighLevelClient依赖： 2.因为SpringBoot默认的ES版本是7.6.2，所以我们需要覆盖默认的ES版本，换成自己的es版本： 3.初始化RestHighLevelClient，即维护一个bean到IoC容器 使用RestHighLevelClient构建索引库及其mapping 1.构建json数据常量 2.创建索引库 3.测试是否构建成功 使用RestHighLevelClient查询索引库和删除索引库 总结 RestClient操作文档 新增文档 构建索引库实体类 因此，我们需要定义一个新的类型，与索引库结构吻合： 新增...</div></div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/csdn-blog/page/3/#content-inner"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/csdn-blog/">1</a><span class="space">&hellip;</span><a class="page-number" href="/csdn-blog/page/3/#content-inner">3</a><span class="page-number current">4</span><a class="page-number" href="/csdn-blog/page/5/#content-inner">5</a><span class="space">&hellip;</span><a class="page-number" href="/csdn-blog/page/19/#content-inner">19</a><a class="extend next" rel="next" href="/csdn-blog/page/5/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
+          <ul class="card-category-list" id="aside-cat-list">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/AI/"><span class="card-category-list-name">AI</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/Java/"><span class="card-category-list-name">Java</span><span class="card-category-list-count">31</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/"><span class="card-category-list-name">Linux 与网络编程</span><span class="card-category-list-count">56</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/"><span class="card-category-list-name">后端工程</span><span class="card-category-list-count">26</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/"><span class="card-category-list-name">数据库与缓存</span><span class="card-category-list-count">32</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/"><span class="card-category-list-name">编程与工具</span><span class="card-category-list-count">35</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/csdn-blog/tags/CSDN/" style="font-size: 1.1em; color: #999">CSDN</a></div></div><div class="card-widget card-archives">
+    <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span><a class="card-more-btn" href="/csdn-blog/archives/"
+            title="查看更多">
+            <i class="fas fa-angle-right"></i>
+          </a></div>
+  
+    <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2026/03/">
+            <span class="card-archive-list-date">
+              三月 2026
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2025/12/">
+            <span class="card-archive-list-date">
+              十二月 2025
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2025/08/">
+            <span class="card-archive-list-date">
+              八月 2025
+            </span>
+            <span class="card-archive-list-count">1</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2025/03/">
+            <span class="card-archive-list-date">
+              三月 2025
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2025/02/">
+            <span class="card-archive-list-date">
+              二月 2025
+            </span>
+            <span class="card-archive-list-count">13</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2024/12/">
+            <span class="card-archive-list-date">
+              十二月 2024
+            </span>
+            <span class="card-archive-list-count">2</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2024/11/">
+            <span class="card-archive-list-date">
+              十一月 2024
+            </span>
+            <span class="card-archive-list-count">10</span>
+          </a>
+        </li>
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2024/10/">
+            <span class="card-archive-list-date">
+              十月 2024
+            </span>
+            <span class="card-archive-list-count">14</span>
+          </a>
+        </li>
+      
+    </ul>
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">182</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-26T02:07:24.567Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>window.typedJSFn = {
+  _seq: 0,
+  init: str => {
+    window.typed = new Typed('#subtitle', Object.assign({
+      strings: str,
+      startDelay: 300,
+      typeSpeed: 150,
+      loop: true,
+      backSpeed: 50,
+    }, null))
+  },
+  run: subtitleType => {
+    const seq = ++window.typedJSFn._seq
+    const invoke = () => {
+      if (seq === window.typedJSFn._seq) subtitleType()
+    }
+
+    if (false) {
+      if (typeof Typed === 'function') invoke()
+      else btf.getScript('https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.min.js').then(invoke)
+    } else {
+      invoke()
+    }
+  },
+  fetchSubtitle: (fetcher, parser) => {
+    const seq = window.typedJSFn._seq
+    Promise.resolve()
+      .then(fetcher)
+      .then(parser)
+      .then(({ content, extra = [] }) => {
+        if (seq !== window.typedJSFn._seq) return
+        typedJSFn.processSubtitle(content, extra)
+      })
+      .catch(err => {
+        if (seq !== window.typedJSFn._seq) return
+        console.error('Failed to get the subtitle API:', err)
+        typedJSFn.processSubtitle(["Java 后端、Linux 与 AI 的学习记录"])
+      })
+  },
+  processSubtitle: (content, extraContents = []) => {
+    if (false) {
+      const sub = ["Java 后端、Linux 与 AI 的学习记录"].slice()
+
+      if (extraContents.length > 0) {
+        sub.unshift(...extraContents)
+      }
+
+      if (typeof content === 'string') {
+        sub.unshift(content)
+      } else if (Array.isArray(content)) {
+        sub.unshift(...content)
+      }
+
+      sub.length > 0 && typedJSFn.init(sub)
+    } else {
+      document.getElementById('subtitle').textContent = typeof content === 'string' ? content :
+        (Array.isArray(content) && content.length > 0 ? content[0] : '')
+    }
+  }
+}
+btf.addGlobalFn('pjaxSendOnce', () => {
+  window.typedJSFn._seq++
+  typed && typed.destroy()
+  window.typed = null
+}, 'typedDestroy')
+</script><script>function subtitleType () {
+  typedJSFn.processSubtitle(["Java 后端、Linux 与 AI 的学习记录"])
+}
+typedJSFn.run(subtitleType)</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

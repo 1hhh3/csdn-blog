@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>swagger,Knife4j和Yapi | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 目录 swagger swagger的作用 swagger的使用 一.导入依赖 二.创建swagger配置类，交给SpringIoC容器管理 三.使用swagger依赖的注解来给接口层(controller)的各种方法进行注释 @Api @ApiOperation @ ApiImplicitParam @ApiModel @ApiModelProperty 四：访问ui页面 Knife4j">
+<meta property="og:type" content="article">
+<meta property="og:title" content="swagger,Knife4j和Yapi">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/141571789/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 目录 swagger swagger的作用 swagger的使用 一.导入依赖 二.创建swagger配置类，交给SpringIoC容器管理 三.使用swagger依赖的注解来给接口层(controller)的各种方法进行注释 @Api @ApiOperation @ ApiImplicitParam @ApiModel @ApiModelProperty 四：访问ui页面 Knife4j">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-08-26T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.924Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "swagger,Knife4j和Yapi",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/141571789/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-08-26T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.924Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/141571789/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'swagger,Knife4j和Yapi',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">swagger,Knife4j和Yapi</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">swagger,Knife4j和Yapi</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-08-26T04:00:00.000Z" title="发表于 2024-08-26 12:00:00">2024-08-26</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.924Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789">原文</a></p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#swagger">swagger</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#swagger%E7%9A%84%E4%BD%9C%E7%94%A8">swagger的作用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#swagger%E7%9A%84%E4%BD%BF%E7%94%A8">swagger的使用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%B8%80.%E5%AF%BC%E5%85%A5%E4%BE%9D%E8%B5%96">一.导入依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%BA%8C.%E5%88%9B%E5%BB%BAswagger%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%8C%E4%BA%A4%E7%BB%99SpringIoC%E5%AE%B9%E5%99%A8%E7%AE%A1%E7%90%86">二.创建swagger配置类，交给SpringIoC容器管理</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%B8%89.%E4%BD%BF%E7%94%A8swagger%E4%BE%9D%E8%B5%96%E7%9A%84%E6%B3%A8%E8%A7%A3%E6%9D%A5%E7%BB%99%E6%8E%A5%E5%8F%A3%E5%B1%82%28controller%29%E7%9A%84%E5%90%84%E7%A7%8D%E6%96%B9%E6%B3%95%E8%BF%9B%E8%A1%8C%E6%B3%A8%E9%87%8A">三.使用swagger依赖的注解来给接口层(controller)的各种方法进行注释</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%40Api">@Api</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%40ApiOperation">@ApiOperation</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%40%20ApiImplicitParam">@ ApiImplicitParam</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%C2%A0%40ApiModel">@ApiModel</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%40ApiModelProperty">@ApiModelProperty</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E5%9B%9B%EF%BC%9A%E8%AE%BF%E9%97%AEui%E9%A1%B5%E9%9D%A2">四：访问ui页面</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#Knife4j">Knife4j</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%C2%A0Knife4j%E7%9A%84%E4%BD%9C%E7%94%A8">Knife4j的作用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#knife4j%E7%9A%84%E4%BD%BF%E7%94%A8">knife4j的使用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%B8%80%EF%BC%9A%E5%AF%BC%E5%85%A5%E4%BE%9D%E8%B5%96">一：导入依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%C2%A0%E4%BA%8C%EF%BC%9A%E5%9C%A8swagger%E9%85%8D%E7%BD%AE%E7%B1%BB%E4%B8%AD%E5%BC%80%E5%90%AFknife4j">二：在swagger配置类中开启knife4j</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%B8%89%EF%BC%9A%E8%AE%BF%E9%97%AEknife4j">三：访问knife4j</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#Yapi">Yapi</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#Yapi%E7%9A%84%E4%B8%8B%E8%BD%BD">Yapi的下载</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%B8%80%3A%E5%9C%A8%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%B8%ADdocker%E6%8B%89%E5%8F%96mongoDB%E5%B9%B6%E5%90%AF%E5%8A%A8">一:在虚拟机中docker拉取mongoDB并启动</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%BA%8C%EF%BC%9A%E6%8B%89%E5%8F%96yapi%E9%95%9C%E5%83%8F%E5%8C%85">二：拉取yapi镜像包</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%B8%89%EF%BC%9A%E8%87%AA%E5%AE%9A%E4%B9%89config.json">三：自定义config.json</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E5%9B%9B%3A%E5%90%AF%E5%8A%A8yapi">四:启动yapi</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%BA%94%EF%BC%9A%E8%AE%BF%E9%97%AEyapi">五：访问yapi</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E4%BD%BF%E7%94%A8yapi%E5%90%8C%E6%AD%A5%E6%9C%AC%E5%9C%B0%E4%B8%BB%E6%9C%BA%E7%9A%84swagger">使用yapi同步本地主机的swagger</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141571789#%E6%80%BB%E7%BB%93%C2%A0">总结</a></p>
+<hr>
+<h2 id="swagger">swagger</h2>
+<h3 id="swagger的作用">swagger的作用</h3>
+<ul>
+<li>使得前后端分离开发更加方便，有利于团队协作;</li>
+<li>接口文档在线自动生成，降低后端开发人员编写接口文档的负担;</li>
+<li>接口功能测试;</li>
+<li>使用Swagger只需要按照它的规范去定义接口及接口相关的信息，再通过Swagger衍生出来的一系列项目和工具，就可以做到生成各种格式的接口文档，以及在线接口调试页面等等;</li>
+</ul>
+<h3 id="swagger的使用">swagger的使用</h3>
+<h4 id="一-导入依赖">一.导入依赖</h4>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!--        swagger依赖--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>io.springfox<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>springfox-swagger2<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!--        swagger ui支持包--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>io.springfox<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>springfox-swagger-ui<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="二-创建swagger配置-类-，交给SpringIoC容器管理">二.创建swagger配置 类 ，交给SpringIoC容器管理</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">package</span> com.hhh.stock.config;</span><br><span class="line"><span class="keyword">import</span> org.springframework.context.annotation.Bean;</span><br><span class="line"><span class="keyword">import</span> org.springframework.context.annotation.Configuration;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.builders.ApiInfoBuilder;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.builders.PathSelectors;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.builders.RequestHandlerSelectors;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.service.ApiInfo;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.service.Contact;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.spi.DocumentationType;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.spring.web.plugins.Docket;</span><br><span class="line"><span class="keyword">import</span> springfox.documentation.swagger2.annotations.EnableSwagger2;</span><br><span class="line"> </span><br><span class="line"> </span><br><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@EnableSwagger2</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SwaggerConfiguration</span> &#123;</span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">Docket</span> <span class="title function_">buildDocket</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">//构建在线API概要对象</span></span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Docket</span>(DocumentationType.SWAGGER_2)</span><br><span class="line">                .apiInfo(buildApiInfo())</span><br><span class="line">                .select()</span><br><span class="line">                <span class="comment">// 要扫描的API(Controller)基础包</span></span><br><span class="line">                .apis(RequestHandlerSelectors.basePackage(<span class="string">&quot;com.hhh.stock.controller&quot;</span>))</span><br><span class="line">                .paths(PathSelectors.any())</span><br><span class="line">                .build();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">private</span> <span class="type">ApiInfo</span> <span class="title function_">buildApiInfo</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">//网站联系方式</span></span><br><span class="line">        <span class="type">Contact</span> <span class="variable">contact</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Contact</span>(<span class="string">&quot;hhh程序员&quot;</span>,<span class="string">&quot;https://www.hhh.com/&quot;</span>,<span class="string">&quot;153@qq.com&quot;</span>);</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">ApiInfoBuilder</span>()</span><br><span class="line">                .title(<span class="string">&quot;这是一个项目接口API文档&quot;</span>)<span class="comment">//文档标题</span></span><br><span class="line">                .description(<span class="string">&quot;这是一个方便前后端开发人员快速了解开发接口需求的在线接口API文档&quot;</span>)<span class="comment">//文档描述信息</span></span><br><span class="line">                .contact(contact)<span class="comment">//站点联系人相关信息</span></span><br><span class="line">                .version(<span class="string">&quot;1.0.0&quot;</span>)<span class="comment">//文档版本</span></span><br><span class="line">                .build();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h4 id="三-使用swagger依赖的注解来给接口层-controller-的各种方法进行注释">三.使用swagger依赖的注解来给接口层(controller)的各种方法进行注释</h4>
+<h5 id="Api">@ Api</h5>
+<blockquote>
+<p>使用@Api接口的tags属性对该接口进行描述</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@RestController</span></span><br><span class="line"><span class="meta">@RequestMapping(&quot;/api&quot;)</span></span><br><span class="line"><span class="meta">@Api(tags = &quot;用户操作接口&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserController</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/b1dddfd4b96b7acc4cb3641c.png" alt=""></p>
+<h5 id="ApiOperation">@ApiOperation</h5>
+<blockquote>
+<p>使用@ApiOPeration注解的value属性对方法进行描述</p>
+</blockquote>
+<h5 id="ApiImplicitParam">@ ApiImplicitParam</h5>
+<blockquote>
+<table>
+<thead>
+<tr>
+<th>paramType</th>
+<th></th>
+<th>查询参数类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>path</td>
+<td>以地址的形式（rest风格）提交数据</td>
+</tr>
+<tr>
+<td></td>
+<td>query</td>
+<td>直接跟参数完成自动映射赋值(/add/user?name=zhangsan)</td>
+</tr>
+<tr>
+<td></td>
+<td>body</td>
+<td>以流的形式提交 仅支持POST</td>
+</tr>
+<tr>
+<td></td>
+<td>header</td>
+<td>参数在request headers 里边提交</td>
+</tr>
+<tr>
+<td></td>
+<td>form</td>
+<td>以form表单的形式提交 仅支持POST</td>
+</tr>
+</tbody>
+</table>
+<p></p>
+</blockquote>
+<blockquote>
+<p>dataType:方法属性的类型</p>
+</blockquote>
+<blockquote>
+<p>name:参数名字</p>
+</blockquote>
+<blockquote>
+<p>value:对该参数的描述</p>
+</blockquote>
+<blockquote>
+<p>required:true指该参数必须填写</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@GetMapping(&quot;/user/&#123;userName&#125;&quot;)</span></span><br><span class="line">   <span class="meta">@ApiOperation(value = &quot;根据用户名来查询用户的基本信息&quot;)</span></span><br><span class="line">   <span class="meta">@ApiImplicitParams(</span></span><br><span class="line"><span class="meta">           @ApiImplicitParam(paramType = &quot;path&quot;,dataType = &quot;string&quot;,name=&quot;userName&quot;,value = &quot;用户名&quot;,required=true)</span></span><br><span class="line"><span class="meta">   )</span></span><br><span class="line">   <span class="keyword">public</span> <span class="type">SysUser</span> <span class="title function_">getUserByUserName</span><span class="params">(<span class="meta">@PathVariable(&quot;userName&quot;)</span>String username)</span>&#123;</span><br><span class="line">       <span class="keyword">return</span> userService.findByUserName(username);</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/7d060b1d6e02754857d3c559.png" alt=""></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@PostMapping(&quot;/login&quot;)</span></span><br><span class="line">   <span class="meta">@ApiOperation(value = &quot;登录功能&quot;)</span></span><br><span class="line">   <span class="keyword">public</span> <span class="type">R</span>&lt;LoginRespVo&gt; <span class="title function_">login</span><span class="params">(<span class="meta">@RequestBody</span> LoginReqVo loginReqVo)</span>&#123;<span class="comment">//接收前端发送的json数据并封装到LoginReqVo类对象</span></span><br><span class="line">       <span class="keyword">return</span> userService.login(loginReqVo);</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/f05a2d611f2c1b7cb64603eb.png" alt=""></p>
+<h5 id="ApiModel">@ApiModel</h5>
+<blockquote>
+<p>使用description对该类进行描述</p>
+</blockquote>
+<h5 id="ApiModelProperty">@ApiModelProperty</h5>
+<blockquote>
+<p>使用value属性对类的成员变量属性进行描述</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Data</span></span><br><span class="line"><span class="meta">@ApiModel(description = &quot;返回用户的信息&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SysUser</span> <span class="keyword">implements</span> <span class="title class_">Serializable</span> &#123;</span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * 用户id</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(value = &quot;用户主键id&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> Long id;</span><br><span class="line"> </span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * 账户</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(value = &quot;用户名&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String username;</span><br><span class="line"> </span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * 用户密码密文</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(value = &quot;用户的密文密码&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String password;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/980afba4e66f7e2966a362f7.png" alt=""></p>
+<h4 id="四：访问ui页面">四：访问ui页面</h4>
+<p>http://localhost:8091/swagger-ui.html</p>
+<h2 id="Knife4j">Knife4j</h2>
+<h3 id="Knife4j的作用">Knife4j的作用</h3>
+<p>该UI增强包主要包括两大核心功能：文档说明 和 在线调试</p>
+<ul>
+<li>文档说明：根据Swagger的规范说明，详细列出接口文档的说明，包括接口地址、类型、请求示例、请求参数、响应示例、响应参数、响应码等信息，使用swagger-bootstrap-ui能根据该文档说明，对该接口的使用情况一目了然。</li>
+<li>在线调试：提供在线接口联调的强大功能，自动解析当前接口参数,同时包含表单验证，调用参数可返回接口响应内容、headers、Curl请求命令实例、响应时间、响应状态码等信息，帮助开发者在线调试，而不必通过其他测试工具测试接口是否正确,简介、强大。</li>
+<li>个性化配置：通过个性化ui配置项，可自定义UI的相关显示信息</li>
+<li>离线文档：根据标准规范，生成的在线markdown离线文档，开发者可以进行拷贝生成markdown接口文档，通过其他第三方markdown转换工具转换成html或pdf，这样也可以放弃swagger2markdown组件</li>
+<li>接口排序：自1.8.5后，ui支持了接口排序功能，例如一个注册功能主要包含了多个步骤,可以根据swagger-bootstrap-ui提供的接口排序规则实现接口的排序，step化接口操作，方便其他开发者进行接口对接</li>
+</ul>
+<h3 id="knife4j的使用">knife4j的使用</h3>
+<h4 id="一：导入依赖">一：导入依赖</h4>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!--knife4j的依赖--&gt;</span></span><br><span class="line">       <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>com.github.xiaoymin<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>knife4j-spring-boot-starter<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">       <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">       <span class="comment">&lt;!--支持接口参数校验处理--&gt;</span></span><br><span class="line">       <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-starter-validation<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">       <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="二：在swagger配置类中开启knife4j">二：在swagger配置类中开启knife4j</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@EnableSwagger2</span></span><br><span class="line"><span class="meta">@EnableKnife4j</span><span class="comment">//knife4j对swagger进行增强</span></span><br><span class="line"><span class="meta">@Import(BeanValidatorPluginsConfiguration.class)</span><span class="comment">//导入接口参数校验处理的配置类</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SwaggerConfiguration</span> &#123;</span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">Docket</span> <span class="title function_">buildDocket</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">//构建在线API概要对象</span></span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">Docket</span>(DocumentationType.SWAGGER_2)</span><br><span class="line">                .apiInfo(buildApiInfo())</span><br><span class="line">                .select()</span><br><span class="line">                <span class="comment">// 要扫描的API(Controller)基础包</span></span><br><span class="line">                .apis(RequestHandlerSelectors.basePackage(<span class="string">&quot;com.hhh.stock.controller&quot;</span>))</span><br><span class="line">                .paths(PathSelectors.any())</span><br><span class="line">                .build();</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">private</span> <span class="type">ApiInfo</span> <span class="title function_">buildApiInfo</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">//网站联系方式</span></span><br><span class="line">        <span class="type">Contact</span> <span class="variable">contact</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Contact</span>(<span class="string">&quot;hhh程序员&quot;</span>,<span class="string">&quot;https://www.hhh.com/&quot;</span>,<span class="string">&quot;153@qq.com&quot;</span>);</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">ApiInfoBuilder</span>()</span><br><span class="line">                .title(<span class="string">&quot;这是一个项目接口API文档&quot;</span>)<span class="comment">//文档标题</span></span><br><span class="line">                .description(<span class="string">&quot;这是一个方便前后端开发人员快速了解开发接口需求的在线接口API文档&quot;</span>)<span class="comment">//文档描述信息</span></span><br><span class="line">                .contact(contact)<span class="comment">//站点联系人相关信息</span></span><br><span class="line">                .version(<span class="string">&quot;1.0.0&quot;</span>)<span class="comment">//文档版本</span></span><br><span class="line">                .build();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h4 id="三：访问knife4j">三：访问knife4j</h4>
+<p>http://lcoalhost:8091/doc.html</p>
+<p><img src="/csdn-blog/media/csdn/6fda844cd6eb92221411b5a1.png" alt=""></p>
+<h2 id="Yapi">Yapi</h2>
+<h3 id="Yapi的下载">Yapi的下载</h3>
+<h4 id="一-在虚拟机中docker拉取mongoDB并启动">一:在虚拟机中docker拉取mongoDB并启动</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"># 拉取mongo镜像</span><br><span class="line">docker pull mongo</span><br><span class="line"># 安装mongo数据库服务</span><br><span class="line"># 创建存储卷</span><br><span class="line">docker volume create mongo-data</span><br><span class="line"># 启动 MongoDB</span><br><span class="line">docker run -d \</span><br><span class="line">  --name mongo-yapi \</span><br><span class="line">  -v mongo-data:/data/db \</span><br><span class="line">  -p <span class="number">27017</span>:<span class="number">27017</span> \</span><br><span class="line">  -<span class="type">e</span> <span class="variable">MONGO_INITDB_ROOT_USERNAME</span><span class="operator">=</span>anoyi \</span><br><span class="line">  -<span class="type">e</span> <span class="variable">MONGO_INITDB_ROOT_PASSWORD</span><span class="operator">=</span>anoyi.com \</span><br><span class="line">  mongo</span><br></pre></td></tr></table></figure></p>
+<h4 id="二：拉取yapi镜像包">二：拉取yapi镜像包</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker pull registry.cn-hangzhou.aliyuncs.com/anoyi/yapi</span><br></pre></td></tr></table></figure></p>
+<h4 id="三：自定义-config-json">三：自定义 config .json</h4>
+<blockquote>
+<p>mkdir /usr/local/yapi</p>
+<p>touch config.json</p>
+<p>config.json内容</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  <span class="string">&quot;port&quot;</span>: <span class="string">&quot;3000&quot;</span>,</span><br><span class="line">  <span class="string">&quot;adminAccount&quot;</span>: <span class="string">&quot;admin@anoyi.com&quot;</span>,</span><br><span class="line">  <span class="string">&quot;timeout&quot;</span>:<span class="number">120000</span>,</span><br><span class="line">  <span class="string">&quot;db&quot;</span>: &#123;</span><br><span class="line">    <span class="string">&quot;servername&quot;</span>: <span class="string">&quot;mongo&quot;</span>,</span><br><span class="line">    <span class="string">&quot;DATABASE&quot;</span>: <span class="string">&quot;yapi&quot;</span>,</span><br><span class="line">    <span class="string">&quot;port&quot;</span>: <span class="number">27017</span>,</span><br><span class="line">    <span class="string">&quot;user&quot;</span>: <span class="string">&quot;anoyi&quot;</span>,</span><br><span class="line">    <span class="string">&quot;pass&quot;</span>: <span class="string">&quot;anoyi.com&quot;</span>,</span><br><span class="line">    <span class="string">&quot;authSource&quot;</span>: <span class="string">&quot;admin&quot;</span></span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h4 id="四-启动yapi">四:启动yapi</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"># 初始化管理员账户和密码</span><br><span class="line">docker run -it --rm \</span><br><span class="line">  --link mongo-yapi:mongo \</span><br><span class="line">  --entrypoint npm \</span><br><span class="line">  --workdir /yapi/vendors \</span><br><span class="line">  -v $PWD/config.json:/yapi/config.json \</span><br><span class="line">  registry.cn-hangzhou.aliyuncs.com/anoyi/yapi \</span><br><span class="line">  run install-server</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/8101260b439d218d1d35b88f.png" alt=""></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">docker run -d \</span><br><span class="line">  --name yapi \</span><br><span class="line">  --link mongo-yapi:mongo \</span><br><span class="line">  --workdir /yapi/vendors \</span><br><span class="line">  -p <span class="number">3000</span>:<span class="number">3000</span> \</span><br><span class="line">  -v $PWD/config.json:/yapi/config.json \</span><br><span class="line">  registry.cn-hangzhou.aliyuncs.com/anoyi/yapi \</span><br><span class="line">  server/app.js</span><br></pre></td></tr></table></figure></p>
+<h4 id="五：访问yapi">五：访问yapi</h4>
+<blockquote>
+<p>访问： http://192.168.230.100:3000<br>
+登录账号：admin@anoyi.com<br>
+密码：ymfe.org</p>
+</blockquote>
+<p><img src="/csdn-blog/media/csdn/856d1a8d5f288e68a1385872.png" alt=""></p>
+<p><strong>注意：访问Yapi时必须启动mongoDB</strong></p>
+<h3 id="使用yapi同步本地主机的swagger">使用yapi同步本地主机的swagger</h3>
+<p><img src="/csdn-blog/media/csdn/f8a13db0c6daf18f4482c1da.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/53b70c499ab8bb55a6284625.png" alt=""> <strong>注意项目swagger.json地址不能写localhost,因为yapi是安装在虚拟机上的，所以要写本地主机的ip地址，使用ipconfig查看,要注意这个地址要让虚拟机可以ping通</strong></p>
+<p><img src="/csdn-blog/media/csdn/17144dc4e55137ecd2da212e.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/993c03d991be51b818c7bb2f.png" alt=""></p>
+<h2 id="总结">总结</h2>
+<p>swagger</p>
+<p>特点：生成api文档</p>
+<p>缺点：适用于个人，ui界面不好看</p>
+<p>knife4j是swagger的增强版（ui好看）</p>
+<p>Yapi是公共的接口文档，web个人</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/141421448/" title="使用redis模拟cookie-session,例子:实现验证码功能"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">使用redis模拟cookie-session,例子:实现验证码功能</div></div><div class="info-2"><div class="info-item-1">原文 目录 在前后端分离架构中不建议使用cookie-session机制实现端状态识别 所以我们可以使用redis来模拟session-cookie机制 下面我们通过实现验证码的功能来举例 第一步：了解前端要我们返回的数据变量名字，变量类型 1.封装code,data成一个result类，专门用于返回数据 2.封装data里面的数据 第二步：导入redis依赖 application-cahe.yml没有叶子的解决方法 自定义redis序列化 测试 第三步：使用雪花算法生成唯一的sessionId,即一个数字 1.导入一个工具类 2.配置机房id和机器id，并存入IoC容器 第四步：导入验证码图片生成包 第五步：定义一个常量类，用于封装我们使用的数据 第六步：业务逻辑 第七步：测试接口 到时候前端发送的数据中会包含sessionId，我们再根据sessionId去redis取值比对即可  在 前后端分离 架构中不建议使用cookie-session机制实现端状态识别 原因： 1.前后端分离存在跨域问题，cookie无法共享 2.后台服务器一旦建立集群，可能导致session数据丢...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141397221/" title="项目技巧1"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">项目技巧1</div></div><div class="info-2"><div class="info-item-1">原文 目录 创建项目工程的技巧 示例：创建父工程 第一步：初始化maven项目 第二步：使用标签 抽取依赖的资源版本号，方便后续调整 第三步：配置父工程锁定的版本，使用 该标签的作用：锁定资源的版本号，但是不负责资源的导入 第四步：使用 让插件版本锁定 作用:不负责插件资源的导入，负责插件版本的锁定 创建公共子工程 ​编辑 第一步：在父工程下新建模块，可以发现pom.xml文件自动使用标签导入父工程的依赖版本，这里的公共子工程需要使用jar包方式打包 第二步：导入其他子工程共同需要的依赖，但是可以不写依赖版本号，因为父工程已经指定 创建其他子工程 导入公共子工程的依赖和自己所需要的依赖 导入自己所需要的插件 使用MybatisX插件快速生成mapper接口，mapperXml文件和每张表对应的pojo类 第一步：下载mybatisX 第二步：使用idea连接数据库 第三步：配置信息，在公共子工程创建 使用 使用JBLSpringBootAppGen插件快速生成SpringBoot启动类 下载​编辑 使用 使用spring-security-crypto进行密码加密和校验 导入依赖...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/137382727/" title="java中Arrays类和Lambda表达式和方法引用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-05</div><div class="info-item-2">java中Arrays类和Lambda表达式和方法引用</div></div><div class="info-2"><div class="info-item-1">原文 Arrays 类 ：用来操作数组的工具类 public static  String toString(int[] a)  Returns a string representation of the contents of the specified array. The string representation consists of a list of the array's elements, enclosed in square brackets (&quot;[]&quot;). Adjacent elements are separated by the characters &quot;, &quot; (a comma followed by a space). Elements are converted to strings as by String.valueOf(int). Returns &quot;null&quot; if a is null. 返回数组的内容  public static int[] copyOfRange(int[] o...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137055942/" title="java的ArrayList类"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-26</div><div class="info-item-2">java的ArrayList类</div></div><div class="info-2"><div class="info-item-1">原文 ArrayList&lt;E&gt;E是自定义数据类型 ArrayList类： 构造函数 ：  成员方法： public boolean add(E e)： 将指定元素加到集合末尾 Appends the specified element to the end of this list. 12345678910public class Array &#123;    public static void main(String[] args) &#123;        ArrayList arr=new ArrayList();        arr.add(&quot;nihao&quot;);//从末尾添加        arr.add(67);        arr.add(&quot;he&quot;);        System.out.println(arr);//[nihao, 67, he]     &#125;&#125; 可以指定向里面特定数据类型 12345678public class Array &#123;    public static...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145936413/" title="物流信息的二级缓存"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-28</div><div class="info-item-2">物流信息的二级缓存</div></div><div class="info-2"><div class="info-item-1">原文 目录 物流信息的存储 场景引入 实现存储物流信息和查询物流信息的功能 获取物流信息 ​编辑 多级缓存 什么是多级缓存 ​编辑 Caffeine 使用 驱逐策略 使用caffeine作为物流信息的一级缓存 SpringCache Redis配置 使用 缓存更新问题 redis二级缓存更新 caffeine一级缓存更新问题 测试： 分布式场景下的问题 问题解决 使用 Redis的缓存问题 缓存击穿 说明 解决方案 实现 缓存雪崩 说明 解决方案 实现 缓存穿透 说明 6.3.2、解决方案 6.3.3、布隆过滤器 6.3.4、实现  物流信息的存储 场景引入 在项目开发中，我们需要经常存储物流信息等数据，物流信息有状态、时间、具体信息、快递员姓名、快递员联系方式等信息。 物流信息的特点：  数据量大 查询频率高（签收后查询频率低）  对于数据量大这一个方面，我们可以选择关系型数据库和非 关系型数据库 如果我们要选择mysql这样的关系型数据库，存储这个一个运单的物流信息时，每到一次新的机构节点，我们都需要往表中存入一个新的数据，数据量就十分的庞大。这也是关系性数据库的一个缺点，不...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137203522/" title="Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-01</div><div class="info-item-2">Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API</div></div><div class="info-2"><div class="info-item-1">原文 Object类： public String toString();  Returns a string representation of the object. 基本作用：返回对象的字符串表示形式 存在的意义：让子类重写，以便返回子类对象的内容  123456789101112131415161718192021222324252627282930313233343536public class student &#123;    private String name;    private int age;     public student() &#123;    &#125;     public student(String name, int age) &#123;        this.name = name;        this.age = age;    &#125;     public String getName() &#123;        return name;    &#125;     public void setName(...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136789596/" title="简单的html页面制作"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-17</div><div class="info-item-2">简单的html页面制作</div></div><div class="info-2"><div class="info-item-1">原文 html页面主要包括以下部分 &lt;html&gt; &lt;head&gt; //标题&lt;title&gt;内容&lt;/title&gt; &lt;/head&gt; &lt;body&gt; //内容&lt;font&gt;内容//&lt;/font&gt; &lt;/body&gt; &lt;/html&gt; &lt;br/&gt;是换行 123456789101112131415161718192021222324252627282930313233343536371 &lt;html&gt; 2     &lt;head&gt; 3         &lt;title&gt;my first html page&lt;/title&gt; 4     &lt;/head&gt; 5  6     &lt;body&gt; 7         &lt;font color=&quot;green&quot; size=5&gt;hello world&lt;/font&gt; 8         &lt;h1&gt;hello world&lt;/h1&g...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/135937494/" title="linux中vim的操作"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-08</div><div class="info-item-2">linux中vim的操作</div></div><div class="info-2"><div class="info-item-1">原文 (码字不易，关注一下吧w~~w) 命令模式： 当我们按下esc键时，我们会进入命令模式；当使用vi打开一个文件时也是进入命令模式。 光标移动： 1  保存退出：ZZ 2  代码格式化：gg=G 3 光标移动： h--左移  l--右移  j--下移  k--上移 4  移动一个单词： w 5  光标移动到文件开头：gg 6  光标移动到文件末尾：G 7  移动到行首：0 8  移动到行尾：$ 9  跳转到n行：nG 删除命令： 1 删除光标所在的字符：x 2 删除光标前一个字符：X 3 删除光标所在的单词：dw（光标要在单词开头） 4 删除光标前所有内容，不包含光标所在字符：d0 5 删除光标后所有内容，包含光标所在字符：d$或则D 6 删除光标所在行：dd   本质为剪切 7 从光标当前行向下删除n行：ndd(包含光标行） 8 ctrl+v/v :使用h j k l移动选择内容，然后按d删除。crtl+v为列模式，v为非列模式 撤销命令和反撤销命令： 1  一步步撤销：u   相当于ctrl+z 2  反撤销：ctrl+r  相当于ctrl+y 复制粘贴： 1  复制当前...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#swagger"><span class="toc-text">swagger</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#swagger%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="toc-text">swagger的作用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#swagger%E7%9A%84%E4%BD%BF%E7%94%A8"><span class="toc-text">swagger的使用</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%80-%E5%AF%BC%E5%85%A5%E4%BE%9D%E8%B5%96"><span class="toc-text">一.导入依赖</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C-%E5%88%9B%E5%BB%BAswagger%E9%85%8D%E7%BD%AE-%E7%B1%BB-%EF%BC%8C%E4%BA%A4%E7%BB%99SpringIoC%E5%AE%B9%E5%99%A8%E7%AE%A1%E7%90%86"><span class="toc-text">二.创建swagger配置 类 ，交给SpringIoC容器管理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%89-%E4%BD%BF%E7%94%A8swagger%E4%BE%9D%E8%B5%96%E7%9A%84%E6%B3%A8%E8%A7%A3%E6%9D%A5%E7%BB%99%E6%8E%A5%E5%8F%A3%E5%B1%82-controller-%E7%9A%84%E5%90%84%E7%A7%8D%E6%96%B9%E6%B3%95%E8%BF%9B%E8%A1%8C%E6%B3%A8%E9%87%8A"><span class="toc-text">三.使用swagger依赖的注解来给接口层(controller)的各种方法进行注释</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#Api"><span class="toc-text">@ Api</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#ApiOperation"><span class="toc-text">@ApiOperation</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#ApiImplicitParam"><span class="toc-text">@ ApiImplicitParam</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#ApiModel"><span class="toc-text">@ApiModel</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#ApiModelProperty"><span class="toc-text">@ApiModelProperty</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9B%9B%EF%BC%9A%E8%AE%BF%E9%97%AEui%E9%A1%B5%E9%9D%A2"><span class="toc-text">四：访问ui页面</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Knife4j"><span class="toc-text">Knife4j</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Knife4j%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="toc-text">Knife4j的作用</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#knife4j%E7%9A%84%E4%BD%BF%E7%94%A8"><span class="toc-text">knife4j的使用</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%80%EF%BC%9A%E5%AF%BC%E5%85%A5%E4%BE%9D%E8%B5%96"><span class="toc-text">一：导入依赖</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%EF%BC%9A%E5%9C%A8swagger%E9%85%8D%E7%BD%AE%E7%B1%BB%E4%B8%AD%E5%BC%80%E5%90%AFknife4j"><span class="toc-text">二：在swagger配置类中开启knife4j</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%89%EF%BC%9A%E8%AE%BF%E9%97%AEknife4j"><span class="toc-text">三：访问knife4j</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Yapi"><span class="toc-text">Yapi</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Yapi%E7%9A%84%E4%B8%8B%E8%BD%BD"><span class="toc-text">Yapi的下载</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%80-%E5%9C%A8%E8%99%9A%E6%8B%9F%E6%9C%BA%E4%B8%ADdocker%E6%8B%89%E5%8F%96mongoDB%E5%B9%B6%E5%90%AF%E5%8A%A8"><span class="toc-text">一:在虚拟机中docker拉取mongoDB并启动</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%EF%BC%9A%E6%8B%89%E5%8F%96yapi%E9%95%9C%E5%83%8F%E5%8C%85"><span class="toc-text">二：拉取yapi镜像包</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%89%EF%BC%9A%E8%87%AA%E5%AE%9A%E4%B9%89-config-json"><span class="toc-text">三：自定义 config .json</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9B%9B-%E5%90%AF%E5%8A%A8yapi"><span class="toc-text">四:启动yapi</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%94%EF%BC%9A%E8%AE%BF%E9%97%AEyapi"><span class="toc-text">五：访问yapi</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8yapi%E5%90%8C%E6%AD%A5%E6%9C%AC%E5%9C%B0%E4%B8%BB%E6%9C%BA%E7%9A%84swagger"><span class="toc-text">使用yapi同步本地主机的swagger</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text">总结</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>spring整合mybatis,junit纯注解开发（包括连接druid报错的所有解决方法） | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 目录 Spring整合mybatis开发步骤 第一步：创建我们的数据表 第二步：编写对应的实体类 第三步：在pom.xml中导入我们所需要的坐标 spring所依赖的坐标 mybatis所依赖的坐标 druid数据源坐标 数据库驱动依赖 第四步：编写SpringConfig配置类 第五步：编写数据源配置类（目的：返回一个数据源bean对象） 第六步：编写MybatisConfig配置类 第七">
+<meta property="og:type" content="article">
+<meta property="og:title" content="spring整合mybatis,junit纯注解开发（包括连接druid报错的所有解决方法）">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/140568546/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 目录 Spring整合mybatis开发步骤 第一步：创建我们的数据表 第二步：编写对应的实体类 第三步：在pom.xml中导入我们所需要的坐标 spring所依赖的坐标 mybatis所依赖的坐标 druid数据源坐标 数据库驱动依赖 第四步：编写SpringConfig配置类 第五步：编写数据源配置类（目的：返回一个数据源bean对象） 第六步：编写MybatisConfig配置类 第七">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-07-20T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.930Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "spring整合mybatis,junit纯注解开发（包括连接druid报错的所有解决方法）",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/140568546/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-07-20T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.930Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/140568546/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'spring整合mybatis,junit纯注解开发（包括连接druid报错的所有解决方法）',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">spring整合mybatis,junit纯注解开发（包括连接druid报错的所有解决方法）</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">spring整合mybatis,junit纯注解开发（包括连接druid报错的所有解决方法）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-07-20T04:00:00.000Z" title="发表于 2024-07-20 12:00:00">2024-07-20</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.930Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546">原文</a></p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t0">Spring整合mybatis开发步骤</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t1">第一步：创建我们的数据表</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t2">第二步：编写对应的实体类</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t3">第三步：在pom.xml中导入我们所需要的坐标</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t4">spring所依赖的坐标</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t5">mybatis所依赖的坐标</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t6">druid数据源坐标</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t7">数据库驱动依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t8">第四步：编写SpringConfig配置类</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t9">第五步：编写数据源配置类（目的：返回一个数据源bean对象）</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t10">第六步：编写MybatisConfig配置类</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t11">第七步：编写dao层的接口文件</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t12">第八步：编写测试类</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t13">这里也许就会有人疑惑：明明没有把StudentMapper类交给spring管理，为什么可以直接ctx.getBean(StudentMapper.class);获取bean对象？</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t14">错误分析</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t15">第一个错误</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t16">解决方法：</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t17">1. jdbc.propetties配置文件中所有属性名加上前缀，如</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t18">2.注意看你写的配置文件里有没有多余的空格</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t19">3.数据库驱动和数据库版本不一致</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t20">4.数据库驱动</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t21">还有第二个错误</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t22">解决方法：</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/140568546#t23">Spring整合junit</a></p>
+<hr>
+<p>项目大致结构：<br>
+<img src="/csdn-blog/media/csdn/f56049bc3b94b0b3896eb380.png" alt=""></p>
+<h2 id="Spring整合mybatis开发步骤">Spring整合mybatis开发步骤</h2>
+<h3 id="第一步：创建我们的数据表">第一步：创建我们的数据表</h3>
+<p><img src="/csdn-blog/media/csdn/3945c5d72f90bb8fee1008b7.png" alt=""></p>
+<h3 id="第二步：编写对应的实体类">第二步：编写对应的实体类</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Student</span> &#123;</span><br><span class="line">  <span class="keyword">private</span> Integer id;</span><br><span class="line">  <span class="keyword">private</span> String name;</span><br><span class="line">  <span class="keyword">private</span> Integer age;</span><br><span class="line"> </span><br><span class="line">  <span class="type">public</span> <span class="title function_">Student</span><span class="params">()</span> &#123;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="type">public</span> <span class="title function_">Student</span><span class="params">(Integer id, String name, Integer age)</span> &#123;</span><br><span class="line">    <span class="built_in">this</span>.id = id;</span><br><span class="line">    <span class="built_in">this</span>.name = name;</span><br><span class="line">    <span class="built_in">this</span>.age = age;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="keyword">public</span> <span class="type">Integer</span> <span class="title function_">getId</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> id;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">setId</span><span class="params">(Integer id)</span> &#123;</span><br><span class="line">    <span class="built_in">this</span>.id = id;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">getName</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> name;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">setName</span><span class="params">(String name)</span> &#123;</span><br><span class="line">    <span class="built_in">this</span>.name = name;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="keyword">public</span> <span class="type">Integer</span> <span class="title function_">getAge</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> age;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">setAge</span><span class="params">(Integer age)</span> &#123;</span><br><span class="line">    <span class="built_in">this</span>.age = age;</span><br><span class="line">  &#125;</span><br><span class="line"> </span><br><span class="line">  <span class="meta">@Override</span></span><br><span class="line">  <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">toString</span><span class="params">()</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;Student&#123;&quot;</span> +</span><br><span class="line">            <span class="string">&quot;id=&quot;</span> + id +</span><br><span class="line">            <span class="string">&quot;, name=&#x27;&quot;</span> + name + <span class="string">&#x27;\&#x27;&#x27;</span> +</span><br><span class="line">            <span class="string">&quot;, age=&quot;</span> + age +</span><br><span class="line">            <span class="string">&#x27;&#125;&#x27;</span>;</span><br><span class="line">  &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="第三步：在pom-xml-中导入我们所需要的坐标">第三步：在pom. xml 中导入我们所需要的坐标</h3>
+<h4 id="spring所依赖的坐标">spring所依赖的坐标</h4>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"> <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-context<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>5.2.10.RELEASE<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!--        spring数据层依赖--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-jdbc<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>5.2.10.RELEASE<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h4 id="mybatis所依赖的坐标">mybatis所依赖的坐标</h4>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!--导入mybatis--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.mybatis<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mybatis<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>3.5.1<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!--        整合mybatis和spring数据库--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.mybatis<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mybatis-spring<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>1.3.0<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h4 id="druid数据源坐标">druid数据源坐标</h4>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!--        导入druid数据源--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>com.alibaba<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>druid<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>1.1.10<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h4 id="数据库驱动依赖">数据库驱动依赖</h4>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!--        导入连接--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>mysql<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mysql-connector-java<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>8.0.13<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h3 id="第四步：编写SpringConfig配置类">第四步：编写SpringConfig配置类</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@ComponentScan(&quot;com.hhh&quot;)</span></span><br><span class="line"><span class="meta">@PropertySource(&quot;classpath:jdbc.properties&quot;)</span></span><br><span class="line"><span class="meta">@Import(&#123;MybatisConfig.class,JdbcConfig.class&#125;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SpringConfig</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<blockquote>
+<ul>
+<li>@Configuration说明这是一个配置类</li>
+<li>@ComponentScan(&quot;com.hhh&quot;)说明spring要扫描（管理）的范围</li>
+<li>@@PropertySource(&quot;classpath:jdbc.properties&quot;)全局引入外部文件</li>
+<li>@Import({MybatisConfig.class,JdbcConfig.class})导入外部配置类</li>
+</ul>
+</blockquote>
+<h3 id="第五步：编写数据源配置类（目的：返回一个数据源bean对象）">第五步：编写数据源配置类（目的：返回一个数据源bean对象）</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">JdbcConfig</span> &#123;</span><br><span class="line">    <span class="meta">@Value(&quot;$&#123;jdbc.driver&#125;&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String driver;</span><br><span class="line">    <span class="meta">@Value(&quot;$&#123;jdbc.url&#125;&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String url;</span><br><span class="line">    <span class="meta">@Value(&quot;$&#123;jdbc.username&#125;&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String name;</span><br><span class="line">    <span class="meta">@Value(&quot;$&#123;jdbc.password&#125;&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String password;</span><br><span class="line">    <span class="comment">//让返回的druid数据源对象成为bean</span></span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">DataSource</span> <span class="title function_">getDataSource</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="type">DruidDataSource</span> <span class="variable">druidDataSource</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">DruidDataSource</span>();</span><br><span class="line">        druidDataSource.setDriverClassName(driver);</span><br><span class="line">        druidDataSource.setUsername(name);</span><br><span class="line">        druidDataSource.setUrl(url);</span><br><span class="line">        druidDataSource.setPassword(password);</span><br><span class="line">        <span class="keyword">return</span> druidDataSource;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<blockquote>
+<p>我在这个配置类中写了一个getDataSource()方法，<strong>并加上@Bean注解</strong>，<strong>目的是让这个方法的返回值成为一个Bean对象</strong></p>
+<ul>
+<li>druidDataSource.setDriverClassName(driver);</li>
+<li>druidDataSource.setUsername(name);</li>
+<li>druidDataSource.setUrl(url);</li>
+<li>druidDataSource.setPassword(password);</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>这四行分别配置了连接数据库的四大参数，这四大参数通过@Value的方式进行注入</p>
+</blockquote>
+<h3 id="第六步：编写MybatisConfig配置类">第六步：编写MybatisConfig配置类</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">MybatisConfig</span> &#123;</span><br><span class="line">    <span class="comment">//使用了mybatis整合bean的工厂类，不然会报错</span></span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">SqlSessionFactoryBean</span> <span class="title function_">sqlSessionFactoryBean</span><span class="params">(DataSource dataSource)</span>&#123;</span><br><span class="line">        <span class="comment">//直接在参数上写需要的数据源类型，spring会根据bean的类型自动依赖注入</span></span><br><span class="line">        <span class="type">SqlSessionFactoryBean</span> <span class="variable">sqlSessionFactoryBean</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">SqlSessionFactoryBean</span>();</span><br><span class="line">        <span class="comment">//设置别名，让com.hhh.pojo这个包下的类只需要写类名即可</span></span><br><span class="line">        sqlSessionFactoryBean.setTypeAliasesPackage(<span class="string">&quot;com.hhh.pojo&quot;</span>);</span><br><span class="line">        sqlSessionFactoryBean.setDataSource(dataSource);</span><br><span class="line">        <span class="keyword">return</span> sqlSessionFactoryBean;</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * 创建 MapperScannerConfigurer Mapper类对象，用来加载dao层接口</span></span><br><span class="line"><span class="comment">     * <span class="doctag">@return</span></span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">MapperScannerConfigurer</span> <span class="title function_">mapperScannerConfigurer</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="type">MapperScannerConfigurer</span> <span class="variable">mapperScannerConfigurer</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">MapperScannerConfigurer</span>();</span><br><span class="line">        <span class="comment">//扫描mapper</span></span><br><span class="line">        mapperScannerConfigurer.setBasePackage(<span class="string">&quot;com.hhh.dao&quot;</span>);</span><br><span class="line">        <span class="keyword">return</span> mapperScannerConfigurer;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<blockquote>
+<p>这个配置类有两个目的：</p>
+<p>1.返回一个SqlSessionFactory工厂类Bean对象</p>
+<p>2.扫描dao层的接口文件</p>
+<p>所以我写了两个方法</p>
+<p>第一个方法：返回值类型要写成<strong>SqlSessionFactoryBean，这是mybatis整合bean的工厂类</strong></p>
+<p>不能只写SqlSessionFactory</p>
+<p>在这个方法里配置了<strong>所有实体类的别名</strong>和配置了所<strong>需要的数据源</strong></p>
+<p>第二个方法：<strong>扫描了dao层的所有mapper接口文件</strong>，并返回MapperScannerConfigurer类型的bean对象</p>
+</blockquote>
+<h3 id="第七步：编写dao层的接口文件">第七步：编写dao层的接口文件</h3>
+<blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">StudentMapper</span> &#123;</span><br><span class="line">    <span class="comment">//根据id查询</span></span><br><span class="line">     <span class="meta">@Select(&quot;select id,name,age from student where id =#&#123;id&#125;;&quot;)</span></span><br><span class="line">     <span class="type">Student</span> <span class="title function_">findById</span><span class="params">(<span class="meta">@Param(&quot;id&quot;)</span>Integer id)</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h3 id="第八步：编写测试类">第八步：编写测试类</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">App</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="comment">//加载配置类</span></span><br><span class="line">        <span class="type">ApplicationContext</span> <span class="variable">ctx</span><span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AnnotationConfigApplicationContext</span>(SpringConfig.class);</span><br><span class="line">        <span class="type">StudentMapper</span> <span class="variable">studentMapper</span> <span class="operator">=</span> ctx.getBean(StudentMapper.class);</span><br><span class="line">      </span><br><span class="line">        <span class="type">Student</span> <span class="variable">student</span> <span class="operator">=</span> studentMapper.findById(<span class="number">1</span>);</span><br><span class="line">        System.out.println(student);</span><br><span class="line"> </span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>结果：</p>
+<p><img src="/csdn-blog/media/csdn/34ad6ae62fac59f806c38847.png" alt=""></p>
+<h3 id="这里也许就会有人疑惑：明明没有把StudentMapper类交给spring管理，为什么可以直接ctx-getBean-StudentMapper-class-获取bean对象？">这里也许就会有人疑惑：明明没有把StudentMapper类交给spring管理，为什么可以直接ctx.getBean(StudentMapper.class);获取bean对象？</h3>
+<p>我们先来打印一个这个studentMapper对象看看</p>
+<p><img src="/csdn-blog/media/csdn/fd4ed38230eadcd00b75a20a.png" alt=""></p>
+<p>MapperProxy接口代理对象，<strong>可见spring帮我们创建了一个 MapperProxy类型的bean</strong>，这是哪里创建的？</p>
+<p>这就是<strong>MybatisConfig配置类中mapperScannerConfigurer()方法通过扫描dao层</strong>的所有接口文件时创建的。</p>
+<h2 id="错误分析">错误分析</h2>
+<h2 id="第一个错误">第一个错误</h2>
+<blockquote>
+<p>com.alibaba.druid.support.logging.JakartaCommonsLoggingImpl info<br>
+信息: {dataSource-1} inited<br>
+7月 20, 2024 12:05:46 下午 com.alibaba.druid.support.logging.JakartaCommonsLoggingImpl error<br>
+严重: create connection SQLException, url: jdbc:mysql://localhost:3306/mysql_day2?serverTimezone=Asia/Shanghai&amp;useUnicode=true&amp;characterEncoding=UTF-8&amp;useSSL=false, errorCode 1045, state 28000<br>
+java.sql.SQLException: Access denied for user 'root'@'localhost' (using password: YES)</p>
+</blockquote>
+<p>无限循环报以上的错误</p>
+<h3 id="解决方法：">解决方法：</h3>
+<h4 id="1-jdbc-propetties配置文件中所有属性名加上前缀，如">1. jdbc.propetties配置文件中所有属性名加上前缀，如</h4>
+<p><img src="/csdn-blog/media/csdn/b2cfb4e05f26bfe1e5dd88aa.png" alt=""></p>
+<h4 id="2-注意看你写的配置文件里有没有多余的空格">2.注意看你写的配置文件里有没有多余的空格</h4>
+<h4 id="3-数据库驱动和数据库版本不一致">3.数据库驱动和数据库版本不一致</h4>
+<blockquote>
+<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">select VERSION();查询数据库版本</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/ca2424409b2cc817e2c3ebb3.png" alt=""></p>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!--        导入连接--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>mysql<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mysql-connector-java<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>8.0.13<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<p>这里我因为之前下载的数据库为8.30,没有这个高版本的数据库驱动，所以我还重新安装了数据库，哭</p>
+<h4 id="4-数据库驱动">4.数据库驱动</h4>
+<blockquote>
+<p>mysql5 使用的驱动为 com.mysql.jdbc.Driver</p>
+<p>mysql8 使用的驱动为 com.mysql.cj.jdbc.Driver</p>
+</blockquote>
+<p>我在使用了上述四种方法后还是报错，</p>
+<p>继续试了不使用外部文件，直接注入，依旧不行，把密码改成root,也不行，当时真的快崩溃了</p>
+<p>，但是我没有放弃，继续查看报错</p>
+<p><img src="/csdn-blog/media/csdn/941546b79cf32901db650558.png" alt=""></p>
+<blockquote>
+<p>errorCode 1045, state 28000</p>
+</blockquote>
+<p>我通过查询大量文章的得知1045时用户名和密码错误，但是我的配置文件里的用户名和密码都是正确的，所以我注意到了上面红字的部分，我看到别人的报错在@前面都会有他们自己的数据库用户名，但是我的没有显示用户名，<strong>我就在想是不是数据源的用户名没有传进去</strong>。我查看</p>
+<p><img src="/csdn-blog/media/csdn/1bb678314e1143f8c3f4392f.png" alt=""></p>
+<p>通过对比发现setName()并不是配置用户名的，我马上修改成<img src="/csdn-blog/media/csdn/1efa64ff13d4876838c61d4e.png" alt=""></p>
+<p>最后运行正确，历时一个下午，一个晚上（甚至做梦梦到），最后在早晨醒来时豁然开朗，发现错误。</p>
+<h2 id="还有第二个错误">还有第二个错误</h2>
+<blockquote>
+<p>create connection SQLException, url: jdbc:mysql://localhost:3306/mysql_day2, errorCode 0, state 01S00<br>
+java.sql.SQLException: The server time zone value 'ÖÐ¹ú±ê×¼Ê±¼ä' is unrecognized or represents more than one time zone. You must configure either the server or JDBC driver (via the serverTimezone configuration property) to use a more specifc time zone value if you want to utilize time zone support.</p>
+</blockquote>
+<h3 id="解决方法：-2">解决方法：</h3>
+<p>在url后面加上 ?serverTimezone=Asia/Shanghai&amp;useUnicode=true&amp;characterEncoding=UTF-8&amp;useSSL=false</p>
+<p>完整的jdbc.properties配置文件</p>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">jdbc.driver=com.mysql.cj.jdbc.Driver</span><br><span class="line">jdbc.url=jdbc:mysql://localhost:3306/mysql_day2?serverTimezone=Asia/Shanghai&amp;useUnicode=true&amp;characterEncoding=UTF-8&amp;useSSL=false</span><br><span class="line">jdbc.username=root</span><br><span class="line">jdbc.password=123456</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h2 id="Spring整合-junit">Spring整合 junit</h2>
+<p>导入所需要的依赖</p>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-test<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>5.2.10.RELEASE<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>junit<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>junit<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>4.12<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<p>测试</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//添加spring整合junit专用的类加载器</span></span><br><span class="line"><span class="meta">@RunWith(SpringJUnit4ClassRunner.class)</span></span><br><span class="line"><span class="comment">//加载spring配置类</span></span><br><span class="line"><span class="meta">@ContextConfiguration(classes= SpringConfig.class)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Test</span> &#123;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> StudentMapper studentMapper;<span class="comment">//这里会一直报错No beans of &#x27;StudentMapper&#x27; type found.</span></span><br><span class="line">    <span class="comment">//但是我们通过MybatisConfig配置类扫描了dao层的所有接口，会创建出一个代理类bean,所以不用管</span></span><br><span class="line">    <span class="meta">@org</span>.junit.Test</span><br><span class="line">    <span class="keyword">public</span> <span class="type">void</span> <span class="title function_">testFindById</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="type">Student</span> <span class="variable">student</span> <span class="operator">=</span> studentMapper.findById(<span class="number">1</span>);</span><br><span class="line">        System.out.println(student);</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line"> </span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>结果：<br>
+<img src="/csdn-blog/media/csdn/8d1bb800e0079b97222a7b38.png" alt=""></p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/140573832/" title="AOP面向切面编程"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">AOP面向切面编程</div></div><div class="info-2"><div class="info-item-1">原文 目录 AOP面向切面编程 AOP的核心概念 AOP的简单入门案例：测试一个方法使用的时间 第一步：导坐标 第二步：编写SpringConfig配置类 第三步：编写dao层 第四步：编写通知类，并导入AOP所需要的坐标 第五步：让spring开启AOP功能 测试： 错误分析： AOP的工作流程 AOP切入点表达式 使用通配符描述切入点 AOP通知类型 @Around注意事项 使用@Around环绕通知计算某个方法执行一万次的时间 AOP通知获取原方法的数据 获取切入点方法的参数 获取切入点方法返回值 获取切入点方法运行异常信息 小案例：去除密码空格  AOP面向切面编程 作用：在不改动源码的情况下进行功能增强 应用：  在工程运行慢的过程中，对目标方法进行耗时分析 对目标方法添加事务管理 对目标方法添加权限访问控制 ...  AOP的核心概念   连接点：程序执行过程中的任意位置，大多数为一个方法的执行 切入点：匹配连接点的式子 在springAOP中，一个切入点可以只描述一个方法，也可以匹配多个方法 通知：在切入点处执行的操作，也就是增强的内容 切面：描述通知与切入点的对应...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/140327224/" title="git和gitee的基本操作"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">git和gitee的基本操作</div></div><div class="info-2"><div class="info-item-1">原文 目录 git常见命令 1.初始化工作区(在某一文件路径下) 2.查看当前工作区的代码文件状态 3.将工作区的代码文件提交到暂存区 4.将暂存区的代码文件提交到本地仓库 5.工作区和暂存区文件差异化比较 6.暂存区和本地仓库的差异化比较 7.工作区和本地仓库差异化比较 8.版本回退（让工作区，暂存区，本地仓库的代码（文件内容）都发生改变） 9.查看提交日志 10.生成分支 11.查看所有分支 12.切换分支 13.合并分支 14.删除分支 使用Git连接gitee 1.连接 2.拉取仓库的代码 3.推送 4.查看连接的远程仓库 5.删除远程仓库的连接 6.克隆，新建一个文件夹，不用git init 初始化 将idea上的代码推送到gitee远程仓库上 第一步：在gitee上创建一个新的仓库 第二步：在idea中新建一个项目，并让该项目生成git本地仓库 第三步：书写代码并添加到暂存区和commit到本地仓库 第四步：远程连接仓库 ​编辑 从远程仓库克隆项目 ​编辑 拉取项目注意事项 1.需要修改maven的地址 2.需要修改sdk版本 ​编辑 3.修改编码版本 使用idea切...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/136499262/" title="多进程版本的服务器开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-06</div><div class="info-item-2">多进程版本的服务器开发</div></div><div class="info-2"><div class="info-item-1">原文 开发大致步骤： 父进程负责监听，子进程负责通信 1 先创建socket ，获得lfd监听文件描述符--socket(); 2 将lfd和本机IP ，PROT连接---bind(); 3 让lfd变成被动态---listen(); 4 while(1) { int cfd=accept()--&gt;获取连接 创建子进程--pid_t pid=fork (); if （pid&lt;0）//创建失败 { break; } else if(pid&gt;0)//父进程 { close(cfd)//关闭通信描述符 } else if(pid==0)//子进程 { close(lfd)//关闭监听描述符 while（1） { int n=read ()//读数据 if(n==0) { break；//退出循环 } write()//写数据 } close(cfd); exit(0)；//子进程退出，防止循环创建子进程 } close(lfd);//关闭监听文件描述符 return 0; } 注意点1： accept和read等阻塞函数会被信号打断，返回错误为EINTR,这种错误不应...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142184105/" title="xxl-job"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-13</div><div class="info-item-2">xxl-job</div></div><div class="info-2"><div class="info-item-1">原文 目录 XXL-JOB XXL-JOB概述 配置xxl-job-admin(xxl-job管理系统) 1. 使用数据库初始化脚本生成xxl-job所需要的数据库表 2.基于docker布置xxl-job-admin 3.基于windows主机访问xxl-job-admin服务 配置xxl-job任务 1.springboot导入xxl-job依赖 2.配置application连接xxl-job-admin(通过心跳端口让xxl-job-admin来管理不同的xxl-job) 3.通过XxlJobConfig配置类加载配置信息，实现xxljob相关资源的初始化工作 4.配置任务（通过@xxlJob注解） 5.启动springboot项目（xxl-job执行器启动） 在xxl-job-admin管理xxl-job(执行器) 1.在手动xxl-job-admin手动添加执行器 2.在xxl-job-admin手动添加任务执行器 3.启动任务执行器 cron表达式 cron表达式时间取值范围： cron表达式语法 cron表达式阅读练习 使用xxl-job来定时采集股票数据 1.定...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142368621/" title="sharding-jdbc分库分表"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-22</div><div class="info-item-2">sharding-jdbc分库分表</div></div><div class="info-2"><div class="info-item-1">原文 目录 分库分表 分库分表概述 分库分表的方式 一.垂直分表 1.定义 2.优势 3.垂直分表的原则 二.垂直分库 1.垂直分表存在的问题 2.垂直分库的定义 3.垂直分库的优势 4.垂直分库的缺点 三.水平分表 1.定义 2.优势 3.缺点 四.水平分库 1.定义 2.优势 分库分表总结 sharding-jdbc 一.sharding-jdbc简介 二.sharding-jdbc的重要名词介绍 三.sharding-jdbc执行原理 举例 1.首先开发者编写sql语句 2.sql解析 3.执行器优化 4.sql路由 5.改写sql 6. sql执行 7.结果归并 四.sharding-jdbc分片方式介绍 sharding-jdbc配置步骤 基于inline实现水平分表 1.准备数据库 2.导入sharding-jdbc依赖 3.在application文件中书写配置 4.插入测试 ​编辑 基于inline实现水平分库分表 1.准备数据库 2.application配置 测试 实现sharding-jdbc广播表 1.准备数据库 2.application配置 3.测试 ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141571789/" title="swagger,Knife4j和Yapi"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-26</div><div class="info-item-2">swagger,Knife4j和Yapi</div></div><div class="info-2"><div class="info-item-1">原文 目录 swagger swagger的作用 swagger的使用 一.导入依赖 二.创建swagger配置类，交给SpringIoC容器管理 三.使用swagger依赖的注解来给接口层(controller)的各种方法进行注释 @Api @ApiOperation @ ApiImplicitParam @ApiModel @ApiModelProperty 四：访问ui页面 Knife4j Knife4j的作用 knife4j的使用 一：导入依赖 二：在swagger配置类中开启knife4j 三：访问knife4j Yapi Yapi的下载 一:在虚拟机中docker拉取mongoDB并启动 二：拉取yapi镜像包 三：自定义config.json 四:启动yapi 五：访问yapi 使用yapi同步本地主机的swagger 总结  swagger swagger的作用  使得前后端分离开发更加方便，有利于团队协作; 接口文档在线自动生成，降低后端开发人员编写接口文档的负担; 接口功能测试; 使用Swagger只需要按照它的规范去定义接口及接口相关的信息，再通过Swagg...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143258304/" title="es实现自动补全"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-26</div><div class="info-item-2">es实现自动补全</div></div><div class="info-2"><div class="info-item-1">原文 目录 自动补全 拼音分词器 安装拼音分词器 第一步：下载zip包，并解压缩 第二步：去docker找到es-plugins数据卷挂载的位置，并进入这个目录 第三步：把拼音分词器的安装包拖到这个目录下 第四步：重启es 第五步：测试拼音分词器 自定义分词器 如何自定义分词器呢 ​编辑 声明自定义分词器的语法如下： 测试自定义的分词器 总结： 自动补全查询 实现酒店搜索框自动补全 修改酒店索引库的映射结构 修改HotelDoc实体类 批量插入数据到es的hotel库中 自动补全查询的JavaAPI 实现搜索框自动补全 controller service 结果 分析  自动补全 当用户在搜索框输入字符时，我们应该提示出与该字符有关的搜索项，如图：  这种根据用户输入的字母，提示完整词条的功能，就是自动补全了。 因为需要根据拼音字母来推断，因此要用到拼音分词功能。 拼音 分词器 要实现根据字母做补全，就必须对文档按照拼音分词。在 GitHub 上恰好有elasticsearch的拼音分词插件。地址：GitHub - infinilabs/analysis-pinyin: 🛵 T...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/135908006/" title="linux中常用的命令"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-08</div><div class="info-item-2">linux中常用的命令</div></div><div class="info-2"><div class="info-item-1">原文 一：tree命令 （码字不易，关注一下吧，w~~w) 以树状形式查看指定目录内容。 tree    --树状显示当前目录下的文件信息。 tree 目录  --树状显示指定目录下的文件信息。 注意： tree只能查看目录内容，不能查看普通文件的内容。 一个目录保存了一些文件的文件位置。 二：ls 命令 查看指定目录下的文件信息。 一：ls --显示当前目录下的文件信息 ls -目录 --显示该目录下的文件信息 二： 相关参数 -a:列出当前目录下的所有文件 有.当前目录，..当前目录的上一级目录，隐藏文件（以.开头的文件名 ），普通文件。 -l:列出文件的详细信息 如下图  第一个字符表示文件类型 -表示普通文件 d表示目录 l表示符号链接 s表示套接字 p表示管道 b表示块设备 c表示字符设备 234字符：文件所有者对文件的操作权限 567字符：文件所属组用户对文件的操作权限 8910字符：其他人对文件的操作权限 硬链接 计数： 目录：表示该目录下的所有目录总和，但是不包含该目录的子目录下的目录文件数                                     ...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Spring%E6%95%B4%E5%90%88mybatis%E5%BC%80%E5%8F%91%E6%AD%A5%E9%AA%A4"><span class="toc-text">Spring整合mybatis开发步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%88%9B%E5%BB%BA%E6%88%91%E4%BB%AC%E7%9A%84%E6%95%B0%E6%8D%AE%E8%A1%A8"><span class="toc-text">第一步：创建我们的数据表</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E7%BC%96%E5%86%99%E5%AF%B9%E5%BA%94%E7%9A%84%E5%AE%9E%E4%BD%93%E7%B1%BB"><span class="toc-text">第二步：编写对应的实体类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E5%9C%A8pom-xml-%E4%B8%AD%E5%AF%BC%E5%85%A5%E6%88%91%E4%BB%AC%E6%89%80%E9%9C%80%E8%A6%81%E7%9A%84%E5%9D%90%E6%A0%87"><span class="toc-text">第三步：在pom. xml 中导入我们所需要的坐标</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#spring%E6%89%80%E4%BE%9D%E8%B5%96%E7%9A%84%E5%9D%90%E6%A0%87"><span class="toc-text">spring所依赖的坐标</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#mybatis%E6%89%80%E4%BE%9D%E8%B5%96%E7%9A%84%E5%9D%90%E6%A0%87"><span class="toc-text">mybatis所依赖的坐标</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#druid%E6%95%B0%E6%8D%AE%E6%BA%90%E5%9D%90%E6%A0%87"><span class="toc-text">druid数据源坐标</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E5%BA%93%E9%A9%B1%E5%8A%A8%E4%BE%9D%E8%B5%96"><span class="toc-text">数据库驱动依赖</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E7%BC%96%E5%86%99SpringConfig%E9%85%8D%E7%BD%AE%E7%B1%BB"><span class="toc-text">第四步：编写SpringConfig配置类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5%EF%BC%9A%E7%BC%96%E5%86%99%E6%95%B0%E6%8D%AE%E6%BA%90%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%88%E7%9B%AE%E7%9A%84%EF%BC%9A%E8%BF%94%E5%9B%9E%E4%B8%80%E4%B8%AA%E6%95%B0%E6%8D%AE%E6%BA%90bean%E5%AF%B9%E8%B1%A1%EF%BC%89"><span class="toc-text">第五步：编写数据源配置类（目的：返回一个数据源bean对象）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E5%85%AD%E6%AD%A5%EF%BC%9A%E7%BC%96%E5%86%99MybatisConfig%E9%85%8D%E7%BD%AE%E7%B1%BB"><span class="toc-text">第六步：编写MybatisConfig配置类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%83%E6%AD%A5%EF%BC%9A%E7%BC%96%E5%86%99dao%E5%B1%82%E7%9A%84%E6%8E%A5%E5%8F%A3%E6%96%87%E4%BB%B6"><span class="toc-text">第七步：编写dao层的接口文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E5%85%AB%E6%AD%A5%EF%BC%9A%E7%BC%96%E5%86%99%E6%B5%8B%E8%AF%95%E7%B1%BB"><span class="toc-text">第八步：编写测试类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%BF%99%E9%87%8C%E4%B9%9F%E8%AE%B8%E5%B0%B1%E4%BC%9A%E6%9C%89%E4%BA%BA%E7%96%91%E6%83%91%EF%BC%9A%E6%98%8E%E6%98%8E%E6%B2%A1%E6%9C%89%E6%8A%8AStudentMapper%E7%B1%BB%E4%BA%A4%E7%BB%99spring%E7%AE%A1%E7%90%86%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8F%AF%E4%BB%A5%E7%9B%B4%E6%8E%A5ctx-getBean-StudentMapper-class-%E8%8E%B7%E5%8F%96bean%E5%AF%B9%E8%B1%A1%EF%BC%9F"><span class="toc-text">这里也许就会有人疑惑：明明没有把StudentMapper类交给spring管理，为什么可以直接ctx.getBean(StudentMapper.class);获取bean对象？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%94%99%E8%AF%AF%E5%88%86%E6%9E%90"><span class="toc-text">错误分析</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E4%B8%AA%E9%94%99%E8%AF%AF"><span class="toc-text">第一个错误</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95%EF%BC%9A"><span class="toc-text">解决方法：</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-jdbc-propetties%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E4%B8%AD%E6%89%80%E6%9C%89%E5%B1%9E%E6%80%A7%E5%90%8D%E5%8A%A0%E4%B8%8A%E5%89%8D%E7%BC%80%EF%BC%8C%E5%A6%82"><span class="toc-text">1. jdbc.propetties配置文件中所有属性名加上前缀，如</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E6%B3%A8%E6%84%8F%E7%9C%8B%E4%BD%A0%E5%86%99%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E9%87%8C%E6%9C%89%E6%B2%A1%E6%9C%89%E5%A4%9A%E4%BD%99%E7%9A%84%E7%A9%BA%E6%A0%BC"><span class="toc-text">2.注意看你写的配置文件里有没有多余的空格</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%95%B0%E6%8D%AE%E5%BA%93%E9%A9%B1%E5%8A%A8%E5%92%8C%E6%95%B0%E6%8D%AE%E5%BA%93%E7%89%88%E6%9C%AC%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="toc-text">3.数据库驱动和数据库版本不一致</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E6%95%B0%E6%8D%AE%E5%BA%93%E9%A9%B1%E5%8A%A8"><span class="toc-text">4.数据库驱动</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%BF%98%E6%9C%89%E7%AC%AC%E4%BA%8C%E4%B8%AA%E9%94%99%E8%AF%AF"><span class="toc-text">还有第二个错误</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95%EF%BC%9A-2"><span class="toc-text">解决方法：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Spring%E6%95%B4%E5%90%88-junit"><span class="toc-text">Spring整合 junit</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

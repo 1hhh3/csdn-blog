@@ -1,0 +1,397 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>MySQL的事务，函数和索引 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 事务 数据库的事务是一种机制，一种操作序列，包含了一组数据库的操作命令 简单了解：如果一个包含多个步骤的业务操作，被业务管理，要么这些操作同时操作成功，要么同时操作失败 事务是一个不可分割的工作逻辑单元，可以在事务中写多种sql语句 MYSQL的事务机制  1.自动提交（默认） 每执行一行SQL语句，就开启一个事务，SQL提交完成，事务提交（一行SQL一个事务） 2.手动提交（自己写代码）">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MySQL的事务，函数和索引">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/138259247/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 事务 数据库的事务是一种机制，一种操作序列，包含了一组数据库的操作命令 简单了解：如果一个包含多个步骤的业务操作，被业务管理，要么这些操作同时操作成功，要么同时操作失败 事务是一个不可分割的工作逻辑单元，可以在事务中写多种sql语句 MYSQL的事务机制  1.自动提交（默认） 每执行一行SQL语句，就开启一个事务，SQL提交完成，事务提交（一行SQL一个事务） 2.手动提交（自己写代码）">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-04-28T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.904Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "MySQL的事务，函数和索引",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/138259247/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-04-28T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.904Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/138259247/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'MySQL的事务，函数和索引',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">MySQL的事务，函数和索引</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">MySQL的事务，函数和索引</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-04-28T04:00:00.000Z" title="发表于 2024-04-28 12:00:00">2024-04-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.904Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/138259247">原文</a></p>
+<h2 id="事务">事务</h2>
+<p>数据库的事务是一种机制，一种操作序列，包含了<strong>一组数据库的操作命令</strong></p>
+<p>简单了解：如果一个包含多个步骤的业务操作，被业务管理，要么这些操作<strong>同时操作成功，要么同时操作失败</strong></p>
+<p>事务是一个不可分割的工作逻辑单元，可以在事务中写多种sql语句</p>
+<h3 id="MYSQL的事务机制">MYSQL的事务机制</h3>
+<blockquote>
+<p>1.自动提交（默认）</p>
+<p>每执行一行SQL语句，就开启一个事务，SQL提交完成，事务提交（一行SQL一个事务）</p>
+<p>2.手动提交（自己写代码）</p>
+<p>先开启事务，在执行多条SQL语句，提交事务（回滚）</p>
+</blockquote>
+<h3 id="事务的使用操作机制">事务的使用操作机制</h3>
+<blockquote>
+<p>1.开启事务</p>
+<p>START TRANSACTION</p>
+<p>2.执行多行sql语句</p>
+<p>COMMIT</p>
+<p>3.提交事务(成功) | 回滚事务（失败）</p>
+<p>ROLLBACK</p>
+</blockquote>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">create table</span> people</span><br><span class="line">(</span><br><span class="line">    id <span class="type">int</span> <span class="keyword">primary key</span> auto_increment,</span><br><span class="line">    name <span class="type">varchar</span>(<span class="number">10</span>),</span><br><span class="line">    money <span class="type">int</span></span><br><span class="line">);</span><br><span class="line"><span class="keyword">insert into</span> mysql_day2.people (id, name,money) <span class="keyword">VALUE</span> (<span class="keyword">null</span>,<span class="string">&#x27;小何&#x27;</span>,<span class="number">1000</span>),(<span class="keyword">null</span>,<span class="string">&#x27;小美&#x27;</span>,<span class="number">500</span>);</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 1.开启事务</span></span><br><span class="line"><span class="keyword">start</span> transaction;</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 2.转账</span></span><br><span class="line"><span class="keyword">update</span> people <span class="keyword">set</span> money<span class="operator">=</span>money<span class="number">-500</span> <span class="keyword">where</span> name <span class="operator">=</span><span class="string">&#x27;小何&#x27;</span>;</span><br><span class="line"><span class="keyword">update</span> people <span class="keyword">set</span> money<span class="operator">=</span>money<span class="operator">+</span><span class="number">500</span> <span class="keyword">where</span> name <span class="operator">=</span><span class="string">&#x27;小美&#x27;</span>;</span><br><span class="line"> </span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 3.提交事务,不提交不改变</span></span><br><span class="line"><span class="keyword">commit</span> ;</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 3.回滚事务(回到原来的情况)</span></span><br><span class="line"><span class="keyword">rollback</span>;</span><br></pre></td></tr></table></figure></p>
+<h3 id="事务的四大特性（ACID）">事务的四大特性（ACID）</h3>
+<p>1.持久性（Durability）</p>
+<p>当事务提交或回滚后，数据库会持久化的保存数据</p>
+<p>2.隔离性(Isolation)</p>
+<p>多个用户并发的访问数据库时，一个用户的事务不能被其他用户的事务干扰，多个并发的事务之间相互隔离</p>
+<p>3.原子性(Atomicity)</p>
+<p>原子是不可分割的最小操作单位，事务要么同时成功，要么同时失败</p>
+<p>4.一致性(Consistency)</p>
+<p>事务操作前后，数据总量不变</p>
+<h3 id="事务的隔离级别">事务的隔离级别</h3>
+<p>事务在操作时的理想状态，多个事务之间相互不影响，如果隔离级别设置不当就可能引发1并发访问问题，一个事务就相当与一个线程</p>
+<table>
+<thead>
+<tr>
+<th>并发访问的问题</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>脏读</td>
+<td>一个事务读取到了另一个事务尚未提交的数据</td>
+</tr>
+<tr>
+<td>不可重复读</td>
+<td>一个事务多次读取时数据是不一致的，这是其他事务update时引发的问题(已经commit)</td>
+</tr>
+<tr>
+<td>幻读（虚读）</td>
+<td>一个事务内读取到别的事务插入或删除的数据（别的事务commit后），导致前后读取记录<strong>行数</strong>不同，这是insert和delete时引发的问题</td>
+</tr>
+</tbody>
+</table>
+<p>因此MYSQL数据库规范规定了4种隔离级别，用于解决上述出现的事务并发问题</p>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>名字</th>
+<th>隔离级别</th>
+<th>脏读</th>
+<th>不可重复读</th>
+<th>幻读</th>
+<th>数据库默认隔离级别</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>读未提交</td>
+<td>read uncommited</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>读已提交</td>
+<td>read commited</td>
+<td>否</td>
+<td>是</td>
+<td>是</td>
+<td>Oracle,SQL server</td>
+</tr>
+<tr>
+<td>3</td>
+<td>可重复读</td>
+<td>repeatable read</td>
+<td>否</td>
+<td>否</td>
+<td>是</td>
+<td>MySQL</td>
+</tr>
+<tr>
+<td>4</td>
+<td>串行化（相当与单线程）</td>
+<td>serializable</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="函数">函数</h2>
+<h3 id="日期函数">日期函数</h3>
+<p><img src="/csdn-blog/media/csdn/05b0dde5d2a9c8bb0c8a764b.png" alt=""></p>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 获得系统当前的日期和时间</span></span><br><span class="line"><span class="keyword">select</span> now();</span><br><span class="line"><span class="comment">-- 获取系统当前的日期</span></span><br><span class="line"><span class="keyword">select</span> curdate();</span><br><span class="line"><span class="comment">-- 获取系统当前的时间</span></span><br><span class="line"><span class="keyword">select</span> curtime();</span><br><span class="line"><span class="keyword">create table</span> people</span><br><span class="line">(</span><br><span class="line">    id <span class="type">int</span> <span class="keyword">primary key</span> auto_increment,</span><br><span class="line">    name <span class="type">varchar</span>(<span class="number">10</span>),</span><br><span class="line">    birthday <span class="type">date</span></span><br><span class="line">);</span><br><span class="line"><span class="keyword">insert into</span> people (id, name, birthday) <span class="keyword">VALUE</span> (<span class="keyword">null</span>,<span class="string">&#x27;aaa&#x27;</span>,curdate());</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 获取年月日</span></span><br><span class="line"><span class="keyword">select</span> <span class="keyword">year</span>(curdate());</span><br><span class="line"><span class="keyword">select</span> <span class="keyword">month</span>(curdate());</span><br><span class="line"><span class="keyword">select</span> <span class="keyword">day</span>(curdate());</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 获取一年的第几周</span></span><br><span class="line"><span class="keyword">select</span> week(curdate());</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 获取学生的生日日期（不包括年）</span></span><br><span class="line"><span class="keyword">select</span> name,<span class="keyword">month</span>(birthday),<span class="keyword">day</span>(birthday) <span class="keyword">from</span> people;</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 把月日连在一起，使用函数concat()</span></span><br><span class="line"><span class="keyword">select</span> name,concat(<span class="keyword">month</span>(birthday),<span class="string">&#x27;月&#x27;</span>,<span class="keyword">day</span>(birthday),<span class="string">&#x27;日&#x27;</span>) <span class="keyword">from</span> people;</span><br></pre></td></tr></table></figure></p>
+<p>select name,month(birthday),day(birthday) from people;的结果</p>
+<p><img src="/csdn-blog/media/csdn/e222fda045774d22ba52eccb.png" alt=""></p>
+<p>select name,concat(month(birthday),'月',day(birthday),'日') from people;的结果</p>
+<p><img src="/csdn-blog/media/csdn/25b7de1a21fe563da9348e90.png" alt=""></p>
+<h3 id="判断函数：casewhen">判断函数：casewhen</h3>
+<p>语法</p>
+<blockquote>
+<p>case 列</p>
+<p>when 条件一 then 结果一</p>
+<p>when 条件二 then 结果二</p>
+<p>....</p>
+<p>else</p>
+<p>结果N</p>
+<p>end;</p>
+<p><strong>如果没有写else且不满足上述条件返回null</strong></p>
+</blockquote>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">create table</span> people2</span><br><span class="line">(</span><br><span class="line">    id <span class="type">int</span> <span class="keyword">primary key</span> auto_increment,</span><br><span class="line">    name <span class="type">varchar</span>(<span class="number">10</span>) <span class="keyword">not null</span> <span class="keyword">unique</span>,</span><br><span class="line">    sex <span class="type">int</span> <span class="keyword">default</span> <span class="number">0</span></span><br><span class="line">);</span><br><span class="line"><span class="keyword">insert into</span> people2 <span class="keyword">values</span>(<span class="keyword">null</span>,<span class="string">&#x27;aaa&#x27;</span>,<span class="number">1</span>),(<span class="keyword">null</span>,<span class="string">&#x27;bbb&#x27;</span>,<span class="number">1</span>),(<span class="keyword">null</span>,<span class="string">&#x27;ccc&#x27;</span>,<span class="number">2</span>),(<span class="keyword">null</span>,<span class="string">&#x27;ddd&#x27;</span>,<span class="number">1</span>);</span><br><span class="line"> </span><br><span class="line"><span class="keyword">select</span> id, name,</span><br><span class="line">    <span class="keyword">case</span> sex</span><br><span class="line">        <span class="keyword">when</span> <span class="number">1</span> <span class="keyword">then</span> <span class="string">&#x27;男&#x27;</span></span><br><span class="line">        <span class="keyword">when</span> <span class="number">2</span> <span class="keyword">then</span> <span class="string">&#x27;女&#x27;</span></span><br><span class="line">        <span class="keyword">else</span> <span class="string">&#x27;保密&#x27;</span></span><br><span class="line">    <span class="keyword">end</span> <span class="keyword">AS</span> gender</span><br><span class="line"><span class="keyword">from</span> people2;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/d6a91e8724878cb8f1b33d98.png" alt=""></p>
+<h3 id="字符函数">字符函数</h3>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 获取字符串长度</span></span><br><span class="line"><span class="keyword">select</span> <span class="keyword">char_length</span>(<span class="string">&#x27;iamyou&#x27;</span>);</span><br><span class="line"><span class="keyword">select</span> <span class="keyword">char_length</span>(name) <span class="keyword">from</span> people2;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/3680b5491f52cb8bebefd60f.png" alt=""></p>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 拼接字符串</span></span><br><span class="line"><span class="keyword">select</span> concat(<span class="string">&#x27;i&#x27;</span>,<span class="string">&#x27;love&#x27;</span>,<span class="string">&#x27;you&#x27;</span>);</span><br><span class="line"><span class="keyword">select</span> concat(id,<span class="string">&#x27;号&#x27;</span>,name) <span class="keyword">from</span> people2;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/c3731183f4e2bc3209fe90cd.png" alt=""></p>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"> </span><br><span class="line"><span class="comment">-- 转大小写</span></span><br><span class="line"><span class="keyword">select</span> <span class="built_in">lower</span>(<span class="string">&#x27;IAM&#x27;</span>);</span><br><span class="line"><span class="keyword">select</span> <span class="built_in">upper</span>(<span class="string">&#x27;yyy&#x27;</span>);</span><br><span class="line"><span class="keyword">select</span> concat(id,<span class="string">&#x27;号&#x27;</span>,<span class="built_in">upper</span>(name)) <span class="keyword">from</span> people2;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/49df0b92d31860ed858d7101.png" alt=""></p>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 截取字符串</span></span><br><span class="line"><span class="keyword">select</span> substr(<span class="string">&#x27;iamhhhh&#x27;</span>,<span class="number">4</span>,<span class="number">4</span>);<span class="comment">-- 索引从1开始，从四位置开始截取长度为4的字符串，结果是hhhh</span></span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 去除字符串的前后空格,中间空格不会去除</span></span><br><span class="line"><span class="keyword">select</span> <span class="built_in">trim</span>(<span class="string">&#x27;    iam  y   &#x27;</span>);<span class="comment">-- iam  y</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="数学函数">数学函数</h3>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">-- 从0到1取一个随机数</span></span><br><span class="line"><span class="keyword">select</span> rand();</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 四舍五入保留几位小数</span></span><br><span class="line"><span class="keyword">select</span> round(<span class="number">3.123445</span>,<span class="number">3</span>);</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 不四舍五入保留几位小数</span></span><br><span class="line"><span class="keyword">select</span> <span class="keyword">truncate</span>(<span class="number">3.12342</span>,<span class="number">2</span>);</span><br><span class="line"> </span><br><span class="line"><span class="comment">-- 获取最小值</span></span><br><span class="line"><span class="keyword">select</span> least(<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>);<span class="comment">-- 1</span></span><br><span class="line"><span class="comment">-- 获取最大值</span></span><br><span class="line"><span class="keyword">select</span> greatest(<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>);<span class="comment">-- 3</span></span><br></pre></td></tr></table></figure></p>
+<h2 id="索引">索引</h2>
+<p>索引是帮助MySQL高效获取数据的数据结构（B+树）</p>
+<p>索引是创建在表中的某些列种</p>
+<h3 id="创建索引语法">创建索引语法</h3>
+<blockquote>
+<p>1）创建索引</p>
+<p>1.创建普通索引</p>
+<p>create index 索引名 on 表名(字段);</p>
+<p>2.创建唯一索引</p>
+<p>create unique index 索引名 on 表名(字段);</p>
+<p>3.创建普通组合索引</p>
+<p>create index 索引名 on 表名(字段1，字段名2...);</p>
+<p>4.创建唯一组合索引</p>
+<p>create unique index 索引吗 on 表名(字段名1，字段名2...);</p>
+<p>注意：</p>
+<p>1.如果在一张表中创建多个索引，要保证索引名是不能重复的</p>
+<p>2.主键索引 primary key 无法通过此方式创建</p>
+<p>主键索引，默认在创建表时指定主键列(primary key)，就自动添加了</p>
+<p>2）在已有表的字段上修改表时指定</p>
+<p>1.添加一个主键，这意味着索引值必须是唯一的，且不为null</p>
+<p>alter table 表名 primary key（字段）--默认索引名:primary</p>
+<p>2.添加唯一索引(除了null可以出现多次)</p>
+<p>alter table add unique （字段）；--默认索引名：字段名</p>
+<p>3.添加普通索引,索引值可以出现多次</p>
+<p>alter table 表名 add index(字段);-- 默认索引吗:字段名</p>
+</blockquote>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">create table</span> people3</span><br><span class="line">(</span><br><span class="line">    id <span class="type">int</span> <span class="keyword">primary key</span> auto_increment,<span class="comment">-- 主键索引</span></span><br><span class="line">    tel <span class="type">varchar</span>(<span class="number">20</span>) <span class="keyword">unique</span>,<span class="comment">-- 唯一索引</span></span><br><span class="line">    name <span class="type">varchar</span>(<span class="number">10</span>)</span><br><span class="line">);</span><br><span class="line"><span class="comment">-- 给名字字段添加普通索引</span></span><br><span class="line"><span class="keyword">create</span> index idx_people3_name <span class="keyword">on</span> people3(name);</span><br></pre></td></tr></table></figure></p>
+<h3 id="索引的数据结构">索引的数据结构</h3>
+<p>B+Tree:</p>
+<p>B+Tree将树分为叶子节点和非叶子节点，其中非叶子节点只存储索引+指针，而叶子节点存储索引+数据。</p>
+<h3 id="创建索引的原则">创建索引的原则</h3>
+<blockquote>
+<p>1.字段内容的可识别度不能低于70%，字段内数据<strong>唯一值的个数不能低于70%</strong>,如age字段，不同的内容就有很多，而sex（性别）的内容就只有两种，不适合创建索引</p>
+<p>2.经常使用<strong>where条件搜索</strong>的字段，例如id,name字段</p>
+<p>3.<strong>经常使用表连接的字段（内连接，外连接），可以加快连接的速度</strong></p>
+<p>4.经常<strong>排序</strong>的字段 order by ，因为索引已经排序过。</p>
+</blockquote>
+<h3 id="索引失效">索引失效</h3>
+<blockquote>
+<ol>
+<li>模糊查询（like）走的是表查询（一个一个查），索引失效</li>
+<li>在索引列上进行运算操作（函数），索引失效</li>
+<li>范围查询右边的列，不能使用索引</li>
+<li>字符串不加单引号，索引失效</li>
+<li>用or分割开的条件，如果or前的条件的列有索引，or后面的列没有索引，那么涉及的索引都不会用到</li>
+<li>is null,is not null有时索引失效</li>
+<li>in走索引，not in 索引失效</li>
+</ol>
+</blockquote>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/138292594/" title="JDBC 常用的API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">JDBC 常用的API</div></div><div class="info-2"><div class="info-item-1">原文 JDBC是通过IDEA来操作数据库 简单的例子 12345678910111213141516171819202122232425262728public class jdbcStart &#123;    @Test    public void testjdbc()throws Exception    &#123;        //1.注册驱动（确认使用哪个数据库）        Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);        //2.连接数据库（获取到一个数据库连接对象）        String url=&quot;jdbc:mysql://127.0.0.1:3306/mysql_day2&quot;;        Connection connection = DriverManager.getConnection(url, &quot;root&quot;, &quot;123456&quot;);        //3.编写sql语句        String sql=&quo...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/138229982/" title="mysql的多表查询和子查询"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">mysql的多表查询和子查询</div></div><div class="info-2"><div class="info-item-1">原文 多表查询：查询数据时，需要使用多张表来查询 多表查询分类：  1.内连接查询 2.外连接查询 3.子查询  笛卡尔积： 123456789101112131415161718create table class(    id int primary key auto_increment,    name varchar(10));create table student(    id int primary key auto_increment,    name varchar(10),    class_id int,    constraint FK_student_class_id foreign key(class_id) references class(id)); insert into class(name) values (&#x27;清北班&#x27;),(&#x27;冲刺班&#x27;);insert into student(name,class_id) values (&#x27;aaa&#x27;,1),(&#x27;bbb&#x27;,1),(&...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/143129326/" title="RestHighLevelClient操作es查询文档"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-21</div><div class="info-item-2">RestHighLevelClient操作es查询文档</div></div><div class="info-2"><div class="info-item-1">原文 目录 利用RestHighLevelClient客户端操作es查询文档 查询match_all dsl语句： ​编辑 java代码 小结 match字段全文检索查询 dsl语句 java代码 multi_match多字段全文检索查询 dsl语句 java代码 term精确查询 dsl语句 java代码 range范围查询 dsl语句 java代码 bool查询 dsl语句 java代码 算分查询 dsl语句 java代码 排序和分页 dsl语句 java代码 高亮显示 dsl语句 ​编辑 java代码  利用RestHighLevelClient客户端操作es查询文档 查询match_all dsl语句：   java代码   第一步，创建SearchRequest对象，指定索引库名   第二步，利用request.source()构建DSL，DSL中可以包含查询、分页、排序、高亮等  query()：代表查询条件，利用QueryBuilders.matchAllQuery()构建一个match_all查询的DSL    第三步，利用client.search()发送请求，...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/135962261/" title="linux中的静态库和共享库"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-08</div><div class="info-item-2">linux中的静态库和共享库</div></div><div class="info-2"><div class="info-item-1">原文 库：库是二进制文件，是源代码文件的另一种表现形式，是加了密的源代码；是一些功能相近或者相似函数的集合体 库的使用： 头文件--包含了库函数的声明 库文件--包含了库函数的代码实现 注意：库不能单独使用，只能作为其他执行程序的一部分完成某些功能，也就是说只能被其他程序调用才能实现 库分为静态库和共享库 静态库： 静态库是一些目标代码的集合 ，是在可执行程序运行前就已经加入到执行码中，成为执行程序的一部分。以.a为文件后缀名。 命名： 前缀：lib   库名称：自定义    后缀：.a 静态库的制作： 1 把.c文件编写成.o文件 gcc -c t1.c t2.c 2使用ar 命令将.o文件打包成.a文件 ar rcs  libx.a（库名字） t1.o t2.o 静态库的使用: gcc -o m m.c -I/.(头文件所在目录）  -L./(库文件所在目录） -lxt(l+库文件名） 如图： t.h头文件内容：  这是t1.c t2.c 内容：  这是m.c文件：                     执行者两步制作库：  使用：  动态库： 动态库在程序编译时并不会被连...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137203522/" title="Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-01</div><div class="info-item-2">Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API</div></div><div class="info-2"><div class="info-item-1">原文 Object类： public String toString();  Returns a string representation of the object. 基本作用：返回对象的字符串表示形式 存在的意义：让子类重写，以便返回子类对象的内容  123456789101112131415161718192021222324252627282930313233343536public class student &#123;    private String name;    private int age;     public student() &#123;    &#125;     public student(String name, int age) &#123;        this.name = name;        this.age = age;    &#125;     public String getName() &#123;        return name;    &#125;     public void setName(...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141269597/" title="Linux安装redis和使用redisDesktop连接"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-16</div><div class="info-item-2">Linux安装redis和使用redisDesktop连接</div></div><div class="info-2"><div class="info-item-1">原文 目录 Linux安装redis及启动 第一步：下载redis压缩包 第二步：下载gcc-c++ 第三步：解压redis文件 第四步：进入redis-4.0.0.0目录执行make命令 第五步：安装redis到redis目录 第五步：复制redis.conf配置文件 第六步：在redis/bin目录下启动redis服务端 第七步：启动redis客户端 第八步：关闭redis服务端 第一种方式：直接在redis关闭服务端，使用shutdown 第二种方式：使用kill -9 redis服务端进程号 使用redisDesktop 第一步：暴露Linux虚拟机6379端口 第二步：修改redis.conf文件 第三步：重新启动redis 第三步：使用redisDesktop连接redis  Linux安装redis及启动 第一步：下载redis压缩包 找到redis官网（Downloads - Redis）  我选择的是4.0.0版本 下载后把该压缩包文件上传到 Linux 上 第二步：下载gcc-c++ 1yum install gcc-c++ 第三步：解压redis文件  /u...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-09</div><div class="info-item-2">动态配置中心的搭建</div></div><div class="info-2"><div class="info-item-1">原文 目录 一.动态配置值注入流程 1.启动时字段值注入 2.运行时动态更新 二.bean的生命周期 三.业务实现 1.需要执行的后处理器方法 2.注解的定义 3.常量的定义 4.监听redis消息的接口 四.编写配置类 1.动态配置中心的配置类实现BeanPostProcessor的后置处理方法。 2.配置类，用来注册redission，服务类，监听器类，还有redis的订阅频道 3.属性类 五.测试  我们想要实现动态配置，先了解一下流程 一.动态配置值注入流程 1.启动时字段值注入 在 Spring Boot 启动过程中，[DynamicConfigCenterAutoConfig] 类实现了 BeanPostProcessor 接口，通过 postProcessAfterInitialization 方法处理所有 Bean 的初始化后操作。 具体流程如下：  当任何 Bean 初始化完成后，调用 自定义proxyObject 方法 检查 Bean 中是否有使用 @DDCValue 注解的字段 解析注解中的值，格式为 &quot;key:defaultValue&quot;...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/140858705/" title="SpringBoot整合Juint，ssm框架"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-01</div><div class="info-item-2">SpringBoot整合Juint，ssm框架</div></div><div class="info-2"><div class="info-item-1">原文 目录 SpringBoot整合Juint 1.导入相关的依赖 2.创建测试类，使用注解@SpringBootTest SpringBoot整合ssm框架 1.使用脚手架创建Spring项目 2.修改pom.xml 我先修改了SpringBoot的版本，修改为2.3.10.RELEASE，因为SpringBoot版本太高会出现各种各样奇怪的报错 导入的依赖的版本我也进行了修改 数据库驱动 java版本修改 由于我们还要使用druid数据源进行连接数据库，我们还要导入druid依赖 3.编写application.yml文件的数据库连接信息 4.编写dao层 5.使用测试类(@SpringBootTest)来进行测试  SpringBoot整合Juint 1.导入相关的依赖 123456&lt;!--整合junit--&gt;        &lt;dependency&gt;            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;            &lt;artifactId&gt;sprin...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8B%E5%8A%A1"><span class="toc-text">事务</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#MYSQL%E7%9A%84%E4%BA%8B%E5%8A%A1%E6%9C%BA%E5%88%B6"><span class="toc-text">MYSQL的事务机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8B%E5%8A%A1%E7%9A%84%E4%BD%BF%E7%94%A8%E6%93%8D%E4%BD%9C%E6%9C%BA%E5%88%B6"><span class="toc-text">事务的使用操作机制</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8B%E5%8A%A1%E7%9A%84%E5%9B%9B%E5%A4%A7%E7%89%B9%E6%80%A7%EF%BC%88ACID%EF%BC%89"><span class="toc-text">事务的四大特性（ACID）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8B%E5%8A%A1%E7%9A%84%E9%9A%94%E7%A6%BB%E7%BA%A7%E5%88%AB"><span class="toc-text">事务的隔离级别</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%87%BD%E6%95%B0"><span class="toc-text">函数</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%97%A5%E6%9C%9F%E5%87%BD%E6%95%B0"><span class="toc-text">日期函数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A4%E6%96%AD%E5%87%BD%E6%95%B0%EF%BC%9Acasewhen"><span class="toc-text">判断函数：casewhen</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AD%97%E7%AC%A6%E5%87%BD%E6%95%B0"><span class="toc-text">字符函数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0"><span class="toc-text">数学函数</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95"><span class="toc-text">索引</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E7%B4%A2%E5%BC%95%E8%AF%AD%E6%B3%95"><span class="toc-text">创建索引语法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E7%9A%84%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84"><span class="toc-text">索引的数据结构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%9B%E5%BB%BA%E7%B4%A2%E5%BC%95%E7%9A%84%E5%8E%9F%E5%88%99"><span class="toc-text">创建索引的原则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%B4%A2%E5%BC%95%E5%A4%B1%E6%95%88"><span class="toc-text">索引失效</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

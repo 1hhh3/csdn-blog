@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>项目技巧二 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 目录 java中Date和mysql数据库datetime数据类型 注意： 在yml文件中配置成员变量的值 1.写一个yml文件 2.写一个与yml相互映射的类来读取yml的属性信息 3.在其他子模块的配置类中开启此类，读取yml文件的内容信息 4.直接依赖注入（因为已经交给spring管理），再使用 List mcodes &#x3D; stockInfoConfig.getInner(); 直接推">
+<meta property="og:type" content="article">
+<meta property="og:title" content="项目技巧二">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/141650612/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 目录 java中Date和mysql数据库datetime数据类型 注意： 在yml文件中配置成员变量的值 1.写一个yml文件 2.写一个与yml相互映射的类来读取yml的属性信息 3.在其他子模块的配置类中开启此类，读取yml文件的内容信息 4.直接依赖注入（因为已经交给spring管理），再使用 List mcodes &#x3D; stockInfoConfig.getInner(); 直接推">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-08-30T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.929Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "项目技巧二",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/141650612/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-08-30T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.929Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/141650612/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '项目技巧二',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">项目技巧二</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">项目技巧二</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-08-30T04:00:00.000Z" title="发表于 2024-08-30 12:00:00">2024-08-30</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.929Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612">原文</a></p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t0">java中Date和mysql数据库datetime数据类型</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t1">注意：</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t2">在yml文件中配置成员变量的值</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t3">1.写一个yml文件</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t4">2.写一个与yml相互映射的类来读取yml的属性信息</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t5">3.在其他子模块的配置类中开启此类，读取yml文件的内容信息</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t6">4.直接依赖注入（因为已经交给spring管理），再使用 List mcodes = stockInfoConfig.getInner();</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t7">直接推送git</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t8">实体对象说明</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t9">1.pojo</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t10">2.domain</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t11">3.entity</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t12">4.vo--&gt;value object对象</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/141650612#t13">5.vo--&gt;view object对象</a></p>
+<hr>
+<h2 id="java中Date和mysql数据库datetime数据类型">java中Date和mysql数据库datetime数据类型</h2>
+<ol>
+<li>
+<p><strong>数据库中的 <code>datetime</code> 类型</strong>：</p>
+<ul>
+<li>大多数关系型数据库（如 MySQL, SQL Server, PostgreSQL 等）都提供了 <code>datetime</code> 类型，用于存储日期和时间信息。</li>
+<li>这些数据库中的 <code>datetime</code> 类型通常遵循 ISO 8601 标准，能够存储从 '0001-01-01 00:00:00' 到 '9999-12-31 23:59:59' 的日期和时间。</li>
+<li>具体的精度和存储方式可能因数据库系统的不同而有所差异。</li>
+</ul>
+</li>
+<li>
+<p><strong>Java 中的 <code>Date</code> 类型</strong>：</p>
+<ul>
+<li>Java 的 <code>java.util.Date</code> 类代表一个特定的瞬间，精确到毫秒。</li>
+<li><code>Date</code> 对象包含从“标准基准时间”（即格林威治时间 1970 年 1 月 1 日 00:00:00）至今的毫秒数。</li>
+<li><code>Date</code> 类本身不包含时区信息，它只是表示一个时间点。</li>
+</ul>
+</li>
+</ol>
+<h3 id="注意：">注意：</h3>
+<p>1.我们可以直接使用<strong>Date数据类型来与datetime数据类型直接比较</strong>，如</p>
+<blockquote>
+<p>where datetime = Date</p>
+</blockquote>
+<p>2.从数据库中<strong>查询datetime数据类型时，会直接****得到一个Date数据类型</strong></p>
+<p>3.将Date数据类型插入数据库时，需要把<strong>Date数据类型转换成特定格式的时间String数据类型</strong>，<strong>才能插入数据库中</strong></p>
+<blockquote>
+<p>如：特定string数据类型格式为 &quot;yyyy-MM-dd HH:mm:ss&quot;</p>
+</blockquote>
+<h2 id="在yml文件中配置成员变量的值">在yml文件中配置成员变量的值</h2>
+<h3 id="1-写一个yml文件">1.写一个yml文件</h3>
+<p><figure class="highlight csharp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta"># 配置股票相关的参数</span></span><br><span class="line">stock:</span><br><span class="line">  inner:   <span class="meta">#A股</span></span><br><span class="line">    - sh000001 <span class="meta"># 上证ID</span></span><br><span class="line">    - sz399001 <span class="meta">#  深证ID</span></span><br><span class="line">  outer: <span class="meta"># 外盘</span></span><br><span class="line">    - int_dji <span class="meta"># 道琼斯</span></span><br><span class="line">    - int_nasdaq <span class="meta"># 纳斯达克</span></span><br><span class="line">    - int_hangseng <span class="meta"># 恒生</span></span><br><span class="line">    - int_nikkei <span class="meta"># 日经指数</span></span><br><span class="line">    - b_FSSTI <span class="meta"># 新加坡</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="2-写一个与yml相互映射的类来读取yml的属性信息">2.写一个与yml相互映射的类来读取yml的属性信息</h3>
+<p><strong>注意：属性名字必须与yml文件中的属性一致</strong></p>
+<p><strong>在这个类中我们没有把它交给Spring管理，即还没有进行加载，没有映射</strong></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Data</span></span><br><span class="line"><span class="meta">@ConfigurationProperties(prefix = &quot;stock&quot;)</span><span class="comment">//映射yml文件中stock属性的值</span></span><br><span class="line"><span class="comment">//@Component//直接让其交给spring管理，<span class="doctag">TODO:</span>我们不使用（不让它自己开启），我们让其他要使用该类的子模块来开启</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">StockInfoConfig</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> List&lt;String&gt;inner;<span class="comment">//国内大盘编码</span></span><br><span class="line">   <span class="keyword">public</span> List&lt;String&gt;outer;<span class="comment">//国外大盘编码</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="3-在其他子模块的配置类中开启此类，读取yml文件的内容信息">3.在其他子模块的配置类中开启此类，读取yml文件的内容信息</h3>
+<p><strong>使用@EnableConfigurationProperties，让这个子模块开启加载此配置类，并让它映射yml文件中的stock属性的值，再交给spring管理</strong></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@EnableConfigurationProperties(StockInfoConfig.class)</span><span class="comment">//<span class="doctag">TODO:</span>在这个子模块开启加载此配置类，并让它映射yml文件中的stock属性的值，再交给spring管理</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">CommonConfig</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="4-直接依赖注入（因为已经交给spring管理），再使用-List-String-mcodes-stockInfoConfig-getInner">4.直接依赖注入（因为已经交给spring管理），再使用 List&lt;String&gt; mcodes = stockInfoConfig.getInner();</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Service</span></span><br><span class="line"><span class="meta">@Slf4j</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">StockServiceImpl</span> <span class="keyword">implements</span> <span class="title class_">StockService</span> &#123;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> StockInfoConfig stockInfoConfig;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> StockMarketIndexInfoMapper stockMarketIndexInfoMapper;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">R</span>&lt;List&lt;InnerMarketDomain&gt;&gt; <span class="title function_">getInnerMarket</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">//1.获取当前时间的最新交易点(精确到分钟，秒和毫秒置为0)</span></span><br><span class="line">        <span class="comment">//Date curDate = DateTimeUtil.getLastDate4Stock(DateTime.now()).toDate();</span></span><br><span class="line">        <span class="type">Date</span> <span class="variable">curDate</span> <span class="operator">=</span> MyDateTimeUtil.getLateDate4Stock(DateTime.now()).toDate();</span><br><span class="line"> </span><br><span class="line">        <span class="comment">//mock data 等后续股票采集job工程完成，再将此代码删除</span></span><br><span class="line">        <span class="comment">//curDate=DateTime.parse(&quot;2021-12-28 09:31:00&quot;, DateTimeFormat.forPattern(&quot;yyyy-MM-dd HH:mm:ss&quot;)).toDate();</span></span><br><span class="line">        <span class="comment">//log.info(&quot;curDate:&#123;&#125;&quot;,curDate);</span></span><br><span class="line">        <span class="comment">//2.获取国内大盘的编码集合</span></span><br><span class="line">        <span class="type">List</span>&lt;String&gt; <span class="variable">mcodes</span> <span class="operator">=</span> stockInfoConfig.getInner();</span><br><span class="line">        <span class="comment">//3.调用mapper进行查询</span></span><br><span class="line">        <span class="type">List</span>&lt;InnerMarketDomain&gt; <span class="variable">data</span><span class="operator">=</span>stockMarketIndexInfoMapper.getInnerMarket(curDate,mcodes);</span><br><span class="line">        <span class="comment">//4.返回数据</span></span><br><span class="line">        <span class="keyword">return</span> R.ok(data);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">List</span>&lt;InnerMarketDomain&gt; <span class="title function_">getInnerMarket</span><span class="params">(<span class="meta">@Param(&quot;curDate&quot;)</span> Date curDate, <span class="meta">@Param(&quot;marketCodes&quot;)</span> List&lt;String&gt; marketCodes)</span>;</span><br></pre></td></tr></table></figure></p>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">select</span> <span class="attr">id</span>=<span class="string">&quot;getBlock4Ten&quot;</span> <span class="attr">resultType</span>=<span class="string">&quot;com.hhh.stock.pojo.domain.BlockDomain&quot;</span>&gt;</span></span><br><span class="line">       select company_num as companyNum,</span><br><span class="line">              trade_amount as tradeAmt,</span><br><span class="line">              label as code,</span><br><span class="line">              avg_price as avgPrice,</span><br><span class="line">              block_name as name,</span><br><span class="line">              cur_time as curDate,</span><br><span class="line">              trade_volume as tradeVol,</span><br><span class="line">              updown_rate as updownRate</span><br><span class="line">       from stock_block_rt_info</span><br><span class="line">       where cur_time=#&#123;curDate&#125;</span><br><span class="line">       order by trade_volume desc limit 10;</span><br><span class="line">   <span class="tag">&lt;/<span class="name">select</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<blockquote>
+<p>cur_time是datetime类型，curDate是Date类型,**datetime类型可以直接和Date类型进行比较，**<strong>datetime查询出来的数据类型也是Date</strong>,<strong>但是Date数据类型要存入数据库时，必须设置成指定时间格式的string类型进行存入数据库</strong></p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Data</span></span><br><span class="line"><span class="meta">@ApiModel(description = &quot;大盘数据&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">InnerMarketDomain</span> &#123;</span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;大盘编码&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String code;<span class="comment">//大盘编码</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;指数名称&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> String name;<span class="comment">//指数名称</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;开盘点&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> BigDecimal openPoint;<span class="comment">//开盘点</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;当前点&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> BigDecimal curPoint;<span class="comment">//当前点</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;前收盘点&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> BigDecimal preClosePoint;<span class="comment">//前收盘点</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;交易量&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> Long tradeAmt;<span class="comment">//交易量</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;交易金额&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> Long tradeVol;<span class="comment">//交易金额</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;涨跌值&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> BigDecimal upDown;<span class="comment">//涨跌值</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;涨幅&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> BigDecimal rose;<span class="comment">//涨幅</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;振幅&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> BigDecimal amplitude;<span class="comment">//振幅</span></span><br><span class="line">    <span class="meta">@ApiModelProperty(&quot;当前时间&quot;)</span></span><br><span class="line">    <span class="meta">@JsonFormat(pattern = &quot;yyyy-MM-dd HH:mm&quot;)</span><span class="comment">//设置返回前端的时间格式</span></span><br><span class="line">    <span class="keyword">private</span> Date curTime;<span class="comment">//当前时间</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>结果：<br>
+<img src="/csdn-blog/media/csdn/6a868bf66efd189c90eedace.png" alt=""></p>
+<h2 id="直接推送git">直接推送git</h2>
+<blockquote>
+<p>git push origin master --force</p>
+</blockquote>
+<h2 id="实体对象说明">实体对象说明</h2>
+<p><img src="/csdn-blog/media/csdn/c11692c543420a81164d8c32.png" alt=""></p>
+<h3 id="1-pojo">1.pojo</h3>
+<p>java普通对象，范围比较大，本质上就是一个数据容器，且无需提供复杂的方法(只需有<br>
+get<br>
+set方法)</p>
+<h3 id="2-domain">2.domain</h3>
+<p>领域对象，就是将某个业务方向的数据加以封装成的对象，<strong>比如：以数据库为例子，该类的数据可能来自多张表的字段，或者单张表的某系字段</strong></p>
+<h3 id="3-entity">3.entity</h3>
+<p><strong>与数据库表字段一一对应的实体对象</strong></p>
+<h3 id="4-vo-value-object对象">4.vo--&gt;value object对象</h3>
+<p><strong>就是保存值的对象，内置的属性是与yml文件相互映射保存数据的</strong>(使用@ConfigurationProperties),等到要使用的时候直接使用@EnableConfigurationProperties注解来开始让使用了@ConfigurationProperties注解的类映射yml文件属性内容，然后交给spring管理。</p>
+<p><img src="/csdn-blog/media/csdn/ac46b69a5cc08249c0dc6355.png" alt=""></p>
+<h3 id="5-vo-view-object对象">5.vo--&gt;view object对象</h3>
+<p><strong>就是与前端交互的数据对象</strong></p>
+<p><strong>注意：domian包下的类是直接与数据库交互直接进行赋值，而view object是与前端进行交互的，通过domain或者entity进行赋值</strong></p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/141687730/" title="PageHelper的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">PageHelper的使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 PageHelper插件 参数说明 作用 PageHelper使用 1.导入依赖 2.yml文件配置 3.测试 1. 确保数据的唯一性 2. 提高查询性能 使用例子 ：分页查询最新股票交易时间点下沪深两市个股行情数据，并根据涨幅降序排序展示 要返回的数据 R: PageResult: StockUpDownDomain: 设置业务 mapper接口 mapperXml文件  PageHelper 插件 PageHelper.startPage(page, pageSize); 是 MyBatis 分页 插件 PageHelper 的一个方法，用于在 MyBatis 进行数据库查询操作时实现分页功能。PageHelper 是一个非常流行的 MyBatis 分页插件，它通过拦截 MyBatis 的 SQL 语句来自动添加分页参数，从而实现分页查询。 参数说明  page：当前页码，从 1 开始计数。 pageSize：每页显示的记录数。  作用  设置分页参数：startPage 方法会设置当前的分页参数，包括页码和每页的记录数。 拦截 SQL 语句：PageHelper...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141421448/" title="使用redis模拟cookie-session,例子:实现验证码功能"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">使用redis模拟cookie-session,例子:实现验证码功能</div></div><div class="info-2"><div class="info-item-1">原文 目录 在前后端分离架构中不建议使用cookie-session机制实现端状态识别 所以我们可以使用redis来模拟session-cookie机制 下面我们通过实现验证码的功能来举例 第一步：了解前端要我们返回的数据变量名字，变量类型 1.封装code,data成一个result类，专门用于返回数据 2.封装data里面的数据 第二步：导入redis依赖 application-cahe.yml没有叶子的解决方法 自定义redis序列化 测试 第三步：使用雪花算法生成唯一的sessionId,即一个数字 1.导入一个工具类 2.配置机房id和机器id，并存入IoC容器 第四步：导入验证码图片生成包 第五步：定义一个常量类，用于封装我们使用的数据 第六步：业务逻辑 第七步：测试接口 到时候前端发送的数据中会包含sessionId，我们再根据sessionId去redis取值比对即可  在 前后端分离 架构中不建议使用cookie-session机制实现端状态识别 原因： 1.前后端分离存在跨域问题，cookie无法共享 2.后台服务器一旦建立集群，可能导致session数据丢...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/138425892/" title="Mybatis入门2"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-04</div><div class="info-item-2">Mybatis入门2</div></div><div class="info-2"><div class="info-item-1">原文 本文章是下面文章的扩充 Mybatis入门-CSDN博客文章浏览阅读432次，点赞6次，收藏10次。Mapper接口创建在java代码块中//dao层/*** 功能：查询所有用户数据* @return*/https://blog.csdn.net/luosuss/article/details/138420052 映射配置文件  insert标签：编写insert语句 update标签：编写update语句 delete标签：编写delete语句 select标签：编写select语句  select标签 属性：    属性名 说明 是否必须     id 这条sql语句的唯一标识，和接口的方法名一致 是   parameterType 入参类型 否   resultType/resultMap 返回值类型 是    注意：resultType/resultMap只能存在一个 案例：查询id=1的user的信息 在Mapper中书写方法 123456789101112131415public interface UserMapper &#123;    /**     * ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145530209/" title="xxl-job的分片广播"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-09</div><div class="info-item-2">xxl-job的分片广播</div></div><div class="info-2"><div class="info-item-1">原文 目录 xxl-job的分片广播 场景引入 xxl-job简介 xxl-job的部署安装 代码编写 1.导入依赖 2.yml文件编写 3.编写xxl-job执行器配置类，维护一个xxl-job执行器的bean 4.编写第一个任务，任务名字叫firstJob 5.进入服务端，增加执行器和任务 ​编辑 6.启动两个服务实例 7.执行任务 8.使用分片广播的任务（重点操作）  xxl-job的分片广播 这里分享以下xxl-job的分片广播的使用 场景引入 在分布式架构下，一个服务往往会部署多个实例来运行我们的业务，如果在这种分布式系统环境下运行任务调度，我们称之为分布式任务调度。 在单体项目中，可以直接使用SpringTask来完成，但如果在集群项目中，不同的项目之间无法知道任务的完成情况。那为什么要使用分布式集群项目，以下是分布式的优点：  分布式系统的特点，并且提高任务的调度处理能力：   并行任务调度    集群部署单个服务，这样就可以多台计算机共同去完成任务调度，我们可以将任务分割为若干个分片，由不同的实例并行执行（这就是分片广播），来提高任务调度的处理效率。    高可用...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/138374891/" title="java的注解"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-01</div><div class="info-item-2">java的注解</div></div><div class="info-2"><div class="info-item-1">原文 注解 注解单独使用没有任何意义，通常和反射一起使用 作用：对java类中，方法，成员变量做标记，然后进行特殊处理 注解可以写在  类|接口|自定义注解 ，构造器，成员方法，成员变量，参数  自定义注解 自定义注解就是自己做一个注解 格式  public @interface 注解名称 { public 属性类型 属性名() default 默认值; } 注意属性类型必须是以下范围之一： 1.8中基本数据类型 2.String类型，Class类型，枚举类型，注解类型 3.以上所有类型的一维数组的形式，例如：String[];   属性名： value属性 注意：在自定义注解中仅有一个value属性，且其他属性都有默认值的情况下，可以省略value属性名不写  12345678910public @interface myAnn &#123;    //属性    public String value();//value属性    public double price() default 100.0;    public String author() default &q...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137150935/" title="java的抽象类和接口"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-30</div><div class="info-item-2">java的抽象类和接口</div></div><div class="info-2"><div class="info-item-1">原文 抽象类 ： abstract,可以用此关键字 修饰类和方法 abstract修饰类就是抽象类，修饰方法就是抽象方法  抽象类的注意事项，特点： 抽象类不一定有抽象方法，但有抽象方法的类一定是抽象类 类该有的成员（成员变量，方法，构造器）抽象类也可以有 抽象类的特点：抽象类不能创建对象，仅仅作为一种特殊的父类，让子类继承并实现 一个类继承抽象类，必须重写抽象类的全部抽象方法，否则这个类也变成抽象类   测试： 1234567891011121314public class test &#123;    public static void main(String[] args) &#123;        animal a1=new cat();        animal a2=new dog();        a1.bark();        a2.bark();         animal[]a=new animal[]&#123;new cat(&quot;hh&quot;),new dog(&quot;aa&quot;)&#125;;        for(i...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137939373/" title="java中Properties文件和XML文件"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-19</div><div class="info-item-2">java中Properties文件和XML文件</div></div><div class="info-2"><div class="info-item-1">原文 Properites: 相当于是一个Map集合 核心作用：Properites是用来代表属性文件的，通过Properites类来读写属性文件中的内容 public  Properties ()  Creates an empty property list with no default values.  public void load(InputStream inStream) throws IOException  通过字节输入流，读取属性文件中的键值对内容  public void load(Reader reader) throws IOException  通过字符输入流，读取属性文件中的键值对内容  public String getProperty(String key)  根据键获得值（跟get()方法一样）  public Set&lt;String&gt; stringPropertyNames()  获取全部键的集合（就是keySet()方法）   123456789101112131415161718192021222324252627public...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136416021/" title="OSI七层模型&#x2F;TCP四层模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-02</div><div class="info-item-2">OSI七层模型&#x2F;TCP四层模型</div></div><div class="info-2"><div class="info-item-1">原文 协议： 协议是双方共同指定的一组规则，在网络通信中表示通信双方传递数据和解释数据的一组规则。 从A上传文件到服务器B,需要在A和B之间制定一个双方都认可的规则，这个规则就叫文件传输协议，该协议是ftp协议的一个初级版本，后来经过不断的完善，优化，最终形成了一个完整的ftp协议。 注意：协议与具体平台无关。 OSI七层模型： 物理层：双绞线，光纤（传输介质），调用解调器modemn(模数转换，数模转换)，将模拟信号转换为数字信号。 数据链路层：数据校验，定义了网络传输的基本单位-帧，ARP协议，RARP协议。 网络层：定义网络，两台机器之间传输的路径选择点到点的传输，IP协议---路由器。 传输层：传输数据TCP ,UDP协议，定义端到端的传输。 会话层：通过传输层建立数据传输 的通道（建立会话和保持会话） 表示层：编解码，翻译工作 应用层：为客户提供各种应用服务，如email服务，ftp服务，ssh服务，http服务  TCP四层模型： 应用层：对应会话层，表示层，应用层 传输层：对应传输层 网络层：对应网络层 网络接口层：对应物理层，数据链路层 数据传输过程： 在数据发送...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#java%E4%B8%ADDate%E5%92%8Cmysql%E6%95%B0%E6%8D%AE%E5%BA%93datetime%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-text">java中Date和mysql数据库datetime数据类型</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B3%A8%E6%84%8F%EF%BC%9A"><span class="toc-text">注意：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8yml%E6%96%87%E4%BB%B6%E4%B8%AD%E9%85%8D%E7%BD%AE%E6%88%90%E5%91%98%E5%8F%98%E9%87%8F%E7%9A%84%E5%80%BC"><span class="toc-text">在yml文件中配置成员变量的值</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%86%99%E4%B8%80%E4%B8%AAyml%E6%96%87%E4%BB%B6"><span class="toc-text">1.写一个yml文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%86%99%E4%B8%80%E4%B8%AA%E4%B8%8Eyml%E7%9B%B8%E4%BA%92%E6%98%A0%E5%B0%84%E7%9A%84%E7%B1%BB%E6%9D%A5%E8%AF%BB%E5%8F%96yml%E7%9A%84%E5%B1%9E%E6%80%A7%E4%BF%A1%E6%81%AF"><span class="toc-text">2.写一个与yml相互映射的类来读取yml的属性信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E5%9C%A8%E5%85%B6%E4%BB%96%E5%AD%90%E6%A8%A1%E5%9D%97%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%E4%B8%AD%E5%BC%80%E5%90%AF%E6%AD%A4%E7%B1%BB%EF%BC%8C%E8%AF%BB%E5%8F%96yml%E6%96%87%E4%BB%B6%E7%9A%84%E5%86%85%E5%AE%B9%E4%BF%A1%E6%81%AF"><span class="toc-text">3.在其他子模块的配置类中开启此类，读取yml文件的内容信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%9B%B4%E6%8E%A5%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5%EF%BC%88%E5%9B%A0%E4%B8%BA%E5%B7%B2%E7%BB%8F%E4%BA%A4%E7%BB%99spring%E7%AE%A1%E7%90%86%EF%BC%89%EF%BC%8C%E5%86%8D%E4%BD%BF%E7%94%A8-List-String-mcodes-stockInfoConfig-getInner"><span class="toc-text">4.直接依赖注入（因为已经交给spring管理），再使用 List&lt;String&gt; mcodes &#x3D; stockInfoConfig.getInner();</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%9B%B4%E6%8E%A5%E6%8E%A8%E9%80%81git"><span class="toc-text">直接推送git</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E4%BD%93%E5%AF%B9%E8%B1%A1%E8%AF%B4%E6%98%8E"><span class="toc-text">实体对象说明</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-pojo"><span class="toc-text">1.pojo</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-domain"><span class="toc-text">2.domain</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-entity"><span class="toc-text">3.entity</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-vo-value-object%E5%AF%B9%E8%B1%A1"><span class="toc-text">4.vo--&gt;value object对象</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-vo-view-object%E5%AF%B9%E8%B1%A1"><span class="toc-text">5.vo--&gt;view object对象</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

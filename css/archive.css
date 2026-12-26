@@ -1,0 +1,33 @@
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+[data-theme="light"] #web_bg {
+  background: #f2f5f4;
+}
+#page-header.not-top-img #nav {
+  background: #153a38;
+}
+#page-header.not-top-img #nav :is(.site-name, .site-page, #toggle-menu, #search-button) {
+  color: #f0faf7;
+}
+#recent-posts > .recent-post-item > .recent-post-info {
+  padding: 1.5rem 2rem;
+}
+#recent-posts .article-title {
+  font-weight: 700;
+}
+#site-title, #post-info .post-title {
+  letter-spacing: -.025em;
+}
+#article-container :is(h2, h3) {
+  scroll-margin-top: 5rem;
+}
+[data-theme="light"] #article-container :is(h2, h3) {
+  color: #164b47;
+}
+#page-header.full_page #site-title {
+  font-size: clamp(2rem, 6vw, 3rem);
+}
+#page-header.full_page #site-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+}

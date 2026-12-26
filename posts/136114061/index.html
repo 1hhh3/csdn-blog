@@ -1,0 +1,262 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Linux信号集与信号集相关函数 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 阻塞信号集和未决信号集：  例如：当进程收到SIGINT信号后，首先被保留在未决信号集中，此时标识位为1，当这个信号被处理之前，先检查阻塞信号集中对应的编号的位上的标识是否为1； 为1表示该信号被当前进程阻塞了，此时该信号暂时不被处理，对应的标识仍然为1 为0表示该信号没有被当前进程阻塞，则未决信号集的这个信号需要被处理（忽略，执行默认动作，执行用户自定义函数），当信号被处理完成后，未决信号">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux信号集与信号集相关函数">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/136114061/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 阻塞信号集和未决信号集：  例如：当进程收到SIGINT信号后，首先被保留在未决信号集中，此时标识位为1，当这个信号被处理之前，先检查阻塞信号集中对应的编号的位上的标识是否为1； 为1表示该信号被当前进程阻塞了，此时该信号暂时不被处理，对应的标识仍然为1 为0表示该信号没有被当前进程阻塞，则未决信号集的这个信号需要被处理（忽略，执行默认动作，执行用户自定义函数），当信号被处理完成后，未决信号">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-02-15T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.934Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Linux信号集与信号集相关函数",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/136114061/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-02-15T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.934Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/136114061/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Linux信号集与信号集相关函数',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">Linux信号集与信号集相关函数</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">Linux信号集与信号集相关函数</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-02-15T04:00:00.000Z" title="发表于 2024-02-15 12:00:00">2024-02-15</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.934Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/136114061">原文</a></p>
+<h2 id="阻塞信号集和未决信号集：">阻塞信号集和未决信号集：</h2>
+<p><img src="/csdn-blog/media/csdn/e90810453d5db34cc053953d.png" alt=""></p>
+<p>例如：当进程收到SIGINT信号后，首先被保留在未决信号集中，此时标识位为1，当这个信号被处理之前，<strong>先</strong>检查<strong>阻塞信号集中对应的编号的位上的标识是否为1</strong>；</p>
+<p><strong>为1</strong>表示该信号被当前进程阻塞了，此时该信号<strong>暂时不被处理</strong>，对应的标识仍然为1</p>
+<p><strong>为0</strong>表示该信号没有被当前进程阻塞，则未决信号集的这个信号<strong>需要被处理</strong>（忽略，执行默认动作，执行用户自定义函数），当信号被处理完成后，未决信号集中这个信号的标识从1变0，说明该信号已经抵达（被处理）</p>
+<p>**加入该信号在阻塞的使用产生多次，未决信号集标识位仍为1，在解除对该信号的阻塞后，**<strong>此信号只被处理一次</strong></p>
+<h2 id="信号集相关函数：">信号集相关函数：</h2>
+<blockquote>
+<p>int sigemptyset(sigset_t *set);</p>
+<p>函数说明：将某个信号集清0(信号集的信号都变0)</p>
+<p>返回值：成功返回0，失败-1</p>
+</blockquote>
+<blockquote>
+<p>int sigfillset(sigset_t *set);</p>
+<p>函数说明：将某个信号集置1</p>
+<p>返回值：成功返回0，失败-1</p>
+</blockquote>
+<blockquote>
+<p>int sigaddset(sigset_t *set,int signum);</p>
+<p>函数说明：将某个函数加入到信号集中</p>
+<p>返回值：成功返回0，失败-1</p>
+</blockquote>
+<blockquote>
+<p>int sigdelset(sigset_t *set,int signum);</p>
+<p>函数说明：将某个函数从信号集中移除</p>
+<p>返回值：成功返回0，失败-1</p>
+</blockquote>
+<blockquote>
+<p>int sigismember(const sigset_t *set,int signum);</p>
+<p>函数说明：判断某个信号是否在信号集中</p>
+<p>函数返回值：在-&gt;1;不在-&gt;0；出错-&gt;-1</p>
+</blockquote>
+<p><strong>sigprocmask函数：</strong></p>
+<p><strong>函数原型： int sigprocmask(int how, const sigset_t *set, sigset_t *oldset);</strong></p>
+<p><strong>how参数:</strong></p>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">SIG_BLOCK</span><br><span class="line">             The set of blocked signals is the <span class="keyword">union</span> <span class="title class_">of</span> the current  set  <span class="keyword">and</span></span><br><span class="line">             the set argument.（将某个信号集的所有为<span class="number">1</span>的信号设置为阻塞）</span><br><span class="line"></span><br><span class="line">      SIG_UNBLOCK</span><br><span class="line">             The  signals  in set are removed from the current set of blocked</span><br><span class="line">             signals.  It is permissible to attempt to unblock a signal which</span><br><span class="line">             is <span class="keyword">not</span> blocked.（（将某个信号集的所有为<span class="number">1</span>的信号从阻塞信号集移除）</span><br><span class="line"></span><br><span class="line">      SIG_SETMASK</span><br><span class="line">             The set of blocked signals is set to the argument set.</span><br></pre></td></tr></table></figure></p>
+<p><strong>set参数</strong>：</p>
+<p>传入参数，是一个自定义信号集合。</p>
+<p><strong>oldset参数：</strong></p>
+<p>传出参数，保存旧的信号屏蔽字</p>
+<blockquote>
+<p>sigpending函数：<br>
+函数原型：int sigpending(sigset_t *set);</p>
+<p>函数说明：读取当前进程的未决信号集，将未决信号集拷贝到自定义信号集（set）中</p>
+<p>函数参数：set 传出参数</p>
+<p>函数返回值：成功返回0，失败返回-1</p>
+</blockquote>
+<p>测试：</p>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdio.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;stdlib.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;string.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;sys/types.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span><span class="string">&lt;unistd.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;signal.h&gt;</span></span></span><br><span class="line"><span class="meta">#<span class="keyword">include</span> <span class="string">&lt;sys/time.h&gt;</span></span></span><br><span class="line"><span class="function"><span class="type">void</span> <span class="title">handler</span><span class="params">(<span class="type">int</span> signo)</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="built_in">printf</span>(<span class="string">&quot;signo==[%d]\n&quot;</span>,signo);</span><br><span class="line">&#125;</span><br><span class="line"><span class="function"><span class="type">int</span> <span class="title">main</span><span class="params">()</span></span></span><br><span class="line"><span class="function"></span>&#123;</span><br><span class="line">	<span class="built_in">signal</span>(SIGINT,handler);<span class="comment">//不同信号可以用同一个信号处理函数</span></span><br><span class="line">	<span class="built_in">signal</span>(SIGQUIT,handler);</span><br><span class="line"> </span><br><span class="line">	<span class="type">sigset_t</span> set;</span><br><span class="line"> </span><br><span class="line"><span class="comment">//初始化，全部置0</span></span><br><span class="line">	<span class="built_in">sigemptyset</span>(&amp;set);</span><br><span class="line"> </span><br><span class="line"><span class="comment">//让set信号集的SIGINT,SIGQUIT信号位变1</span></span><br><span class="line">	<span class="built_in">sigaddset</span>(&amp;set,SIGINT);</span><br><span class="line">	<span class="built_in">sigaddset</span>(&amp;set,SIGQUIT);</span><br><span class="line"> </span><br><span class="line">	<span class="comment">// int sigprocmask(int how, const sigset_t *set, sigset_t *oldset);</span></span><br><span class="line"><span class="comment">//将set信号集中位为1的信号加入阻塞信号集	</span></span><br><span class="line"><span class="built_in">sigprocmask</span>(SIG_BLOCK,&amp;set,<span class="literal">NULL</span>);</span><br><span class="line">	<span class="type">int</span> i=<span class="number">0</span>;</span><br><span class="line">	<span class="type">int</span> j=<span class="number">1</span>;</span><br><span class="line">	<span class="type">sigset_t</span> pend;<span class="comment">//定义一个传出信号集，获取未决信号集</span></span><br><span class="line">	<span class="keyword">while</span>(<span class="number">1</span>)</span><br><span class="line">	&#123;</span><br><span class="line">		<span class="built_in">sigemptyset</span>(&amp;pend);<span class="comment">//初始化</span></span><br><span class="line">		<span class="built_in">sigpending</span>(&amp;pend);<span class="comment">//获取未决信号集</span></span><br><span class="line">		<span class="keyword">for</span>(i=<span class="number">1</span>;i&lt;<span class="number">32</span>;i++)打印<span class="number">1</span>到<span class="number">32</span>编号信号是否在未决信号集中</span><br><span class="line">		&#123;</span><br><span class="line">			<span class="keyword">if</span>(<span class="built_in">sigismember</span>(&amp;pend,i)==<span class="number">1</span>)</span><br><span class="line">			&#123;</span><br><span class="line">				<span class="built_in">printf</span>(<span class="string">&quot;1&quot;</span>);<span class="comment">//存在打印1</span></span><br><span class="line">			&#125;</span><br><span class="line">			<span class="keyword">else</span> <span class="keyword">if</span>(<span class="built_in">sigismember</span>(&amp;pend,i)==<span class="number">0</span>)</span><br><span class="line">			&#123;</span><br><span class="line">				<span class="built_in">printf</span>(<span class="string">&quot;0&quot;</span>);</span><br><span class="line">			&#125;</span><br><span class="line">		&#125;</span><br><span class="line">          <span class="built_in">printf</span>(<span class="string">&quot;\n&quot;</span>);</span><br><span class="line">		<span class="keyword">if</span>(j++%<span class="number">5</span>==<span class="number">0</span>)<span class="comment">//每5次将set信号集中位为1的信号从阻塞信号集中移除</span></span><br><span class="line">		&#123;</span><br><span class="line">			<span class="built_in">sigprocmask</span>(SIG_UNBLOCK,&amp;set,<span class="literal">NULL</span>);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="keyword">else</span> <span class="comment">//除了5的倍数次继续将set信号集中位为1的信号加入阻塞信号集</span></span><br><span class="line">		&#123;</span><br><span class="line">			<span class="built_in">sigprocmask</span>(SIG_BLOCK,&amp;set,<span class="literal">NULL</span>);</span><br><span class="line">		&#125;</span><br><span class="line">		<span class="built_in">sleep</span>(<span class="number">1</span>);</span><br><span class="line">	&#125;</span><br><span class="line">	<span class="keyword">return</span> <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>结果：</p>
+<p><img src="/csdn-blog/media/csdn/e113d10a9f35bb1c9fb3f5a2.png" alt=""></p>
+<p><strong>我们从结果可以发现未决信号集中的信号并不会叠加</strong>，<strong>不管在阻塞状态下发送多少次信号，每五次只会执行一次，然后这两个信号在未决信号区中也不存在了</strong>。接下来又把他们加入到阻塞信号集。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/136121161/" title="Linux中sigaction函数和SIGCHLD信号的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Linux中sigaction函数和SIGCHLD信号的使用</div></div><div class="info-2"><div class="info-item-1">原文 sigaction函数： 函数说明：注册一个信号处理函数 函数原型：int sigaction(int signum, const struct sigaction *act,                      struct sigaction *oldact); 函数参数：  signum:捕捉的信号 act:传入参数，新的处理方式 oldact:传出参数，旧的处理方式  123456789The sigaction structure is defined as something like:          struct sigaction &#123;              void     (*sa_handler)(int);//信号处理函数              void     (*sa_sigaction)(int, siginfo_t *, void *);              sigset_t   sa_mask;//信号处理函数执行期间需要阻塞的信号，信号处理函数结束后，就不阻塞了              int      ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136107989/" title="Linux中signal/kill/raise/abort函数（信号函数）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Linux中signal/kill/raise/abort函数（信号函数）</div></div><div class="info-2"><div class="info-item-1">原文 signal函数： 函数作用：注册信号捕捉函数 函数原型：  typedef void (*sighandler_t)(int); sighandler_t signal(int signum, sighandler_t handler);  函数参数：  signum:信号编号 handler:信号处理函数  测试：给没有读端的管道写数据，会产生一个SIGPIPE信号 12345678910111213141516171819202122232425262728293031#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;sys/types.h&gt;#include&lt;unistd.h&gt;#include &lt;signal.h&gt;//信号处理函数void handler(int signo)&#123;	printf(&quot;signo=[%d]\n&quot;,signo);&#125;int main()&#123;	int fd[...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/135909235/" title="linux常用命令（二）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-08</div><div class="info-item-2">linux常用命令（二）</div></div><div class="info-2"><div class="info-item-1">原文 （码字不易，关注一下吧w~~w) (其他常用命令可以去看看我昨天发布的文章linux中常用的命令-CSDN博客） ln -s命令（软连接） ln -s 源文件 连接文件 注意点：创建软连接源文件一定要使用绝对路径（如ln -s ~/公共的/33 33.s） ，否则当软连接文件移动位置之后，就会找不到指向的文件（源文件）。 ln 命令（硬链接） 使用方法：ln file file.hard file.hard是file的硬链接，这两个文件指向了同一个incode，同一个incode指向了相同的文件内容（数据块）。也就是说，改file中的内容，file.hard中的内容也会被修改。 ls -li:可以查看文件的incode stat:可以查看文件的i节点信息 注意：硬链接不能建立在目录上。 创建一个硬链接文件，硬链接计数加一，删除则减一。（新创建的文件初始硬链接数为1） 作用： 1 可以起到同步文件的作用 2 可以起到保护文件的作用 wc命令 可以显示文件行数，字节数，单词数 wc -l file 显示文件总行数 wc -c file 显示文件总字节数 wc -w file 显...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143722489/" title="死信交换机，延迟队列和惰性队列"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-12</div><div class="info-item-2">死信交换机，延迟队列和惰性队列</div></div><div class="info-2"><div class="info-item-1">原文 目录 死信交换机 什么是死信交换机 死信交换机和自定义的失败策略指定的错误消息交换机不一样 创建死信交换机接收死信 总结 TTL ​编辑 设置延时接收消息 1.设置有超时时间的消息队列，并绑定死信交换机 2.发送消息到设置超时时间的消息队列中 3.消费者监听死信消息队列 4.启动 5.也可以在发送消息时设置过期时间，与消息队列设置的超时时间相比，哪一个时间短就是哪个 总结 延迟队列 安装插件 第一步：找到mq挂载数据卷的目录 第二步：把插件放到这个目录里面 第三步：安装插件 第四步：验证 DelayExchange原理 使用DelayExchange 1）编写使用配置类 2）设置消费者监听 3）发送消息，给消息的x-delay请求头设置延时时间 4）结果 总结 惰性队列 基于@Bean声明lazy-queue 基于@RabbitListener声明LazyQueue 总结  死信交换机 什么是死信交换机 什么是死信？ 当一个队列中的消息满足下列情况之一时，可以成为死信（dead letter）：  消费者使用basic.reject或 basic.nack声明消费失败，并且...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142466241/" title="SpringSecurity"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-26</div><div class="info-item-2">SpringSecurity</div></div><div class="info-2"><div class="info-item-1">原文 目录 认证授权概念 1.1 什么是认证 1.2 什么是授权 权限数据类型 常见的认证方式 一:Cookie-Session 二: jwt令牌无状态认证 JWT 一.JWT简介 二.JWT组成 三.JWT使用 1.导入jwt依赖 2.生成JWT令牌 3.JWT令牌校验 四.JWT在前端保存方案 SpringSecurity SpringSecurity简介 SpringSecurity基本使用 controller 一.导入依赖 二.SpringSecurity自定义认证配置 三.SpringSecurity自定义授权配置 四.使用注解自定义授权 1.开启SpringSecurity注解支持 2.添加注解 密码加密方式 一.可逆加密算法 1.对称加密 2.非对称加密 二.不可逆加密算法  认证授权概念 1.1 什么是认证 ​ 在互联网中，我们每天都会使用到各种各样的APP和网站，在使用过程中通常还会遇到需要注册登录的情况，输入你的用户名和密码才能正常使用，也就是说成为这个应用的合法身份才可以访问应用的资源，这个过程就是认证。认证是为了保护系统的隐私数据与资源，用户的身份合法方...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141871419/" title="项目技巧三"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-05</div><div class="info-item-2">项目技巧三</div></div><div class="info-2"><div class="info-item-1">原文 目录 我们现在要实现一个接口功能 1.我们先书写sql语句 2.编写接口 3.书写业务逻辑 4.书写mapper 结果： 缺点：没有根据涨跌幅区间的大小来排序 1.yml文件 2.在value object包下映射这个yml文件 3.开启这个配置类进行映射，并把它交给spring管理 4.修改后的业务逻辑 5.新的结果 6.第二种业务逻辑，使用lambda表达式 实现第二个接口：获取一段时间内，特定的股票每天的最大交易点的信息数据 1.返回的数据格式 2.domain类 3.sql语句分析 4.接口编写 5.业务逻辑 7.mapperXml文件 结果 把复杂的sql语句分步 1.mapper 2.mapperXml文件 3.业务逻辑  我们现在要实现一个接口功能 查询当前时间下股票的涨跌幅度区间统计功能  如果当前日期不在有效时间内，则以最近的一个股票交易时间作为查询点 股票涨跌幅区间定义: &quot;&lt;-7%&quot; 、 &quot;-7~-5%&quot;、 &quot;-5~-3%&quot; 、 &quot;-3~0%&quot; 、&quot;0~3%...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/144250679/" title="运费微服务和redis存热点数据"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-12-05</div><div class="info-item-2">运费微服务和redis存热点数据</div></div><div class="info-2"><div class="info-item-1">原文 目录 运费模板微服务 接收前端发送的模板实体类 插入数据时使用的entity类对象 BaseEntity类 查询运费模板服务 新增和修改运费模块 整体流程 代码实现 运费计算 整体流程 总的代码 查找运费模板方法 计算重量方法 Redis存入热点数据 1.从nacos导入共享redis配置 2.自定义RedisTemplate，自定义序列化和反序列化方式 3.修改代码 4.存入数据时报错  运费模板微服务 接收前端发送的模板 实体类  这里对实体类的每一个成员类变量使用了javax.validation.constraints注解来限制成员变量的值  1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666768697071727374757677787980818283848586878889909192package com.sl.ms.carriage.domain.dto; i...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143084034/" title="es的DSL查询语句"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-20</div><div class="info-item-2">es的DSL查询语句</div></div><div class="info-2"><div class="info-item-1">原文 目录 DSL查询文档 DSL查询分类 全文检索查询 全文检索查询的基本流程 基本语法 match查询例子 multi_match查询例子 总结 精确查询 基本语法 term查询例子 ​编辑 range查询例子 总结 地理坐标查询 矩形范围查询 地理半径查询 复合查询 function_score算分查询例子 function_score算分查询流程 示例 小结 bool查询例子 语法 示例 小结 搜索结果处理 排序 普通字段排序 ​编辑 地理坐标排序 分页 深度分页问题 小结 高亮 总结  DSL查询文档 elasticsearch的查询依然是基于JSON风格的DSL来实现的。 DSL查询分类 Elasticsearch提供了基于JSON的DSL（Domain Specific Language）来定义查询。常见的查询类型包括：   查询所有：查询出所有数据，一般测试用。例如：match_all   全文检索（full text）查询：利用分词器对用户输入内容分词，然后去倒排索引库中匹配。例如：  match_query multi_match_query    精确查询：...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%BB%E5%A1%9E%E4%BF%A1%E5%8F%B7%E9%9B%86%E5%92%8C%E6%9C%AA%E5%86%B3%E4%BF%A1%E5%8F%B7%E9%9B%86%EF%BC%9A"><span class="toc-text">阻塞信号集和未决信号集：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BF%A1%E5%8F%B7%E9%9B%86%E7%9B%B8%E5%85%B3%E5%87%BD%E6%95%B0%EF%BC%9A"><span class="toc-text">信号集相关函数：</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

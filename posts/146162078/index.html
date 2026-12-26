@@ -1,0 +1,594 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>mysql的锁--＞一篇读懂所有锁机制 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 目录 mysql的锁 概述：根据mysql锁的大类型可以分为 我们先来讲一下范围最大的全局锁 使用 为什么要使用全局锁？ 使用全局锁进行备份的缺点 表级锁 表锁 1.共享读表锁的语法 2.排斥写表锁 元数据锁 意向锁 什么是意向锁 怎么产生意向锁 意向锁的作用 AUTO-INC 锁 行级锁 记录锁 记录共享锁 记录排斥锁 间隙锁 next-key锁 ​编辑 插入意向锁 行级锁是怎么加锁的 主">
+<meta property="og:type" content="article">
+<meta property="og:title" content="mysql的锁--＞一篇读懂所有锁机制">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/146162078/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 目录 mysql的锁 概述：根据mysql锁的大类型可以分为 我们先来讲一下范围最大的全局锁 使用 为什么要使用全局锁？ 使用全局锁进行备份的缺点 表级锁 表锁 1.共享读表锁的语法 2.排斥写表锁 元数据锁 意向锁 什么是意向锁 怎么产生意向锁 意向锁的作用 AUTO-INC 锁 行级锁 记录锁 记录共享锁 记录排斥锁 间隙锁 next-key锁 ​编辑 插入意向锁 行级锁是怎么加锁的 主">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2025-03-12T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.900Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "mysql的锁--＞一篇读懂所有锁机制",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/146162078/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2025-03-12T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.900Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/146162078/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'mysql的锁--＞一篇读懂所有锁机制',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">mysql的锁--＞一篇读懂所有锁机制</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">mysql的锁--＞一篇读懂所有锁机制</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2025-03-12T04:00:00.000Z" title="发表于 2025-03-12 12:00:00">2025-03-12</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.900Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078">原文</a></p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t0">mysql的锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t1">概述：根据mysql锁的大类型可以分为</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t2">我们先来讲一下范围最大的全局锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t3">使用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t4">为什么要使用全局锁？</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t5">使用全局锁进行备份的缺点</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t6">表级锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t7">表锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#1.%E5%85%B1%E4%BA%AB%E8%AF%BB%E8%A1%A8%E9%94%81%E7%9A%84%E8%AF%AD%E6%B3%95">1.共享读表锁的语法</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#2.%E6%8E%92%E6%96%A5%E5%86%99%E8%A1%A8%E9%94%81">2.排斥写表锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t8">元数据锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t9">意向锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%E4%BB%80%E4%B9%88%E6%98%AF%E6%84%8F%E5%90%91%E9%94%81">什么是意向锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%C2%A0%E6%80%8E%E4%B9%88%E4%BA%A7%E7%94%9F%E6%84%8F%E5%90%91%E9%94%81">怎么产生意向锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%E6%84%8F%E5%90%91%E9%94%81%E7%9A%84%E4%BD%9C%E7%94%A8">意向锁的作用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t10">AUTO-INC 锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t11">行级锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t12">记录锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%E8%AE%B0%E5%BD%95%E5%85%B1%E4%BA%AB%E9%94%81">记录共享锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%E8%AE%B0%E5%BD%95%E6%8E%92%E6%96%A5%E9%94%81%C2%A0">记录排斥锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t13">间隙锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t14">next-key锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t15">​编辑</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t16">插入意向锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t17">行级锁是怎么加锁的</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t18">主键索引等值查询</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#1.%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2%E7%9A%84%E5%80%BC%E5%AD%98%E5%9C%A8%EF%BC%8Cnext-key%E9%94%81%E9%80%80%E5%8C%96%E6%88%90%E8%BF%99%E4%B8%AA%E5%80%BC%E7%9A%84%E8%AE%B0%E5%BD%95%E9%94%81%E3%80%82">1.等值查询的值存在，next-key锁退化成这个值的记录锁。</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#2.%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2%E7%9A%84%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%AD%98%E5%9C%A8%EF%BC%8Cnext-key%E9%94%81%E4%BC%9A%E9%80%80%E5%8C%96%E6%88%90%E9%97%B4%E9%9A%99%E9%94%81">2.等值查询的数据不存在，next-key锁会退化成间隙锁</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t19">​编辑 主键索引范围查询</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%E5%A4%A7%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5%C2%A0">大于的情况</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#1.%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8%20%E5%A6%82%20id%3E5%C2%A0%205%E6%98%AF%E6%9D%A1%E4%BB%B6%E5%80%BC">1.条件值不存在 如 id&gt;5  5是条件值</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#2.%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8">2.条件值存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%C2%A0%E5%B0%8F%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5">小于的情况</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#1.%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8">1.条件值不存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#2.%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8">2.条件值存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t20">​编辑</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t21">二级索引的普通索引的等值查询</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#1.%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2%E7%9A%84%E5%80%BC%E5%AD%98%E5%9C%A8">1.等值查询的值存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#2.%E6%9F%A5%E8%AF%A2%E7%9A%84%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8">2.查询的值不存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t22">普通索引的范围查询</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%E5%A4%A7%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5">大于的情况</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#1.%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8">1.条件值不存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#2.%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8">2.条件值存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%C2%A0%E5%B0%8F%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5">小于的情况</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#1.%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8">1.条件值存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#%E2%80%8B%E7%BC%96%E8%BE%91%C2%A02.%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8">​编辑 2.条件值不存在</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t23">没有使用的索引字段进行查询，修改删除的加锁情况</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t24">死锁的产生</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t25">死锁就是这样产生的</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t26">间隙锁在不同的事务之间可以共存，那不是会频繁的导致死锁的产生吗?</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t27">死锁会大概率发生在最后一个数据之后的那一段区间</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t28">那如果发生了死锁要怎么去解决</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/146162078#t29">插入遇见唯一键冲突</a></p>
+<hr>
+<h2 id="mysql的锁">mysql的锁</h2>
+<p><strong>主要规则：读读锁兼容，写写锁不兼容，读写锁不兼容</strong></p>
+<h3 id="概述：根据mysql锁的大-类-型可以分为">概述：根据mysql锁的大 类 型可以分为</h3>
+<ul>
+<li>全局锁</li>
+<li>表级锁：表锁 意向锁 元数据锁 AUTO-INC锁</li>
+<li>行级锁：记录锁，间隙锁，next-key锁(记录锁加间隙锁)</li>
+</ul>
+<h3 id="我们先来讲一下范围最大的全局锁">我们先来讲一下范围最大的全局锁</h3>
+<h4 id="使用">使用</h4>
+<p>只要全局锁一旦加上， 所有的增删改的操作都不能被执行，整个数据库只会处于只读状态</p>
+<p>在一个会话里加上全局锁</p>
+<blockquote>
+<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flush tables with read lock</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<p>只能执行读操作，执行增删改操作会直接报错</p>
+<p><img src="/csdn-blog/media/csdn/687a789da3a15d5a0201eebb.png" alt=""></p>
+<p>在其他会话里</p>
+<p>也可以执行查询操作，但是执行增删改操作会被阻塞，直到全局锁释放才会去执行当前操作</p>
+<p><img src="/csdn-blog/media/csdn/1f1d734f9f86c2f74fda990c.png" alt=""></p>
+<p>解锁</p>
+<blockquote>
+<p>unlock tables</p>
+</blockquote>
+<p>解锁之后 ，阻塞的操作就会被执行</p>
+<p><img src="/csdn-blog/media/csdn/3d8e5b3842818ee715c289c1.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/f84341161a2e79b61ea2faed.png" alt=""></p>
+<h4 id="为什么要使用全局锁？">为什么要使用全局锁？</h4>
+<p>我们需要对整个数据库的数据进行备份时 ，就需要使用全局锁。</p>
+<p>如果在一个库中有一张订单表，商品余额表</p>
+<p>当我们对这个数据库的数据进行备份时，先对订单表进行备份，这时一个其他的并发事务执行了购买操作，减少的订单余额，这时候再去备份的商品余额表就与之前备份的订单表数据不一致了。</p>
+<h4 id="使用全局锁进行备份的缺点">使用全局锁进行备份的缺点</h4>
+<p>当我们使用全局锁时，只有查询的业务可以运行，而增删改的业务都被阻塞，这是我们十分不想看到的，那有什么方法可以解决吗，有的，如果数据库的引擎支持的事务支持<strong>可重复读的隔离级别</strong>，那么在备份数据库之前先开启事务，会先创建 Read View，，然后整个事务执行期间都在用这个 Read View，而且由于 MVCC 的支持，备份期间业务依然可以对数据进行更新操作。</p>
+<p>这就是事务中的隔离性，就算其他事务对数据表进行了操作，数据库备份时只会对read view进行备份</p>
+<p>备份数据库的工具是 mysqldump，在使用 mysqldump 时加上 <code>–single-transaction</code> 参数的时候，在备份数据库之前先开启事务。这种操作只适合于可重复读级别的隔离机制，而mysql默认的innodb<br>
+存储<br>
+引擎就是可重复读的隔离机制。</p>
+<h3 id="表级锁">表级锁</h3>
+<h4 id="表锁">表锁</h4>
+<p>我们现在来讲以下表级锁的表锁 ，这是一个用来锁着一整张表的锁。</p>
+<p>可以分为共享读表锁，排斥写表锁。</p>
+<h5 id="1-共享读表锁的语法">1.共享读表锁的语法</h5>
+<p><strong>共享读表锁就是让这张表只能读，增删改操作都不可以执行</strong></p>
+<blockquote>
+<p>lock tables 表名 read;</p>
+</blockquote>
+<p>演示共享读表锁</p>
+<p>在一个会话里给person表加上共享读表锁</p>
+<p>可以发现对这张表只能读，增删改操作都会直接报错</p>
+<p><img src="/csdn-blog/media/csdn/e444d94d4bb36695d12042ea.png" alt=""> 在其它会话里</p>
+<p>也可以读，但是增删改操作都会被阻塞</p>
+<p><img src="/csdn-blog/media/csdn/9a8bada406367ed159e83e54.png" alt=""></p>
+<p>释放锁</p>
+<p><img src="/csdn-blog/media/csdn/ed10eff1124d713ce6a8ae38.png" alt=""></p>
+<p>其他会话的阻塞操作也会被执行</p>
+<p><img src="/csdn-blog/media/csdn/737f93d513863b8b3b475ca4.png" alt=""></p>
+<p>注意：如果当前会话对person表加了共享读表锁后，也不能操作其他表的数据了，连查询都不可以，其他会话则可以</p>
+<p><img src="/csdn-blog/media/csdn/7c543df885bd2b029afdacda.png" alt=""></p>
+<h5 id="2-排斥写表锁">2.排斥写表锁</h5>
+<p><strong>如果当前会话对一张表加了排斥写表锁，那么只能让当前对话能对这张表进行CRUD操作，其他会话不能查询这个表，也不能增删改</strong></p>
+<blockquote>
+<p>lock  table 表名 write;</p>
+</blockquote>
+<p>演示</p>
+<p>当前会话对person加了排斥写表锁，可以进行CRUD操作</p>
+<p><img src="/csdn-blog/media/csdn/9df244d2c1d9569016530e7e.png" alt=""></p>
+<p>其他会话，所有对这个表的操作都会被阻塞</p>
+<p><img src="/csdn-blog/media/csdn/aaebe603af501a02a6d8776b.png" alt=""></p>
+<p>我们也可以发现对整个表直接进行加排斥写锁后，其他会话都无法操作 这个表，对并发事务十分不友好，性能十分低下，所以innodb有了行锁这种更小粒度的锁。</p>
+<h4 id="元数据锁">元数据锁</h4>
+<p>我们之前讲的<strong>全局锁和表锁都是需要我们进行显示调用的</strong>，而这个<strong>元数据锁，意向锁（增删改）和行锁（增删改）是自动调用的</strong>，所以我们需要开启事务来查询加锁的情况，因为<strong>事务一旦结束，这些锁都会自动释放</strong>。这也是我们为什么一定要开启事务来查看加锁的情况，因为mysql是自动提交事务的(执行一行sql后自动提交)，然后这些自动加的锁我们就无法观察到了。</p>
+<p>元数据锁的作用是什么--&gt;用来解决DML语句和DDL语句的冲突，假设我们在事务a中进行了增删改操作，而事务b把表的结构给改了，这显然是不被允许的。</p>
+<p>元数据锁的类型--&gt;MDL读锁（进行CRUD时的事务进行加的锁）</p>
+<p>--&gt;MDL写锁(进行修改表结构时的事务加的锁)</p>
+<p>这两个锁是不兼容的，在事务a中先对person表进行了CRUD操作，那么这个表会被加上MDL读锁，这时事务b想对person表进行DDL,操作表数据时，想要去给这个表加MDL写锁时，因为MDL读锁与MDL写锁不兼容，所以MDL写锁无法加上，DDL语句也无法执行，b事务就只能阻塞等待a事务提交释放MDL读锁。</p>
+<p>但是经过我的操作，如果先在事务a修改的表结构，在事务b中可以进行CURD操作</p>
+<p><img src="/csdn-blog/media/csdn/3374a9ff2d2f2fceb3bbac71.png" alt=""></p>
+<p>演示</p>
+<p>在事务a中进行CURD操作，这是这张表已经被加上的MDL读锁</p>
+<p><img src="/csdn-blog/media/csdn/f7501a145309df5d2e042956.png" alt=""></p>
+<p>事务b想要去修改表结构时，会阻塞，因为MDL写锁无法加上，与MDL读锁无法兼容，会阻塞等待<img src="/csdn-blog/media/csdn/575b199486e6d52f349e3291.png" alt=""></p>
+<p>事务a提交</p>
+<p><img src="/csdn-blog/media/csdn/93fcbd2bd764ba1fb2e2dd15.png" alt=""></p>
+<p>表结构成功改变</p>
+<p><img src="/csdn-blog/media/csdn/0ee6449fd51b2b41b48bdcf0.png" alt=""></p>
+<h4 id="意向锁">意向锁</h4>
+<p>意向锁进行增删改操作也是自动调用加锁的，事务结束自动解锁。</p>
+<h5 id="什么是意向锁">什么是意向锁</h5>
+<p>意向锁和行锁是息息相关的，我们在对行数据进行加锁时，会先产生一个表级别的意向锁，共享读行锁产生意向共享锁，排斥写行锁产生意向排斥锁。</p>
+<p><strong>意向锁之间也不会发生冲突</strong></p>
+<ul>
+<li>意向共享锁读可以兼容共享读表锁，与排斥写表锁不兼容（读读锁共享）</li>
+<li>意向排斥写锁与共享读表锁不兼容，与排斥写表锁不兼容（写读锁不共享，写写锁不共享）</li>
+</ul>
+<h5 id="怎么产生意向锁">怎么产生意向锁</h5>
+<p><strong>普通的select语句不会产生行锁，只会产生MDL读锁</strong></p>
+<p>这就要先讲一下怎么产生共享读行锁，排斥写行锁</p>
+<p>共享读行锁：加上这个共享读行锁之前，先在表加上了意向共享读锁</p>
+<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">select ... lock in share mode;</span><br></pre></td></tr></table></figure></p>
+<p>排斥写行锁：加上这个排斥写行锁之前，先在表加上了意向排斥写锁</p>
+<p><figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> ... <span class="keyword">for</span> <span class="keyword">update</span>;</span><br></pre></td></tr></table></figure></p>
+<p>当执行插入、更新、删除操作，需要先对表加上「意向独占锁」 ，然后对该记录加独占锁。</p>
+<p>执行插入操作</p>
+<p><img src="/csdn-blog/media/csdn/91e6af67ea117e526696d795.png" alt=""></p>
+<p>产生了意向排斥锁</p>
+<p>IX</p>
+<blockquote>
+<p>select * from performance_schema.data_locks\G;</p>
+</blockquote>
+<p><img src="/csdn-blog/media/csdn/9ae299f20c950c2ba614c300.png" alt=""></p>
+<h5 id="意向锁的作用">意向锁的作用</h5>
+<p>在对一张表加表锁时，需要判断这张表里有没有行锁，如果没有意向锁，那就需要去全表扫描判断有没有行锁，这显然效率十分低下，如果有了意向锁就可以直接判断这张表里有没有行锁。</p>
+<h4 id="AUTO-INC-锁">AUTO-INC 锁</h4>
+<p>现在数据表进行插入数据时，主键都是自增的，使用auto_increment;</p>
+<p>AUTO-INC锁就是实现这个的基础，在插入数据时，先给这个表加上AUTO-INC锁，然后把赋值数据给自增字段，插入完成之后，锁会自动释放</p>
+<p>所以这个AUTO-INC锁不是事务结束后释放，而是执行插入语句结束后释放。</p>
+<p>AUTO-INC 锁再对大量数据进行插入的时候，会影响插入性能，因为另一个事务中的插入会被阻塞（等着被赋值）。</p>
+<p>InnoDB 存储引擎提供了一种<strong>轻量级的锁</strong>来实现自增。</p>
+<p>一样也是在插入数据的时候，会为被 <code>AUTO_INCREMENT</code> 修饰的字段加上轻量级锁，<strong>然后给该字段赋值一个自增的值，就把这个轻量级锁释放了，而不需要等待整个插入语句执行完后才释放锁</strong>。</p>
+<h3 id="行级锁">行级锁</h3>
+<p>innodb相比于myisam的三大特点：支持事务，外键约束，行级锁</p>
+<p>行级锁的类型主要有三类：</p>
+<ul>
+<li>Record Lock，记录锁，也就是仅仅把一条记录锁上（更新和删除数据时会对这个数据加排斥写锁，插入数据时也会，防止被其他事务修改）；</li>
+<li>Gap Lock，间隙锁，锁定一个范围，但是不包含记录本身；</li>
+<li>Next-Key Lock：Record Lock + Gap Lock 的组合，锁定一个范围，并且锁定记录本身。（加入有1,3两个数据，next-lock锁的是3记录本身，和1，3之间的范围）</li>
+</ul>
+<h4 id="记录锁">记录锁</h4>
+<p>记录锁也分有记录共享读锁和记录排斥写锁，也是经典的读读锁兼容，读写锁不兼容，写写锁不兼容</p>
+<h5 id="记录共享锁">记录共享锁</h5>
+<p>如何加上记录共享读锁</p>
+<p>再使用select 语句后加上lock in share mode;</p>
+<p>演示：</p>
+<p>这里给id=1的数据加上了记录共享读锁</p>
+<p><img src="/csdn-blog/media/csdn/4f2e74ac8a8bc1496a6d0078.png" alt=""></p>
+<p>可以看到现在的锁有表级锁 意向共享锁，记录共享锁</p>
+<p>S,REC_NOT_GAP就是 记录共享锁，然后lock_data加锁的行数据</p>
+<p><img src="/csdn-blog/media/csdn/908df9215d2732478f25d7b4.png" alt=""> 其他事务也可以继续加记录共享锁</p>
+<p><img src="/csdn-blog/media/csdn/55ad4040509871eac800be68.png" alt=""></p>
+<p>现在就有四个锁了 ，也是可以发现意向锁之间可以兼容，而是与共享读表锁和排斥写表锁不兼容</p>
+<p><img src="/csdn-blog/media/csdn/d43d8bfb9118549d108ed878.png" alt=""></p>
+<p>但是不可以加记录排斥锁</p>
+<p>加了就阻塞<img src="/csdn-blog/media/csdn/78c9afcbf8a431d1509081c0.png" alt=""></p>
+<h5 id="记录排斥锁">记录排斥锁</h5>
+<p>使用更新，删除操作时，还有在select 语句后加for update时就加上记录排斥锁</p>
+<p>给id=1的数据加上记录排斥锁</p>
+<p><img src="/csdn-blog/media/csdn/3016ac7de83370b9dcb4106c.png" alt=""></p>
+<p>可以发现现有两个锁，意向排他锁，</p>
+<p><img src="/csdn-blog/media/csdn/c2f9462bf18af4f0ff7359ba.png" alt=""></p>
+<p>其他事务要更新这个id=1的数据时会阻塞，因为更新和删除操作都要去加排斥记录锁，但是现在事务a已经给id=1加了排斥记录锁，而排斥记录锁之间不兼容，所以会阻塞。</p>
+<p><img src="/csdn-blog/media/csdn/1b26170da8a0368585e88fdd.png" alt=""></p>
+<p>在事务a中给id=2的数据加上排斥记录锁</p>
+<p><img src="/csdn-blog/media/csdn/66361242783a8ea534d74af5.png" alt=""></p>
+<p>就会有两个意向排斥锁，也可以看出来意向锁之间互相兼容</p>
+<p><img src="/csdn-blog/media/csdn/3495cde4f6eaba36b51e59eb.png" alt=""> <img src="/csdn-blog/media/csdn/c0d79c465895855f99a19e3d.png" alt=""></p>
+<h4 id="间隙锁">间隙锁</h4>
+<p>间隙锁存在于可重复读的隔离机制中，主要用来解决幻读的问题，什么是幻读--&gt;就是在一个事务中前后查询的记录数不同(其他事务进行了删除操作或者插入操作)</p>
+<p>间隙锁虽然也分为S型和X型，但是不同的间隙锁之间是兼容的。</p>
+<p>演示：</p>
+<p>现在查询了id=3的数据，这是不存在的，所以会在(2,4)之间加了一个间隙锁。</p>
+<p><img src="/csdn-blog/media/csdn/cdfeae928ab3fe7cbefef518.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/76a92a388f1411dfdb2710cd.png" alt=""></p>
+<p>这就会有两个锁</p>
+<p>一个锁是表级别的意向排斥锁，还有一个是行级的间隙锁</p>
+<p>X,GAP 4 就是id=4数据前面那段的区间，也就是（2，4）</p>
+<p><img src="/csdn-blog/media/csdn/fdd5f0e15ba0148dfa562321.png" alt=""></p>
+<p>插入id=3的数据时就会阻塞，因为(2,4)这个区间已经加了间隙锁 ，想要插入数据时，就需要获取一个区间的插入意向锁（行级锁），这个锁与间隙锁不兼容，所以会阻塞，无法获取插入意向锁</p>
+<p><img src="/csdn-blog/media/csdn/87ba91f477d64cf51535d13d.png" alt=""></p>
+<h4 id="next-key锁">next-key锁</h4>
+<p>next-key是间隙锁和记录锁的总和，其实间隙锁和记录锁都是由next-key临键锁退化来的（怎么退化，下文会讲）</p>
+<p>注意next-key也是满足读读锁兼容，读写锁不兼容，写写锁不兼容。</p>
+<p>虽然间隙锁之间都互相兼容，但是记录锁不是互相兼容的。</p>
+<p>演示</p>
+<p>在事务a查询id&gt;=12的数据加next-key锁</p>
+<p><img src="/csdn-blog/media/csdn/0bbfefa0be303cd3b643c541.png" alt=""></p>
+<p>事务b有一个表级别的意向排斥锁</p>
+<p>还有12数据的记录锁，还有（12，+∞】的next-key锁 因为这里∞的数据是不存在的，所以只是不能插入id大于12的数据</p>
+<p>如果加的是(2,4]的next-key锁，就不能插入id=3的数据，也不能修改或者删除4的数据</p>
+<h4 id=""><img src="/csdn-blog/media/csdn/a7bb0a37d8ae63fc1600cbd7.png" alt=""></h4>
+<h4 id="插入意向锁">插入意向锁</h4>
+<p>插入意向锁是一个行级锁，是想要在一个区间内插入数据时要获取的锁，与间隙锁不兼容</p>
+<p>演示：</p>
+<p><img src="/csdn-blog/media/csdn/f6ad6fb9cec44ffbe56048f0.png" alt=""></p>
+<p>无法插入id=15的数据，因为在(12,+无穷]的区间里有间隙锁，所以无法加上这个区间内的插入意向锁</p>
+<p><img src="/csdn-blog/media/csdn/3ddf1e9a3e00ac71715c3dd1.png" alt=""></p>
+<p><strong>也就是说加入一个事务a有了一个区间的间隙锁，其他事务就无法获取这个区间的插入意向锁，无法插入数据，但是事务a是可以插入数据的，因为这个锁是事务a的 （锁就是防止并发事务的操作导致数据不一致）</strong></p>
+<h3 id="行级锁是怎么加锁的">行级锁是怎么加锁的</h3>
+<p>我们上文只是简单介绍了记录锁，间隙锁和next-key锁的简单概念</p>
+<p>这里我们来介绍一下行级锁是怎么加的</p>
+<h4 id="主键索引等值查询">主键索引等值查询</h4>
+<h5 id="1-等值查询的值存在，next-key锁退化成这个值的记录锁。">1.等值查询的值存在，next-key锁退化成这个值的记录锁。</h5>
+<p>这个记录就不会被其他事务进行修改和删除</p>
+<p>可以发现对id=1的数据加了记录锁</p>
+<p><img src="/csdn-blog/media/csdn/e6872cc743035e9b6accd6d4.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/9362a43e5c8bc4c7df1e1d75.png" alt=""></p>
+<h5 id="2-等值查询的数据不存在，next-key锁会退化成间隙锁">2.等值查询的数据不存在，next-key锁会退化成间隙锁</h5>
+<p>id=3的数据不存在，会在(3,4)范围加上范围锁</p>
+<p><img src="/csdn-blog/media/csdn/e62c5a8f8d6e369a923e33c8.png" alt=""></p>
+<h4 id="主键索引范围查询"><img src="/csdn-blog/media/csdn/4094fbfa614c37b1bc3e9ecf.png" alt=""> 主键索引范围查询</h4>
+<h5 id="大于的情况">大于的情况</h5>
+<h6 id="1-条件值不存在-如-id-5-5是条件值">1.条件值不存在 如 id&gt;5  5是条件值</h6>
+<p>条件值不存在，&gt;和&gt;=的情况是一样的</p>
+<p>这里我查询id&gt;=11的数据</p>
+<p>11的数据不存在，会在(10,12]加上next-key锁，还有(12,+无穷]的next-key锁</p>
+<p><img src="/csdn-blog/media/csdn/e560a7167e49781b4a987556.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/7b153b70a4823f7da7165114.png" alt=""></p>
+<h6 id="2-条件值存在">2.条件值存在</h6>
+<blockquote>
+<p>11的情况</p>
+</blockquote>
+<p>id=11存在，会在 （11，12]加上next-key锁和(12,+无穷]加上next-ley锁</p>
+<blockquote>
+<p>=11的情况</p>
+</blockquote>
+<p>id=11存在，会在id=11的记录锁，（11，12]加上next-key锁和(12,+无穷]加上next-ley锁</p>
+<p><img src="/csdn-blog/media/csdn/4964d1ecc6cf3360392aaaf9.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/73acbf17e0878a833cdb24cf.png" alt=""></p>
+<h5 id="小于的情况">小于的情况</h5>
+<h6 id="1-条件值不存在">1.条件值不存在</h6>
+<p>&lt;2的情况 id=2数据不存在</p>
+<p>在(1,3)加上间隙锁，（-无穷，1]加上next-key锁</p>
+<p>&lt;=2的情况</p>
+<p>同上</p>
+<h6 id="2-条件值存在-2">2.条件值存在</h6>
+<p>&lt;2的情况</p>
+<p>(1,2)间隙锁，（-无穷，1]加上next-key锁</p>
+<p>&lt;=2的情况</p>
+<p>(1,2]的next-key锁， （-无穷，1]加上next-key锁</p>
+<p><img src="/csdn-blog/media/csdn/921e0ccdc7e56be7f36c3e07.png" alt=""></p>
+<h4 id="-2"><img src="/csdn-blog/media/csdn/0c2865d7a68ee283ad746b7e.png" alt=""></h4>
+<h4 id="二级索引的普通索引的等值查询">二级索引的普通索引的等值查询</h4>
+<p>因为唯一索引的加锁情况跟主键索引的情况类似，<strong>只不过给唯一索引加锁时，还要给主键索引的记录加上记录锁，因为二级索引的数据就是主键id</strong></p>
+<blockquote>
+<p><strong>条件值存在：因为普通索引的值不是唯一的，所以普通索引的等值查询也是一个扫描的过程，在扫描的过程中，会给符合条件的普通索引加上next-key锁，并给对应的主键id的索引加上记录锁。直到第一个不符合条件的索引key值，然后这个不符合条件的索引的next-key退化成间隙锁</strong></p>
+<p><strong>条件值不存在：就是扫描到第一个比条件值大的索引时，这个索引的next-key直接退化成间隙锁</strong></p>
+</blockquote>
+<p>这里给age字段加上普通索引</p>
+<p><img src="/csdn-blog/media/csdn/2d36f4d7851e8474b93a90fe.png" alt=""></p>
+<h5 id="1-等值查询的值存在">1.等值查询的值存在</h5>
+<p>如查询 age=17</p>
+<p>会在(16,17]加上next-key锁,（17，18）就加间隙锁，这里假设16,18的值存在</p>
+<p>还会给age=17的记录的主键索引加上记录锁</p>
+<p><img src="/csdn-blog/media/csdn/60f84afe0a656e098a9bddb9.png" alt=""></p>
+<p>查询age等于25</p>
+<p>可以发现加的锁有（24，25]id=1的next-key锁，(25,25]id=7的next-key锁，（25，27）的间隙锁，还有在主键索引的id=1和id=7的记录锁</p>
+<blockquote>
+<p><strong>这里注意，如果插入age=24的数据，且id&lt;6(当前age=24的数据id=6)可以插入，因为，没有间隙锁，如果插入age=24,id&gt;6就无法插入，阻塞等待，因为有24，25]id=1的next-key锁</strong></p>
+<p><strong>注：二级索引的b加树上，字段值相同就按主键值排序</strong></p>
+<p><strong>还有如果插入age=27的数据，且id&lt;8则无法插入(</strong>（25，27）的间隙锁**)，age=27,id&gt;8可以插入**</p>
+</blockquote>
+<p><img src="/csdn-blog/media/csdn/e9409f6cc1e2cf96f094ac3a.png" alt=""> <img src="/csdn-blog/media/csdn/db825591602b56b77d2ccd8c.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/6f45b57efb366453e33aa4a8.png" alt=""> <img src="/csdn-blog/media/csdn/26a1208a88b8beb143f3315a.png" alt=""></p>
+<h5 id="2-查询的值不存在">2.查询的值不存在</h5>
+<p>会加一个间隙锁</p>
+<p><img src="/csdn-blog/media/csdn/3049c9e7a2ae98d08329d3bd.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/f729850d0a632dc8eb39ef51.png" alt=""></p>
+<h4 id="普通索引的范围查询">普通索引的范围查询</h4>
+<blockquote>
+<p><strong>普通索引进行范围查询时，不会出现next-key锁退化成记录锁和间隙锁的情况</strong></p>
+</blockquote>
+<h5 id="大于的情况-2">大于的情况</h5>
+<h6 id="1-条件值不存在-2">1.条件值不存在</h6>
+<p>如age&gt;=26</p>
+<p>会在(25,27]的next-key锁，后面的数据都是next-key锁</p>
+<h6 id="2-条件值存在-3">2.条件值存在</h6>
+<p>如age&gt;27</p>
+<p>在(27,28]加上next-key锁，（28，+无穷]加上next-key锁，还有28的主键id也加上记录锁</p>
+<p>如age&gt;=27</p>
+<p>会在(25,27]id=4加上next-key锁,后面也都是next-key锁</p>
+<p>这里28虽然是最后一条数据，但是mysql会维护一个supremum pseudo-record的值，代表无穷大</p>
+<p>这是一个(28,+∞]的next-key锁</p>
+<p>还会在主键索引的id=4,8,9,10的索引上加记录锁，防止被其他事务进行修改和删除</p>
+<blockquote>
+<p>为什么第一个27的索引数据不会跟主键索引一样退换成记录锁，因为一旦退化成记录锁，那么其他事务是可以在第一个27索引数据前 插入一个age=27,且id&lt;4的新数据，那么这样就会导致数据前后不一致。</p>
+</blockquote>
+<p><img src="/csdn-blog/media/csdn/6cd51d5f1a758f67b310643c.png" alt=""></p>
+<h5 id="小于的情况-2">小于的情况</h5>
+<h6 id="1-条件值存在">1.条件值存在</h6>
+<p><img src="/csdn-blog/media/csdn/007ead4952054cd9ee2bf64c.png" alt=""></p>
+<p>可以发现这里加了(-无穷,13]id=2,(13,13]id=3的next-key锁，也给id=1,3主键索引加了记录锁，这都是正常的，但是(13,18]的next-key锁并没有退化成间隙锁，也没有给id=18的主键索引加上记录锁</p>
+<p><img src="/csdn-blog/media/csdn/4d9027501705cf9c473e7708.png" alt=""> <img src="/csdn-blog/media/csdn/68cec6eabdf2b3dca360f4dc.png" alt=""></p>
+<p>其他事务想要去修改age=18的数据也会被阻塞</p>
+<p><img src="/csdn-blog/media/csdn/fc6f1f2ff4380859a4732bbc.png" alt=""></p>
+<p>使用主键id索引就可以修改成功</p>
+<p><img src="/csdn-blog/media/csdn/313c3c26655759fda8e76e88.png" alt=""></p>
+<p>所以我还是不太清楚为什么(13,18]的next-key锁不直接退化成间隙锁，这样都无法直接修改age=18的数据</p>
+<p>就算是&lt;= ，后面第一个不符合数据的索引的数据也不会退化成记录锁</p>
+<p>（13，18]next-key锁不会退化成间隙锁</p>
+<p><img src="/csdn-blog/media/csdn/b2f7126fede3ea8681e20216.png" alt=""></p>
+<h6 id="2-条件值不存在"><img src="/csdn-blog/media/csdn/a2eacea6badb62b48967d09d.png" alt=""> 2.条件值不存在</h6>
+<p><img src="/csdn-blog/media/csdn/40a649e64ff2480fb9752e25.png" alt=""></p>
+<p>(13,18]这个next-key锁也不会退化成间隙锁 ，但是并没有对主键索引id=12加上记录锁</p>
+<p><img src="/csdn-blog/media/csdn/59c9c5d809d8c9ccce199e04.png" alt=""> <img src="/csdn-blog/media/csdn/79d504efab6f8ca9ffd5336e.png" alt=""></p>
+<h4 id="没有使用的索引字段进行查询，修改删除的加锁情况">没有使用的索引字段进行查询，修改删除的加锁情况</h4>
+<p>如果没有使用索引字段进行操作，就会去把全表扫描把所有主键索引id的记录都加上next-key的行级别锁，导致其他事务无法对这张表进行操作，这显然是不对。</p>
+<p>name字段没有索引</p>
+<p><img src="/csdn-blog/media/csdn/31edf05fc022ef49fa3e2288.png" alt=""></p>
+<p>给每一条主键索引都加上了next-key锁，就相当于加上了表级别的排斥写表锁</p>
+<p><img src="/csdn-blog/media/csdn/ae0e2c0ce9b83947259629a4.png" alt=""></p>
+<h3 id="死锁的产生">死锁的产生</h3>
+<p>这里我们首先得先知道</p>
+<p>意向锁也可以共存，不同事务都可以对同一张表进行加意向锁，因为意向锁的存在是防止其他事务直接对这张表直接加上表级锁(意向共享锁可以于共享读表锁兼容，不可以于排斥写表锁兼容)</p>
+<p><strong>间隙锁的意义只在于阻止区间被插入</strong>，因此不同事务之间加的间隙锁是可以共存的 ，共享和排他的间隙锁是没有区别的，他们相互不冲突，且功能相同，即两个事务可以同时持有包含共同间隙的间隙锁。</p>
+<p>这里的共同间隙包括两种场景：</p>
+<ul>
+<li>其一是两个间隙锁的间隙区间完全一样；</li>
+<li>其二是一个间隙锁包含的间隙区间是另一个间隙锁包含间隙区间的子集。</li>
+</ul>
+<p>而接着我们要了解插入意向锁，这个锁是想要在某一个区间进行插入数据时要加的锁，而且事务a在一个区间有了间隙锁，事务b无法在这个区间获取插入意向锁，也就无法插入数据。可以发现同一个区间的插入意向锁和间隙锁在不同的事务之间不兼容。</p>
+<h4 id="死锁就是这样产生的">死锁就是这样产生的</h4>
+<p>事务a和事务b都在某一个区间有着相同的间隙锁，那事务a想要在这个区间插入数据时，因为事务b有着这个区间间隙锁，所以事务a就无法操作，而事务b也想要插入数据时，也无法插入，所以这两个事务就一直相互阻塞着，导致死锁。</p>
+<h4 id="间隙锁在不同的事务之间可以共存，那不是会频繁的导致死锁的产生吗">间隙锁在不同的事务之间可以共存，那不是会频繁的导致死锁的产生吗?</h4>
+<p>所以虽然间隙锁可以共存，但是记录锁不可以，而next-key是包括间隙锁和记录锁的所以只要某一个区间内包括记录锁，不同的事务之间就无法加上相同范围的锁，就可以大概率避免死锁的发生。</p>
+<h4 id="死锁会大概率发生在最后一个数据之后的那一段区间">死锁会大概率发生在最后一个数据之后的那一段区间</h4>
+<p>最后一个数据之后加的next-key锁是 (最后一个数据,+无穷】，但是无穷这个值是不存在的，也可以近似的看作成是间隙锁。</p>
+<h4 id="那如果发生了死锁要怎么去解决">那如果发生了死锁要怎么去解决</h4>
+<p>死锁的条件：</p>
+<p><strong>互斥、占有且等待、不可强占用、循环等待</strong></p>
+<p>1.<strong>设置事务等待锁的超时时间</strong></p>
+<p>当一个事务的等待时间超过该值后，就对这个事务进行回滚，于是锁就释放了，另一个事务就可以继续执行了，在 InnoDB 中， 参数 <code>innodb_lock_wait_timeout</code> 是用来设置超时时间的，默认值时 50 秒。</p>
+<p>2.<strong>开启主动死锁检测</strong></p>
+<p>主动死锁检测在发现死锁后，主动回滚死锁链条中的某一个事务，让其他事务得以继续执行。将参数 <code>innodb_deadlock_detect</code> 设置为 on，表示开启这个逻辑，默认就开启。</p>
+<p>所以当事务a,b都有最后一段的间隙锁时，又都想对这个区间进行插入数据，相互阻塞导致死锁时，这两个事务会有一个事务回滚退出事务，假设b事务退出，那么事务b加的锁也就会释放，那么事务a就可以在这个区间插入数据了。</p>
+<h3 id="插入遇见唯一键冲突">插入遇见唯一键冲突</h3>
+<p>插入意向锁是针对某一个区间的。</p>
+<p>那如果我往已经存在的主键id又插入一个id相同的数据，会直接报错误，插入新记录的事务还会给已存在的主键值重复的聚簇索引记录<strong>添加 S 型记录锁</strong>。</p>
+<p>如果唯一二级索引重复，插入新记录的事务都会给已存在的二级索引列值重复的二级索引记录<strong>添加 S 型 next-key 锁</strong>。</p>
+<p>插入普通索引的值重复，因为普通索引的next-key不会直接退化成记录锁，如 age=18 for update;</p>
+<p>会在(17,18]有next-key锁，(18,19)有间隙锁，所以不会导致插入相同数据的值，导致幻读。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/146248533/" title="nexus的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">nexus的使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 使用nexus来搭建私服 引入 dokcer 安装nexus nexus的仓库介绍 maven-central ​编辑 maven-public maven-releases maven-snapshots 项目的部署 演示 使用nexus私服部署 使用私服拉取依赖  使用nexus来搭建私服 引入 我们现在使用maven来拉取依赖时，都是直接通过 阿里云 的中央仓库镜像拉取的，如果多人同时从这个中央仓库拉取，显然速度是很慢的，而且中央仓库的代码都是开源的  使用私服的好处： 访问数据块，可以让自己的代码保密，不对外暴露 拉取依赖的过程 安装nexus私服后 我们的maven项目会先从本地仓库进行拉取依赖，如果本地仓库没有，就去私服拉取仓库的依赖，如果还没有，就通过私服去中央仓库拉取依赖并同步到私服自已与中央仓库代理的仓库 dokcer 安装nexus 拉取镜像  docker pull sonatype/nexus3  创建一个数据卷  docker volume create nexus-data  启动容器  1docker run -d   --name ne...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145970005/" title="分布式日志和责任链路"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">分布式日志和责任链路</div></div><div class="info-2"><div class="info-item-1">原文 目录 日志问题 责任链问题 分布式日志 GrayLog简介 部署安装 收集日志 配置Inputs 集成微服务 日志回收策略 搜索语法 搜索语法 自定义展示字段 日志统计仪表盘 创建仪表盘 链路追踪 APM 什么是APM 原理 技术选型 Skywalking简介 部署安装 微服务探针 整合到docker服务  在微服务架构体系中，微服务上线后，有两个不容忽略的问题，一是日志该怎么存储、查看，二是如何在复杂的调用链中排查问题。 日志问题 在微服务架构下，微服务被拆分成多个微小的服务，每个微小的服务都部署在不同的服务器实例上，当我们定位问题，检索日志的时候需要依次登录每台服务器进行检索。 这样是不是感觉很繁琐和效率低下？所以我们还需要一个工具来帮助集中收集、存储和搜索这些跟踪信息。 集中化管理日志后，日志的统计和检索又成为一件比较麻烦的事情。以前，我们通过使用grep、awk和wc等Linux命令能实现检索和统计，但是对于要求更高的查询、排序和统计等要求和庞大的机器数量依然使用这样的方法难免有点力不从心。 所以，需要通过分布式日志服务来帮我们解决上述问题的。 责任链问题 在微服务...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/136416021/" title="OSI七层模型&#x2F;TCP四层模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-02</div><div class="info-item-2">OSI七层模型&#x2F;TCP四层模型</div></div><div class="info-2"><div class="info-item-1">原文 协议： 协议是双方共同指定的一组规则，在网络通信中表示通信双方传递数据和解释数据的一组规则。 从A上传文件到服务器B,需要在A和B之间制定一个双方都认可的规则，这个规则就叫文件传输协议，该协议是ftp协议的一个初级版本，后来经过不断的完善，优化，最终形成了一个完整的ftp协议。 注意：协议与具体平台无关。 OSI七层模型： 物理层：双绞线，光纤（传输介质），调用解调器modemn(模数转换，数模转换)，将模拟信号转换为数字信号。 数据链路层：数据校验，定义了网络传输的基本单位-帧，ARP协议，RARP协议。 网络层：定义网络，两台机器之间传输的路径选择点到点的传输，IP协议---路由器。 传输层：传输数据TCP ,UDP协议，定义端到端的传输。 会话层：通过传输层建立数据传输 的通道（建立会话和保持会话） 表示层：编解码，翻译工作 应用层：为客户提供各种应用服务，如email服务，ftp服务，ssh服务，http服务  TCP四层模型： 应用层：对应会话层，表示层，应用层 传输层：对应传输层 网络层：对应网络层 网络接口层：对应物理层，数据链路层 数据传输过程： 在数据发送...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137278139/" title="java中Date类，SimpleDateFormat类和Calendar类"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-03</div><div class="info-item-2">java中Date类，SimpleDateFormat类和Calendar类</div></div><div class="info-2"><div class="info-item-1">原文 Date类 public Date()  创建一个Date对象，代表的是系统当前此刻的日期时间  public Date(long date)  Constructs a Date object using the given milliseconds time value. 把时间毫秒值转变成Date日期对象  public void  setTime(long date)  Sets an existing Date object using the given milliseconds time value. 设置日期对象的时间为当前时间毫秒值（data）对应的时间  public long getTime()  Returns the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this Date object. 获取总的毫秒值  123456789101112131415161718192021222324import java.util.Date; publi...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142706906/" title="MybatisPlus"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-23</div><div class="info-item-2">MybatisPlus</div></div><div class="info-2"><div class="info-item-1">原文 目录 MybatisPlus概述 MybatisPlus特性 MP快速入门 第一步：数据库准备 第二步:导入依赖 第三步：编写实体类 第四步：编写mapper接口 第五步：测试 MP实现增删查改功能 插入功能 主键属性使用的注解@TableId 主键生成策略 普通列注解-@TableField 1.成员变量名和数据库字段名名字不一样，且不符合驼峰映射时 2.类的成员变量不需要进行映射，即没有匹配的数据库字段名 删除功能 修改功能 查询功能 MP实现分页查询 QueryWrapper实现基础查询 QueryWrapper常用API 基础查询实现 OR查询 QueryWrapper模糊查询like 模糊查询常用方法 QueryWrapper排序查询 核心方法 QueryWrapper限定字段查询 QueryWrapper实现分页条件查询 LambdaQueryWrapper查询 使用QueryWrapper开发存在的问题 LambdaQueryWrapper实现条件删除和更新操作 自定义接口 MP实现Service封装 实现流程 快速使用 一.自定义一个接口继承IService...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137935740/" title="java中的序列化类和commons-io框架"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-18</div><div class="info-item-2">java中的序列化类和commons-io框架</div></div><div class="info-2"><div class="info-item-1">原文 序列化流 对象字节输出流（ObjectOutputStream） 可以把java对象进行序列化，把java对象写到文件中 public ObjectOutputStream(OutputStream out) throws IOException  Creates an ObjectOutputStream that writes to the specified OutputStream. 创建对象字节输出流，包装基础的字节输出流  public final  void writeObject(Object obj) throws IOException  把对象写到文件 ，注意被写进文件的对象需要再类中实现Serializable接口  学生类 123456789101112131415161718192021222324252627282930313233343536373839import java.io.Serializable;import java.security.PrivateKey;//注意：如果对象需要序列化，必须实现序列化接口public class...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136691445/" title="本地socket通信服务器，客户端"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-13</div><div class="info-item-2">本地socket通信服务器，客户端</div></div><div class="info-2"><div class="info-item-1">原文 创建步骤： 1 创建socket : lfd=unix_socket = socket(AF_UNIX, SOCK_STREAM, 0);//选择tcp 协议 2 绑定： （此结构体 通过 man 7 unix 查看） struct  sockaddr_un serv; bzero(&amp;serv,sizeof(serv)); serv.sun_family=AF_UNIX; strcpy(serv.sun_path,&quot;./serv.sock&quot;);//创建sock文件的路径，该文件最好不存在，否则报错 bind(lfd,(struct sockaddr*)&amp;serv,sizeof(serv)); 3 监听： listen; 4 接收新的客户端连接 cfd=accept(); 5 while(1) { read (); write(); } 6 close(lfd); close(cfd); 服务端 ： 12345678910111213141516171819202122232425262728293031323334353637383940...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141571789/" title="swagger,Knife4j和Yapi"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-26</div><div class="info-item-2">swagger,Knife4j和Yapi</div></div><div class="info-2"><div class="info-item-1">原文 目录 swagger swagger的作用 swagger的使用 一.导入依赖 二.创建swagger配置类，交给SpringIoC容器管理 三.使用swagger依赖的注解来给接口层(controller)的各种方法进行注释 @Api @ApiOperation @ ApiImplicitParam @ApiModel @ApiModelProperty 四：访问ui页面 Knife4j Knife4j的作用 knife4j的使用 一：导入依赖 二：在swagger配置类中开启knife4j 三：访问knife4j Yapi Yapi的下载 一:在虚拟机中docker拉取mongoDB并启动 二：拉取yapi镜像包 三：自定义config.json 四:启动yapi 五：访问yapi 使用yapi同步本地主机的swagger 总结  swagger swagger的作用  使得前后端分离开发更加方便，有利于团队协作; 接口文档在线自动生成，降低后端开发人员编写接口文档的负担; 接口功能测试; 使用Swagger只需要按照它的规范去定义接口及接口相关的信息，再通过Swagg...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#mysql%E7%9A%84%E9%94%81"><span class="toc-text">mysql的锁</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A6%82%E8%BF%B0%EF%BC%9A%E6%A0%B9%E6%8D%AEmysql%E9%94%81%E7%9A%84%E5%A4%A7-%E7%B1%BB-%E5%9E%8B%E5%8F%AF%E4%BB%A5%E5%88%86%E4%B8%BA"><span class="toc-text">概述：根据mysql锁的大 类 型可以分为</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%88%91%E4%BB%AC%E5%85%88%E6%9D%A5%E8%AE%B2%E4%B8%80%E4%B8%8B%E8%8C%83%E5%9B%B4%E6%9C%80%E5%A4%A7%E7%9A%84%E5%85%A8%E5%B1%80%E9%94%81"><span class="toc-text">我们先来讲一下范围最大的全局锁</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8"><span class="toc-text">使用</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E4%BD%BF%E7%94%A8%E5%85%A8%E5%B1%80%E9%94%81%EF%BC%9F"><span class="toc-text">为什么要使用全局锁？</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E5%85%A8%E5%B1%80%E9%94%81%E8%BF%9B%E8%A1%8C%E5%A4%87%E4%BB%BD%E7%9A%84%E7%BC%BA%E7%82%B9"><span class="toc-text">使用全局锁进行备份的缺点</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%A8%E7%BA%A7%E9%94%81"><span class="toc-text">表级锁</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A1%A8%E9%94%81"><span class="toc-text">表锁</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#1-%E5%85%B1%E4%BA%AB%E8%AF%BB%E8%A1%A8%E9%94%81%E7%9A%84%E8%AF%AD%E6%B3%95"><span class="toc-text">1.共享读表锁的语法</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-%E6%8E%92%E6%96%A5%E5%86%99%E8%A1%A8%E9%94%81"><span class="toc-text">2.排斥写表锁</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%85%83%E6%95%B0%E6%8D%AE%E9%94%81"><span class="toc-text">元数据锁</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%84%8F%E5%90%91%E9%94%81"><span class="toc-text">意向锁</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E4%BB%80%E4%B9%88%E6%98%AF%E6%84%8F%E5%90%91%E9%94%81"><span class="toc-text">什么是意向锁</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E4%BA%A7%E7%94%9F%E6%84%8F%E5%90%91%E9%94%81"><span class="toc-text">怎么产生意向锁</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E6%84%8F%E5%90%91%E9%94%81%E7%9A%84%E4%BD%9C%E7%94%A8"><span class="toc-text">意向锁的作用</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#AUTO-INC-%E9%94%81"><span class="toc-text">AUTO-INC 锁</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%8C%E7%BA%A7%E9%94%81"><span class="toc-text">行级锁</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%B0%E5%BD%95%E9%94%81"><span class="toc-text">记录锁</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%AE%B0%E5%BD%95%E5%85%B1%E4%BA%AB%E9%94%81"><span class="toc-text">记录共享锁</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E8%AE%B0%E5%BD%95%E6%8E%92%E6%96%A5%E9%94%81"><span class="toc-text">记录排斥锁</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%97%B4%E9%9A%99%E9%94%81"><span class="toc-text">间隙锁</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#next-key%E9%94%81"><span class="toc-text">next-key锁</span></a></li><li class="toc-item toc-level-4"><a class="toc-link"><span class="toc-text"></span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%8F%92%E5%85%A5%E6%84%8F%E5%90%91%E9%94%81"><span class="toc-text">插入意向锁</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A1%8C%E7%BA%A7%E9%94%81%E6%98%AF%E6%80%8E%E4%B9%88%E5%8A%A0%E9%94%81%E7%9A%84"><span class="toc-text">行级锁是怎么加锁的</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%BB%E9%94%AE%E7%B4%A2%E5%BC%95%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2"><span class="toc-text">主键索引等值查询</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#1-%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2%E7%9A%84%E5%80%BC%E5%AD%98%E5%9C%A8%EF%BC%8Cnext-key%E9%94%81%E9%80%80%E5%8C%96%E6%88%90%E8%BF%99%E4%B8%AA%E5%80%BC%E7%9A%84%E8%AE%B0%E5%BD%95%E9%94%81%E3%80%82"><span class="toc-text">1.等值查询的值存在，next-key锁退化成这个值的记录锁。</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2%E7%9A%84%E6%95%B0%E6%8D%AE%E4%B8%8D%E5%AD%98%E5%9C%A8%EF%BC%8Cnext-key%E9%94%81%E4%BC%9A%E9%80%80%E5%8C%96%E6%88%90%E9%97%B4%E9%9A%99%E9%94%81"><span class="toc-text">2.等值查询的数据不存在，next-key锁会退化成间隙锁</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%BB%E9%94%AE%E7%B4%A2%E5%BC%95%E8%8C%83%E5%9B%B4%E6%9F%A5%E8%AF%A2"><span class="toc-text"> 主键索引范围查询</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%A4%A7%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5"><span class="toc-text">大于的情况</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#1-%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8-%E5%A6%82-id-5-5%E6%98%AF%E6%9D%A1%E4%BB%B6%E5%80%BC"><span class="toc-text">1.条件值不存在 如 id&gt;5  5是条件值</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#2-%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8"><span class="toc-text">2.条件值存在</span></a></li></ol></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%B0%8F%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5"><span class="toc-text">小于的情况</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#1-%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8"><span class="toc-text">1.条件值不存在</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#2-%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8-2"><span class="toc-text">2.条件值存在</span></a></li></ol></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#-2"><span class="toc-text"></span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C%E7%BA%A7%E7%B4%A2%E5%BC%95%E7%9A%84%E6%99%AE%E9%80%9A%E7%B4%A2%E5%BC%95%E7%9A%84%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2"><span class="toc-text">二级索引的普通索引的等值查询</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#1-%E7%AD%89%E5%80%BC%E6%9F%A5%E8%AF%A2%E7%9A%84%E5%80%BC%E5%AD%98%E5%9C%A8"><span class="toc-text">1.等值查询的值存在</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-%E6%9F%A5%E8%AF%A2%E7%9A%84%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8"><span class="toc-text">2.查询的值不存在</span></a></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%99%AE%E9%80%9A%E7%B4%A2%E5%BC%95%E7%9A%84%E8%8C%83%E5%9B%B4%E6%9F%A5%E8%AF%A2"><span class="toc-text">普通索引的范围查询</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%A4%A7%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5-2"><span class="toc-text">大于的情况</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#1-%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8-2"><span class="toc-text">1.条件值不存在</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#2-%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8-3"><span class="toc-text">2.条件值存在</span></a></li></ol></li><li class="toc-item toc-level-5"><a class="toc-link" href="#%E5%B0%8F%E4%BA%8E%E7%9A%84%E6%83%85%E5%86%B5-2"><span class="toc-text">小于的情况</span></a><ol class="toc-child"><li class="toc-item toc-level-6"><a class="toc-link" href="#1-%E6%9D%A1%E4%BB%B6%E5%80%BC%E5%AD%98%E5%9C%A8"><span class="toc-text">1.条件值存在</span></a></li><li class="toc-item toc-level-6"><a class="toc-link" href="#2-%E6%9D%A1%E4%BB%B6%E5%80%BC%E4%B8%8D%E5%AD%98%E5%9C%A8"><span class="toc-text"> 2.条件值不存在</span></a></li></ol></li></ol></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B2%A1%E6%9C%89%E4%BD%BF%E7%94%A8%E7%9A%84%E7%B4%A2%E5%BC%95%E5%AD%97%E6%AE%B5%E8%BF%9B%E8%A1%8C%E6%9F%A5%E8%AF%A2%EF%BC%8C%E4%BF%AE%E6%94%B9%E5%88%A0%E9%99%A4%E7%9A%84%E5%8A%A0%E9%94%81%E6%83%85%E5%86%B5"><span class="toc-text">没有使用的索引字段进行查询，修改删除的加锁情况</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%AD%BB%E9%94%81%E7%9A%84%E4%BA%A7%E7%94%9F"><span class="toc-text">死锁的产生</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%AD%BB%E9%94%81%E5%B0%B1%E6%98%AF%E8%BF%99%E6%A0%B7%E4%BA%A7%E7%94%9F%E7%9A%84"><span class="toc-text">死锁就是这样产生的</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%97%B4%E9%9A%99%E9%94%81%E5%9C%A8%E4%B8%8D%E5%90%8C%E7%9A%84%E4%BA%8B%E5%8A%A1%E4%B9%8B%E9%97%B4%E5%8F%AF%E4%BB%A5%E5%85%B1%E5%AD%98%EF%BC%8C%E9%82%A3%E4%B8%8D%E6%98%AF%E4%BC%9A%E9%A2%91%E7%B9%81%E7%9A%84%E5%AF%BC%E8%87%B4%E6%AD%BB%E9%94%81%E7%9A%84%E4%BA%A7%E7%94%9F%E5%90%97"><span class="toc-text">间隙锁在不同的事务之间可以共存，那不是会频繁的导致死锁的产生吗?</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%AD%BB%E9%94%81%E4%BC%9A%E5%A4%A7%E6%A6%82%E7%8E%87%E5%8F%91%E7%94%9F%E5%9C%A8%E6%9C%80%E5%90%8E%E4%B8%80%E4%B8%AA%E6%95%B0%E6%8D%AE%E4%B9%8B%E5%90%8E%E7%9A%84%E9%82%A3%E4%B8%80%E6%AE%B5%E5%8C%BA%E9%97%B4"><span class="toc-text">死锁会大概率发生在最后一个数据之后的那一段区间</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%82%A3%E5%A6%82%E6%9E%9C%E5%8F%91%E7%94%9F%E4%BA%86%E6%AD%BB%E9%94%81%E8%A6%81%E6%80%8E%E4%B9%88%E5%8E%BB%E8%A7%A3%E5%86%B3"><span class="toc-text">那如果发生了死锁要怎么去解决</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%92%E5%85%A5%E9%81%87%E8%A7%81%E5%94%AF%E4%B8%80%E9%94%AE%E5%86%B2%E7%AA%81"><span class="toc-text">插入遇见唯一键冲突</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

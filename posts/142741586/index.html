@@ -1,0 +1,498 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>微服务概述 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 目录 服务架构 单体架构 分布式架构 微服务 SpringClound微服务 ​编辑 总结 服务拆分和远程调用 服务拆分原则 服务拆分例子 准备两个数据库，给两个独立的模块（服务）准备一个数据库 准备一个父工程管理依赖，两个子工程 order-service的application.yml文件 user-service的application.yml文件 在order-service工程中使">
+<meta property="og:type" content="article">
+<meta property="og:title" content="微服务概述">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/142741586/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 目录 服务架构 单体架构 分布式架构 微服务 SpringClound微服务 ​编辑 总结 服务拆分和远程调用 服务拆分原则 服务拆分例子 准备两个数据库，给两个独立的模块（服务）准备一个数据库 准备一个父工程管理依赖，两个子工程 order-service的application.yml文件 user-service的application.yml文件 在order-service工程中使">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-10-08T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.928Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "微服务概述",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/142741586/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-10-08T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.928Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/142741586/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '微服务概述',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">微服务概述</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">微服务概述</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-10-08T04:00:00.000Z" title="发表于 2024-10-08 12:00:00">2024-10-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.928Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586">原文</a></p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t0">服务架构</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t1">单体架构</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t2">分布式架构</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t3">微服务</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t4">SpringClound微服务</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t5">​编辑 总结</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t6">服务拆分和远程调用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t7">服务拆分原则</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t8">服务拆分例子</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t9">准备两个数据库，给两个独立的模块（服务）准备一个数据库</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t10">准备一个父工程管理依赖，两个子工程</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t11">order-service的application.yml文件</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t12">user-service的application.yml文件</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t13">在order-service工程中使用restTemplate调用user-service工程的接口</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#24%E6%8F%90%E4%BE%9B%E8%80%85%E4%B8%8E%E6%B6%88%E8%B4%B9%E8%80%85">提供者与消费者</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t14">Eureka注册中心</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t15">Eureka的结构和作用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t16">搭建eureka</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t17">搭建eureka-server</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t18">1.首先大家注册中心服务端：eureka-server，这必须是一个独立的微服务</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t19">2.导入eureka依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t20">3.编写配置类，并使用@EnableEurekaServer，开启eureka服务端</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t21">4.编写application.yml配置文件</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t22">5.启动访问</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t23">注册eureka客户端</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t24">1.引入依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t25">2.在application.yml文件中编写eureka服务端地址进行连接，并给这个服务起一个名字</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t26">3.启动eureka服务端和两个子工程的服务</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t27">4.启动多个user-service实例，搭建集群</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t28">在order-service工程下使用eureka根据微服务的名字来获取 user-service的ip地址和端口号</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t29">1.使用@LoadBalanced注解，让restTemplate开启微服务负载均衡</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t30">2.直接使用user-service服务的名字代替ip地址和端口号</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t31">3.在user-service子工程中添加端口号标识，来确定访问了哪个user-service(有两个端口号不同的服务)</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t32">4.测试</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t33">Ribbon负载均衡</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t34">负载均衡原理</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t35">负载均衡策略</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#t36">自定义负载均衡策略</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#%E7%AC%AC%E4%B8%80%E7%A7%8D%EF%BC%9A%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%EF%BC%8C%E9%87%8D%E6%96%B0%E7%BB%B4%E6%8A%A4%E4%B8%80%E4%B8%AAIRule%E7%B1%BB%E5%9E%8B%E7%9A%84bean%2C%E8%A6%86%E7%9B%96%E9%BB%98%E8%AE%A4%E7%9A%84IRule">第一种：代码实现，重新维护一个IRule类型的bean,覆盖默认的IRule</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142741586#44%E9%A5%A5%E9%A5%BF%E5%8A%A0%E8%BD%BD">饥饿加载</a></p>
+<hr>
+<h2 id="服务架构">服务架构</h2>
+<h3 id="单体架构">单体架构</h3>
+<p><strong>将业务的所有功能集中在一个项目中开发，打成一个包部署。</strong></p>
+<p>单体架构的优缺点如下：</p>
+<p><strong>优点：</strong></p>
+<ul>
+<li>架构简单</li>
+<li>部署成本低</li>
+</ul>
+<p><strong>缺点：</strong></p>
+<ul>
+<li>耦合度高（维护困难、升级困难）</li>
+</ul>
+<h3 id="分布式架构">分布式架构</h3>
+<p><strong>根据业务功能对系统做拆分，每个业务功能模块作为独立项目开发，称为一个服务。</strong></p>
+<p>分布式架构的优缺点：</p>
+<p><strong>优点：</strong></p>
+<ul>
+<li>降低服务耦合</li>
+<li>有利于服务升级和拓展</li>
+</ul>
+<p><strong>缺点：</strong></p>
+<ul>
+<li>服务调用关系错综复杂</li>
+</ul>
+<p>分布式架构虽然降低了服务耦合，但是服务拆分时也有很多问题需要思考：</p>
+<ul>
+<li>服务拆分的粒度如何界定？</li>
+<li>服务之间如何调用？</li>
+<li>服务的调用关系如何管理？</li>
+</ul>
+<p>人们需要制定一套行之有效的标准来约束分布式架构。</p>
+<h3 id="微服务">微服务</h3>
+<p><strong>微服务</strong>是一种经过良好架构设计的<strong>分布式架构方案</strong> 。</p>
+<p>微服务的架构特征：</p>
+<ul>
+<li>单一职责：微服务拆分粒度更小，每一个服务都对应唯一的业务能力，做到单一职责</li>
+<li>自治：团队独立、技术独立、数据独立，独立部署和交付</li>
+<li>面向服务：服务提供统一标准的接口，与语言和技术无关</li>
+<li>隔离性强：服务调用做好隔离、容错、降级，避免出现级联问题</li>
+</ul>
+<h3 id="SpringClound微服务">SpringClound微服务</h3>
+<p>SpringCloud<br>
+是目前国内使用最广泛的微服务框架。官网地址：<a target="_blank" rel="noopener" href="https://spring.io/projects/spring-cloud%E3%80%82" title="https://spring.io/projects/spring-cloud。">https://spring.io/projects/spring-cloud。</a></p>
+<p>SpringCloud集成了各种微服务功能组件，并基于SpringBoot实现了这些组件的自动装配，从而提供了良好的开箱即用体验。</p>
+<p>注意：SpringCloud底层是依赖于SpringBoot的，并且有版本的兼容关系，如下：</p>
+<h3 id="总结"><img src="/csdn-blog/media/csdn/3ad5be1aea7233748d3e388b.png" alt=""> 总结</h3>
+<ul>
+<li>
+<p>单体架构：简单方便，高度耦合，扩展性差，适合小型项目。例如：学生管理系统</p>
+</li>
+<li>
+<p>分布式架构：松耦合，扩展性好，但架构复杂，难度大。适合大型互联网项目，例如：京东、淘宝</p>
+</li>
+<li>
+<p>微服务：一种良好的分布式架构方案</p>
+<p>①优点：拆分粒度更小、服务更独立、耦合度更低</p>
+<p>②缺点：架构非常复杂，运维、监控、部署难度提高</p>
+</li>
+<li>
+<p>SpringCloud是微服务架构的一站式解决方案，集成了各种优秀微服务功能组件</p>
+</li>
+</ul>
+<h2 id="服务拆分和远程调用">服务拆分和远程调用</h2>
+<p>任何分布式架构都离不开服务的拆分，微服务也是一样。</p>
+<h3 id="服务拆分原则">服务拆分原则</h3>
+<ul>
+<li>不同微服务，不要重复开发相同业务</li>
+<li><strong>微服务数据独立，不要访问其它微服务的数据库</strong></li>
+<li>微服务可以将自己的业务暴露为接口，供其它微服务调用</li>
+</ul>
+<h3 id="服务拆分例子">服务拆分例子</h3>
+<h4 id="准备两个数据库，给两个独立的模块（服务）准备一个数据库">准备两个数据库，给两个独立的模块（服务）准备一个数据库</h4>
+<p><img src="/csdn-blog/media/csdn/11c20620b8514e3f8989bc5c.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/18690e42148a5498eb59fbd0.png" alt=""></p>
+<h4 id="准备一个父工程管理依赖，两个子工程">准备一个父工程管理依赖，两个子工程</h4>
+<p>cloud-demo：父工程，管理依赖</p>
+<ul>
+<li>order-service：订单微服务，负责订单相关业务</li>
+<li>user-service：用户微服务，负责用户相关业务</li>
+</ul>
+<p><img src="/csdn-blog/media/csdn/15f8756efd7f13a1c29ef410.png" alt=""></p>
+<p>父工程pom.xml文件，注意父工程使用pom方式打包，并导入springboot的父工程</p>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?xml version=<span class="string">&quot;1.0&quot;</span> encoding=<span class="string">&quot;UTF-8&quot;</span>?&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">project</span> <span class="attr">xmlns</span>=<span class="string">&quot;http://maven.apache.org/POM/4.0.0&quot;</span></span></span><br><span class="line"><span class="tag">         <span class="attr">xmlns:xsi</span>=<span class="string">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span><br><span class="line"><span class="tag">         <span class="attr">xsi:schemaLocation</span>=<span class="string">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">modelVersion</span>&gt;</span>4.0.0<span class="tag">&lt;/<span class="name">modelVersion</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>cn.itcast.demo<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>cloud-demo<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">version</span>&gt;</span>1.0<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">modules</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">module</span>&gt;</span>user-service<span class="tag">&lt;/<span class="name">module</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">module</span>&gt;</span>order-service<span class="tag">&lt;/<span class="name">module</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">modules</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">packaging</span>&gt;</span>pom<span class="tag">&lt;/<span class="name">packaging</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">parent</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-starter-parent<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">version</span>&gt;</span>2.3.9.RELEASE<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">relativePath</span>/&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">parent</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">properties</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">project.build.sourceEncoding</span>&gt;</span>UTF-8<span class="tag">&lt;/<span class="name">project.build.sourceEncoding</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">project.reporting.outputEncoding</span>&gt;</span>UTF-8<span class="tag">&lt;/<span class="name">project.reporting.outputEncoding</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">java.version</span>&gt;</span>1.8<span class="tag">&lt;/<span class="name">java.version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">spring-cloud.version</span>&gt;</span>Hoxton.SR10<span class="tag">&lt;/<span class="name">spring-cloud.version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">mysql.version</span>&gt;</span>5.1.47<span class="tag">&lt;/<span class="name">mysql.version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">mybatis.version</span>&gt;</span>2.1.1<span class="tag">&lt;/<span class="name">mybatis.version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">mybatisplus.version</span>&gt;</span>3.4.2<span class="tag">&lt;/<span class="name">mybatisplus.version</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">properties</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">dependencyManagement</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependencies</span>&gt;</span></span><br><span class="line">             <span class="comment">&lt;!-- springCloud的父工程，管理依赖 --&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.cloud<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-cloud-dependencies<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">version</span>&gt;</span>$&#123;spring-cloud.version&#125;<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">type</span>&gt;</span>pom<span class="tag">&lt;/<span class="name">type</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">scope</span>&gt;</span>import<span class="tag">&lt;/<span class="name">scope</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="comment">&lt;!-- mysql驱动 --&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>mysql<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mysql-connector-java<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">version</span>&gt;</span>$&#123;mysql.version&#125;<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="comment">&lt;!--mybatis--&gt;</span></span><br><span class="line">           <span class="comment">&lt;!-- &lt;dependency&gt;</span></span><br><span class="line"><span class="comment">                &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;</span></span><br><span class="line"><span class="comment">                &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;</span></span><br><span class="line"><span class="comment">                &lt;version&gt;$&#123;mybatis.version&#125;&lt;/version&gt;</span></span><br><span class="line"><span class="comment">            &lt;/dependency&gt;--&gt;</span></span><br><span class="line">            <span class="comment">&lt;!--mybatisplus起步依赖--&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>com.baomidou<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mybatis-plus-boot-starter<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">version</span>&gt;</span>$&#123;mybatisplus.version&#125;<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependencies</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">dependencyManagement</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dependencies</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.projectlombok<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>lombok<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">dependencies</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">project</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<p>子工程pom.xml文件，在&lt;parent&gt;中导入父工程的依赖管理</p>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?xml version=<span class="string">&quot;1.0&quot;</span> encoding=<span class="string">&quot;UTF-8&quot;</span>?&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">project</span> <span class="attr">xmlns</span>=<span class="string">&quot;http://maven.apache.org/POM/4.0.0&quot;</span></span></span><br><span class="line"><span class="tag">         <span class="attr">xmlns:xsi</span>=<span class="string">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span><br><span class="line"><span class="tag">         <span class="attr">xsi:schemaLocation</span>=<span class="string">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">parent</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>cloud-demo<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>cn.itcast.demo<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">version</span>&gt;</span>1.0<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">parent</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">modelVersion</span>&gt;</span>4.0.0<span class="tag">&lt;/<span class="name">modelVersion</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>order-service<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">dependencies</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-starter-web<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>mysql<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mysql-connector-java<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">        <span class="comment">&lt;!--&amp;lt;!&amp;ndash;mybatis&amp;ndash;&amp;gt;</span></span><br><span class="line"><span class="comment">        &lt;dependency&gt;</span></span><br><span class="line"><span class="comment">            &lt;groupId&gt;org.mybatis.spring.boot&lt;/groupId&gt;</span></span><br><span class="line"><span class="comment">            &lt;artifactId&gt;mybatis-spring-boot-starter&lt;/artifactId&gt;</span></span><br><span class="line"><span class="comment">        &lt;/dependency&gt;--&gt;</span></span><br><span class="line">        <span class="comment">&lt;!--mybatisplus起步依赖--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>com.baomidou<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>mybatis-plus-boot-starter<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">version</span>&gt;</span>3.4.2<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">dependencies</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">build</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">plugins</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">plugin</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">                <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-maven-plugin<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;/<span class="name">plugin</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">plugins</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">build</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">project</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="order-service的application-yml文件">order-service的application.yml文件</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">server:</span><br><span class="line">  port: <span class="number">8080</span></span><br><span class="line">spring:</span><br><span class="line">  datasource:</span><br><span class="line">    url: jdbc:mysql:<span class="comment">//192.168.230.100:3306/cloud_order?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=UTC&amp;useSSL=false</span></span><br><span class="line">    username: root</span><br><span class="line">    password: <span class="number">1234</span></span><br><span class="line">    driver-class-name: com.mysql.jdbc.Driver</span><br><span class="line">#mybatis:</span><br><span class="line">#  type-aliases-<span class="keyword">package</span>: cn.itcast.user.pojo</span><br><span class="line">#  configuration:</span><br><span class="line">#    map-underscore-to-camel-<span class="keyword">case</span>: <span class="literal">true</span></span><br><span class="line"># 设置mp运行时行为</span><br><span class="line">mybatis-plus:</span><br><span class="line">  configuration:</span><br><span class="line">    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl</span><br><span class="line">  type-aliases-<span class="keyword">package</span>: cn.itcast.user.pojo</span><br><span class="line">logging:</span><br><span class="line">  level:</span><br><span class="line">    cn.itcast: debug</span><br><span class="line">  pattern:</span><br><span class="line">    dateformat: MM-dd HH:mm:ss:SSS</span><br></pre></td></tr></table></figure></p>
+<h4 id="user-service的application-yml文件">user-service的application.yml文件</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">server:</span><br><span class="line">  port: <span class="number">8081</span></span><br><span class="line">spring:</span><br><span class="line">  datasource:</span><br><span class="line">    url: jdbc:mysql:<span class="comment">//192.168.230.100:3306/cloud_user??useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=UTC&amp;useSSL=false</span></span><br><span class="line">    username: root</span><br><span class="line">    password: <span class="number">1234</span></span><br><span class="line">    driver-class-name: com.mysql.jdbc.Driver</span><br><span class="line">mybatis:</span><br><span class="line">  type-aliases-<span class="keyword">package</span>: cn.itcast.user.pojo</span><br><span class="line">  configuration:</span><br><span class="line">    map-underscore-to-camel-<span class="keyword">case</span>: <span class="literal">true</span></span><br><span class="line">logging:</span><br><span class="line">  level:</span><br><span class="line">    cn.itcast: debug</span><br><span class="line">  pattern:</span><br><span class="line">    dateformat: MM-dd HH:mm:ss:SSS</span><br></pre></td></tr></table></figure></p>
+<h4 id="在order-service工程中使用restTemplate调用user-service工程的接口">在order-service工程中使用restTemplate调用user-service工程的接口</h4>
+<p>order-service就是服务消费者，user-service就是服务提供者</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Service</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">OrderService</span> &#123;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> OrderMapper orderMapper;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> RestTemplate restTemplate;</span><br><span class="line"> </span><br><span class="line">    <span class="keyword">public</span> <span class="type">Order</span> <span class="title function_">queryOrderById</span><span class="params">(Long orderId)</span> &#123;</span><br><span class="line">        <span class="comment">// 1.查询订单</span></span><br><span class="line">        <span class="type">Order</span> <span class="variable">order</span> <span class="operator">=</span> orderMapper.findById(orderId);</span><br><span class="line"> </span><br><span class="line">        <span class="comment">//2.使用restTemplate向user-service服务发送请求获取用户数据</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">url</span><span class="operator">=</span><span class="string">&quot;http://localhost:8081/user/&quot;</span>+order.getUserId();</span><br><span class="line">        <span class="type">User</span> <span class="variable">user</span> <span class="operator">=</span> restTemplate.getForObject(url, User.class);</span><br><span class="line">        order.setUser(user);</span><br><span class="line">        <span class="comment">// 4.返回</span></span><br><span class="line">        <span class="keyword">return</span> order;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="提供者与消费者">提供者与消费者</h3>
+<p>在服务调用关系中，会有两个不同的角色：</p>
+<p><strong>服务提供者</strong>：一次业务中，被其它微服务调用的服务。（提供接口给其它微服务）</p>
+<p><strong>服务消费者</strong>：一次业务中，调用其它微服务的服务。（调用其它微服务提供的接口）</p>
+<p><img src="/csdn-blog/media/csdn/9d98811e55c12a2a547be0cd.png" alt=""></p>
+<p>但是，服务提供者与服务消费者的角色并不是绝对的，而是相对于业务而言。</p>
+<p>如果服务A调用了服务B，而服务B又调用了服务C，服务B的角色是什么？</p>
+<ul>
+<li>对于A调用B的业务而言：A是服务消费者，B是服务提供者</li>
+<li>对于B调用C的业务而言：B是服务消费者，C是服务提供者</li>
+</ul>
+<p>因此，服务B既可以是服务提供者，也可以是服务消费者。</p>
+<h2 id="Eureka注册中心">Eureka注册中心</h2>
+<p>假如我们的服务提供者user-service部署了多个实例，如图：</p>
+<p><img src="/csdn-blog/media/csdn/b96cd6afb6adfcc65d87dc10.png" alt=""></p>
+<p>有以下几个问题：</p>
+<ul>
+<li>order-service在发起远程调用的时候，该如何得知user-service实例的ip地址和端口？</li>
+<li>有多个user-service实例地址，order-service调用时该如何选择？</li>
+<li>order-service如何得知某个user-service实例是否依然健康，是不是已经宕机？</li>
+</ul>
+<h3 id="Eureka的结构和作用">Eureka的结构和作用</h3>
+<p>解决之前的问题。</p>
+<p>问题1：order-service如何得知user-service实例地址？</p>
+<p>获取地址信息的流程如下：</p>
+<ul>
+<li>user-service服务实例启动后，将自己的信息注册到eureka-server（Eureka服务端）。这个叫服务注册</li>
+<li>eureka-server保存服务名称到服务实例地址列表的映射关系</li>
+<li>order-service根据服务名称，拉取实例地址列表。这个叫服务发现或服务拉取</li>
+</ul>
+<p>问题2：order-service如何从多个user-service实例中选择具体的实例？</p>
+<ul>
+<li>order-service从实例列表中利用负载均衡算法选中一个实例地址</li>
+<li>向该实例地址发起远程调用</li>
+</ul>
+<p>问题3：order-service如何得知某个user-service实例是否依然健康，是不是已经宕机？</p>
+<ul>
+<li>user-service会每隔一段时间（默认30秒）向eureka-server发起请求，报告自己状态，称为心跳</li>
+<li>当超过一定时间没有发送心跳时，eureka-server会认为微服务实例故障，将该实例从服务列表中剔除</li>
+<li>order-service拉取服务时，就能将故障实例排除了</li>
+</ul>
+<blockquote>
+<p>注意：一个微服务，既可以是服务提供者，又可以是服务消费者，因此eureka将服务注册、服务发现等功能统一封装到了eureka-client端</p>
+<p><strong>注意：只有将当前服务注册到eureka服务端，才可以来去其他服务的实例地址</strong></p>
+</blockquote>
+<h2 id="搭建eureka">搭建eureka</h2>
+<p><img src="/csdn-blog/media/csdn/60e0d9bb3ac3c13b08bb1210.png" alt=""></p>
+<h3 id="搭建eureka-server">搭建eureka-server</h3>
+<h4 id="1-首先大家注册中心服务端：eureka-server，这必须是一个独立的微服务">1.首先大家注册中心服务端：eureka-server，这必须是一个独立的微服务</h4>
+<p><img src="/csdn-blog/media/csdn/a8e338b7c431ff8b58eeb8d1.png" alt=""></p>
+<h4 id="2-导入eureka依赖">2.导入eureka依赖</h4>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;?xml version=<span class="string">&quot;1.0&quot;</span> encoding=<span class="string">&quot;UTF-8&quot;</span>?&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">project</span> <span class="attr">xmlns</span>=<span class="string">&quot;http://maven.apache.org/POM/4.0.0&quot;</span></span></span><br><span class="line"><span class="tag">         <span class="attr">xmlns:xsi</span>=<span class="string">&quot;http://www.w3.org/2001/XMLSchema-instance&quot;</span></span></span><br><span class="line"><span class="tag">         <span class="attr">xsi:schemaLocation</span>=<span class="string">&quot;http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">modelVersion</span>&gt;</span>4.0.0<span class="tag">&lt;/<span class="name">modelVersion</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">parent</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>cn.itcast.demo<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>cloud-demo<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">version</span>&gt;</span>1.0<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">parent</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.example<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>eureka-server<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line"> </span><br><span class="line">    <span class="tag">&lt;<span class="name">properties</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">maven.compiler.source</span>&gt;</span>8<span class="tag">&lt;/<span class="name">maven.compiler.source</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">maven.compiler.target</span>&gt;</span>8<span class="tag">&lt;/<span class="name">maven.compiler.target</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">project.build.sourceEncoding</span>&gt;</span>UTF-8<span class="tag">&lt;/<span class="name">project.build.sourceEncoding</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">properties</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dependencies</span>&gt;</span></span><br><span class="line"><span class="comment">&lt;!--        导入eureka依赖，因为cloud-demo父工程管理的spring-cloud各种组件的依赖，所以不用指定版本号--&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.cloud<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">            <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-cloud-starter-netflix-eureka-server<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">dependencies</span>&gt;</span></span><br><span class="line"> </span><br><span class="line"><span class="tag">&lt;/<span class="name">project</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="3-编写配置类，并使用-EnableEurekaServer，开启eureka服务端">3.编写配置类，并使用@EnableEurekaServer，开启eureka服务端</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@SpringBootApplication</span></span><br><span class="line"><span class="meta">@EnableEurekaServer</span><span class="comment">//开启eureka</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">EurekaApp</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        SpringApplication.run(EurekaApp.class,args);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h4 id="4-编写application-yml配置文件">4.编写application.yml配置文件</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">server:</span><br><span class="line">  port: <span class="number">10086</span></span><br><span class="line">spring:</span><br><span class="line">  application:</span><br><span class="line">    name: eureka-server #配置这个服务的名字</span><br><span class="line">eureka:</span><br><span class="line">  client:</span><br><span class="line">    service-url:</span><br><span class="line">      defaultZone: http:<span class="comment">//127.0.0.1:10086/eureka #默认的注册地址</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="5-启动访问">5.启动访问</h4>
+<p><img src="/csdn-blog/media/csdn/e19ebcc32563dd310655021b.png" alt=""></p>
+<h3 id="注册eureka客户端">注册eureka客户端</h3>
+<h4 id="1-引入依赖">1.引入依赖</h4>
+<p>在user-service的pom文件中，引入下面的eureka-client依赖：</p>
+<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&lt;dependency&gt;</span><br><span class="line">    &lt;groupId&gt;org.springframework.cloud&lt;/groupId&gt;</span><br><span class="line">    &lt;artifactId&gt;spring-cloud-starter-netflix-eureka-client&lt;/artifactId&gt;</span><br><span class="line">&lt;/dependency&gt;</span><br></pre></td></tr></table></figure></p>
+<h4 id="2-在application-yml文件中编写eureka服务端地址进行连接，并给这个服务起一个名字">2.在application.yml文件中编写eureka服务端地址进行连接，并给这个服务起一个名字</h4>
+<p>在user-service中，修改application.yml文件，添加服务名称、eureka地址：</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">server:</span><br><span class="line">  port: <span class="number">8081</span></span><br><span class="line">spring:</span><br><span class="line">  datasource:</span><br><span class="line">    url: jdbc:mysql:<span class="comment">//192.168.230.130:3306/cloud_user??useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=UTC&amp;useSSL=false</span></span><br><span class="line">    username: root</span><br><span class="line">    password: <span class="number">1234</span></span><br><span class="line">    driver-class-name: com.mysql.jdbc.Driver</span><br><span class="line">  application:</span><br><span class="line">    name: user-service</span><br><span class="line">#mybatis:</span><br><span class="line">#  type-aliases-<span class="keyword">package</span>: cn.itcast.user.pojo</span><br><span class="line">#  configuration:</span><br><span class="line">#    map-underscore-to-camel-<span class="keyword">case</span>: <span class="literal">true</span></span><br><span class="line"># 设置mp运行时行为</span><br><span class="line">mybatis-plus:</span><br><span class="line">  configuration:</span><br><span class="line">    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl</span><br><span class="line">  type-aliases-<span class="keyword">package</span>: cn.itcast.user.pojo</span><br><span class="line">logging:</span><br><span class="line">  level:</span><br><span class="line">    cn.itcast: debug</span><br><span class="line">  pattern:</span><br><span class="line">    dateformat: MM-dd HH:mm:ss:SSS</span><br><span class="line">eureka:</span><br><span class="line">  client:</span><br><span class="line">    service-url: #eureka的服务端地址</span><br><span class="line">      defaultZone: http:<span class="comment">//127.0.0.1:10086/eureka</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="3-启动eureka服务端和两个子工程的服务">3.启动eureka服务端和两个子工程的服务</h4>
+<p><img src="/csdn-blog/media/csdn/1353737df1078fcc224bb26c.png" alt=""></p>
+<h4 id="4-启动多个user-service实例，搭建集群">4.启动多个user-service实例，搭建集群</h4>
+<p><img src="/csdn-blog/media/csdn/935e5faa2b9a17e828465f70.png" alt=""> <img src="/csdn-blog/media/csdn/46afdd6e7b31da2a1fbd14bc.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/a6fe5a9a065232c2f328f388.png" alt=""></p>
+<p>设置端口号</p>
+<p><img src="/csdn-blog/media/csdn/0bff3408796f07a85c1725bb.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/9f845904ce74c90e218f94ad.png" alt=""></p>
+<p>启动之后user-service服务变成2个</p>
+<p><img src="/csdn-blog/media/csdn/9e9765ab8c7bb5841af1e8a4.png" alt=""></p>
+<h3 id="在order-service工程下使用eureka根据微服务的名字来获取-user-service的ip地址和端口号">在order-service工程下使用eureka根据微服务的名字来获取 user-service的ip地址和端口号</h3>
+<h4 id="1-使用-LoadBalanced注解，让restTemplate开启微服务负载均衡">1.使用@LoadBalanced注解，让restTemplate开启微服务负载均衡</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//配置restTemplate bean</span></span><br><span class="line"><span class="meta">@Bean</span></span><br><span class="line"><span class="meta">@LoadBalanced</span><span class="comment">//让restTemplate开启微服务负载均衡</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">RestTemplate</span> <span class="title function_">restTemplate</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">RestTemplate</span>();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h4 id="2-直接使用user-service服务的名字代替ip地址和端口号">2.直接使用user-service服务的名字代替ip地址和端口号</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Service</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">OrderService</span> &#123;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> OrderMapper orderMapper;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> RestTemplate restTemplate;</span><br><span class="line"> </span><br><span class="line">    <span class="keyword">public</span> <span class="type">Order</span> <span class="title function_">queryOrderById</span><span class="params">(Long orderId)</span> &#123;</span><br><span class="line">        <span class="comment">// 1.查询订单</span></span><br><span class="line">        <span class="type">Order</span> <span class="variable">order</span> <span class="operator">=</span> orderMapper.findById(orderId);</span><br><span class="line"> </span><br><span class="line">        <span class="comment">//2.使用restTemplate向user-service服务发送请求获取用户数据</span></span><br><span class="line"><span class="comment">//        String url=&quot;http://localhost:8081/user/&quot;+order.getUserId();</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">url</span><span class="operator">=</span><span class="string">&quot;http://user-service/user/&quot;</span>+order.getUserId();</span><br><span class="line">        <span class="type">User</span> <span class="variable">user</span> <span class="operator">=</span> restTemplate.getForObject(url, User.class);</span><br><span class="line">        order.setUser(user);</span><br><span class="line">        <span class="comment">// 4.返回</span></span><br><span class="line">        <span class="keyword">return</span> order;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h4 id="3-在user-service子工程中添加端口号标识，来确定访问了哪个user-service-有两个端口号不同的服务">3.在user-service子工程中添加端口号标识，来确定访问了哪个user-service(有两个端口号不同的服务)</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Service</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span> &#123;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> UserMapper userMapper;</span><br><span class="line">    <span class="meta">@Value(&quot;$&#123;server.port&#125;&quot;)</span></span><br><span class="line">    <span class="keyword">private</span> Integer port;</span><br><span class="line"> </span><br><span class="line">    <span class="keyword">public</span> <span class="type">User</span> <span class="title function_">queryById</span><span class="params">(Long id)</span> &#123;</span><br><span class="line">        <span class="type">User</span> <span class="variable">user</span><span class="operator">=</span> userMapper.findById(id);</span><br><span class="line">        user.setUsername(user.getUsername()+port);</span><br><span class="line">        <span class="keyword">return</span> user;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h4 id="4-测试">4.测试</h4>
+<p><img src="/csdn-blog/media/csdn/bbe1d724a4c640daef6d1842.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/aabfc123b9312e9d755e331e.png" alt=""></p>
+<p><strong>可以发现eureka默认的负载均衡默认策略是轮询模式</strong></p>
+<h2 id="Ribbon负载均衡">Ribbon负载均衡</h2>
+<p>我们添加了@LoadBalanced注解，即可实现负载均衡功能，这是什么原理呢？</p>
+<h3 id="负载均衡原理">负载均衡原理</h3>
+<p>SpringCloud底层其实是利用了一个名为Ribbon的组件，来实现负载均衡功能的。</p>
+<p><img src="/csdn-blog/media/csdn/94c30e74ee01da2353a4d842.png" alt=""> SpringCloudRibbon的底层采用了一个拦截器LoadBalancerIntercepor，拦截了RestTemplate发出的请求，对地址做了修改。用一幅图来总结一下：</p>
+<p><img src="/csdn-blog/media/csdn/711ad5b1d2bff91f5f1a5f19.png" alt=""></p>
+<p>基本流程如下：</p>
+<ul>
+<li>拦截我们的RestTemplate请求http://userservice/user/1</li>
+<li>RibbonLoadBalancerClient会从请求url中获取服务名称，也就是user-service</li>
+<li>DynamicServerListLoadBalancer根据user-service到eureka拉取服务列表</li>
+<li>eureka返回列表，localhost:8081、localhost:8082</li>
+<li><strong>IRule利用内置负载均衡规则</strong>，从列表中选择一个，例如localhost:8081</li>
+<li>RibbonLoadBalancerClient修改请求地址，用localhost:8081替代userservice，得到http://localhost:8081/user/1，发起真实请求</li>
+</ul>
+<h3 id="负载均衡策略">负载均衡策略</h3>
+<p>负载均衡的规则都定义在IRule接口中，而IRule有很多不同的实现类：</p>
+<p>不同规则的含义如下：</p>
+<table>
+<thead>
+<tr>
+<th><strong>内置负载均衡规则类</strong></th>
+<th><strong>规则描述</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoundRobinRule</td>
+<td>简单轮询服务列表来选择服务器。</td>
+</tr>
+<tr>
+<td>AvailabilityFilteringRule</td>
+<td>对以下两种服务器进行忽略： （1）在默认情况下，这台服务器如果3次连接失败，这台服务器就会被设置为“短路”状态。短路状态将持续30秒，如果再次连接失败，短路的持续时间就会几何级地增加。 （2）并发数过高的服务器。如果一个服务器的并发连接数过高，配置了AvailabilityFilteringRule规则的客户端也会将其忽略。并发连接数的上限，可以由客户端的..ActiveConnectionsLimit属性进行配置。</td>
+</tr>
+<tr>
+<td>WeightedResponseTimeRule</td>
+<td>为每一个服务器赋予一个权重值。服务器响应时间越长，这个服务器的权重就越小。这个规则会随机选择服务器，这个权重值会影响服务器的选择。</td>
+</tr>
+<tr>
+<td><strong>ZoneAvoidanceRule</strong></td>
+<td>以区域可用的服务器为基础进行服务器的选择。使用Zone对服务器进行分类，这个Zone可以理解为一个机房、一个机架等。而后再对Zone内的多个服务做轮询。</td>
+</tr>
+<tr>
+<td>BestAvailableRule</td>
+<td>忽略那些短路的服务器，并选择并发数较低的服务器。</td>
+</tr>
+<tr>
+<td>RandomRule</td>
+<td>随机选择一个可用的服务器。</td>
+</tr>
+<tr>
+<td>RetryRule</td>
+<td>重试机制的选择逻辑</td>
+</tr>
+</tbody>
+</table>
+<p>默认的实现就是ZoneAvoidanceRule，是一种轮询方案</p>
+<h4 id="自定义负载均衡策略">自定义负载均衡策略</h4>
+<p>通过定义IRule实现可以修改负载均衡规则，有两种方式：</p>
+<h5 id="第一种：代码实现，重新维护一个IRule类型的bean-覆盖默认的IRule">第一种：代码实现，重新维护一个IRule类型的bean,覆盖默认的IRule</h5>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//自定义一个负载均衡Rule bean覆盖默认的负载均衡Rule</span></span><br><span class="line"> <span class="meta">@Bean</span></span><br><span class="line"> <span class="keyword">public</span> <span class="type">IRule</span> <span class="title function_">randomRule</span><span class="params">()</span>&#123;</span><br><span class="line">     <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">RandomRule</span>();</span><br><span class="line"> &#125;</span><br></pre></td></tr></table></figure></p>
+<p>第二种：配置文件方式：在order-service的application.yml文件中，直接修改IRule的配置</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">user-service: # 给某个微服务配置负载均衡规则，这里是user-service服务</span><br><span class="line">  ribbon:</span><br><span class="line">    NFLoadBalancerRuleClassName: com.netflix.loadbalancer.RandomRule # 负载均衡规则 </span><br></pre></td></tr></table></figure></p>
+<h2 id="饥饿加载">饥饿加载</h2>
+<p>Ribbon默认是采用懒加载，即第一次访问时才会去创建LoadBalanceClient，采取eureka下拉取指定服务的ip端口，第一次请求时间会很长。</p>
+<p>而饥饿加载则会在项目启动时创建，降低第一次访问的耗时，但是启动项目的时间会比较长,通过下面配置开启饥饿加载：</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">ribbon:</span><br><span class="line">  eager-load:</span><br><span class="line">    enabled: <span class="literal">true</span></span><br><span class="line">    clients: user-service # 指定对哪个微服务进行饥饿加载</span><br></pre></td></tr></table></figure></p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/142768885/" title="nacos的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">nacos的使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 安装Nacos 服务注册到nacos 1）引入依赖 2）配置nacos地址 服务分级存储模型 给服务的实例配置特定的集群 配置同集群优先的负载均衡 权重配置 环境隔离 创建namespace 给服务实例指定存在的环境，使用命名空间的ID Nacos与Eureka的区别  安装Nacos Nacos是阿里巴巴的产品，现在是SpringCloud中的一个组件。相比Eureka功能更加丰富，在国内受欢迎程度较高  下载nacos压缩包 然后进行解压  conf下的application.properties文件，配置的默认端口为8848   在bin目录下开启nacos 服务器 单例  startup.cmd -m standalone   密码账号都是nacos  服务注册到nacos Nacos是SpringCloudAlibaba的组件，而SpringCloudAlibaba也遵循SpringCloud中定义的服务注册、服务发现规范。因此使用Nacos和使用Eureka对于微服务来说，同样是使用ribbon负载均衡器组件来选择访问哪一个ip端口，并没有太大区别。 主要...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142683983/" title="nginx"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">nginx</div></div><div class="info-2"><div class="info-item-1">原文 目录 nginx nginx概述 nginx的下载 nginx的命令使用 一.配置环境变量 二.常用命令 nginx应用 一.配置文件接口 ​编辑 二.部署静态资源 三.测试 反向代理 1). 正向代理 2). 反向代理 负载均衡 在nginx中配置负载均衡 负载均衡策略 权重的配置： docker 安装nginx 下载nginx 创建Nginx配置文件 创建Nginx容器 nginx部署前端项目 一.前端资源打包 二.Nginx部署静态资源 三. 配置反向代理 linux基于docker配置后端项目 第一步:在父工程创建docker目录，用于保存jar包和dockerfile文件 第二步:修改两个子工程的打包位置和jar包名称 第三步:测试打包 第四步:dockerfile文件编写 第五步:在docker目录下定义docker-compose.yml文件 第六步:先在linux拉取代码，使用maven生成jar包 部署说明 在docker目录下创建bootStart.sh文件 在dokcer 目录下执行脚本文件 使用以下命令来查看容器的日志  nginx nginx概述 ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/136990213/" title="java面向对象编程基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-24</div><div class="info-item-2">java面向对象编程基础</div></div><div class="info-2"><div class="info-item-1">原文 对象： java 程序中的对象： 本质上是一种特殊的数据结构 对象是由类new出来的，有了类就可以创建对象 对象在计算机的执行原理：  student s1=new student(); 每次new student(),就是在堆内存中开辟一块内存区域代表一个学生对象 s1变量里面记住的学生对象的地址  类： 类中定义的变量也叫成员变量（对象的属性），类中定义的方法也称成员方法（对象的行为） 成员变量存在默认值 （0.0 or null） 一个代码文件，可以写多个class类 ，但只能一个用public修饰 //用public修饰的class必须成为文件名 对象与对象之间的数据不会相互影响，但多个变量指向同一个对象就会相互影响 this : this就是一个变量（c++的this是指针），可以用在方法上，来指定当前对象。 构造器： 创建对象时，对象就会调用构造器。 1234567891011public student()        &#123;            System.out.println(&quot;无参构造触发&quot;);        &#125...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141320598/" title="RabbitMQ"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-19</div><div class="info-item-2">RabbitMQ</div></div><div class="info-2"><div class="info-item-1">原文 目录 同步调用：一次只能干一件事 异步通信：一次可以同时做很多事 MQ(MessageQueue) docker安装RabbitMq 第一步：拉取镜像 第二步：启动rabbitmq 方式一：直接启动 方式二：使用docker-compose创建并运行容器 RabbitMQ消息模型 一.基本消息队列（BasicQueue） 二. 工作消息队列（WorkQueue） 三.发布订阅（Publish、Subscribe） 1.Fanout Exchange：广播 2.Direct Exchange：路由 3.topic Exchange：主题 SpringAMQP 第一步：先创建一个SpringBoot项目，然后在当前项目创建出两个新的模块，分别命名为publisher,consumer。 第二步：修改主项目的打包方式为pom,java版本为1.8,springboot版本为2.3.10.RELEASE，并导入amqp的依赖 第三步：让两个模块继承这个主项目的依赖，使用标签 第四步：在两个子模块下的applicaton.yml文件下配置连接RabbitMQ的信息 使用SpringA...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143218562/" title="es实现桶聚合"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-25</div><div class="info-item-2">es实现桶聚合</div></div><div class="info-2"><div class="info-item-1">原文 目录 聚合 聚合的分类 DSL实现桶聚合 dsl语句 结果 聚合结果排序 限定聚合范围 总结 聚合必须的三要素： 聚合可配置的属性 DSL实现metric聚合 例如：我们需要获取每个品牌的用户评分的min,max,avg等值 只求socre的max 利用RestHighLevelClient实现聚合 业务需求 dsl语句 java代码 结果 ​编辑  聚合 聚合是根据查询后的结果来聚合的，如果没有写query查询条件，就是对索引库的所有文档进行聚合 聚合的分类 聚合（aggregations）可以实现对文档数据的统计，分析，运算。聚合常见的有三类： 1.桶(Bucket)聚合：用来对文档进行分组，相当于mysql的group by  TermAggregation:按照文档字段值进行分组，注意：这个文档字段不可分词 Date Histogram:按照日期阶梯分组，例如一周为一组，或者一个月为一组  2.度量(Metric)聚合：用来计算一些值，比如：最大值，最小值，平均值 3.管道（pipeline）聚合：其他聚合的结果为基础做聚合 参与聚合的字段类型必须是：  keywo...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137607936/" title="java中的Map集合"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-10</div><div class="info-item-2">java中的Map集合</div></div><div class="info-2"><div class="info-item-1">原文 Map集合： 里面保留的数据是成对存在的，称之为双列集合，存储的数据，我们叫键值对。之前学的Collection集合叫单列集合。 特点：   可以存储两个元素（键值对元素） key元素不能重复，value元素可以重复 一个key元素只能对应一个value元素 存取元素不保证顺序 没有索引   java .util.Map（接口类） HashMap：（哈希表） LinkedHashMap(链表+哈希表) TreeMap:底层是红黑树 Map中常用的方法： V put(K key, V value)  Associates the specified value with the specified key in this map (optional operation). 把指定的键与指定的值添加到Map集合  V remove(Object key)  Removes the mapping for a key from this map if it is present (optional operation). 把指定的键 所对应的键值对元素在Map集合中删除，返回被删...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/138469457/" title="Mybatis进阶2"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-05</div><div class="info-item-2">Mybatis进阶2</div></div><div class="info-2"><div class="info-item-1">原文 Mybatis进阶1-CSDN博客 Mybatis入门-CSDN博客 Mybatis入门2-CSDN博客 我们接下来要学习Mybatis的高级查询 我们先在数据库中准备我们需要的数据表 teacher表  课程表：与教师表是一对多的关系，所以有一个外键字段  学生表  由于学生表和课程表是多对多的关系，所以我们创建一个虚拟表 coures_student表  在Maven工厂的POJO包下创建对应的类，外键字段的成员变量可以不写，因为没啥用 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100101102103104105106107108109110111112113114115116117118119120121122public class ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143722489/" title="死信交换机，延迟队列和惰性队列"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-12</div><div class="info-item-2">死信交换机，延迟队列和惰性队列</div></div><div class="info-2"><div class="info-item-1">原文 目录 死信交换机 什么是死信交换机 死信交换机和自定义的失败策略指定的错误消息交换机不一样 创建死信交换机接收死信 总结 TTL ​编辑 设置延时接收消息 1.设置有超时时间的消息队列，并绑定死信交换机 2.发送消息到设置超时时间的消息队列中 3.消费者监听死信消息队列 4.启动 5.也可以在发送消息时设置过期时间，与消息队列设置的超时时间相比，哪一个时间短就是哪个 总结 延迟队列 安装插件 第一步：找到mq挂载数据卷的目录 第二步：把插件放到这个目录里面 第三步：安装插件 第四步：验证 DelayExchange原理 使用DelayExchange 1）编写使用配置类 2）设置消费者监听 3）发送消息，给消息的x-delay请求头设置延时时间 4）结果 总结 惰性队列 基于@Bean声明lazy-queue 基于@RabbitListener声明LazyQueue 总结  死信交换机 什么是死信交换机 什么是死信？ 当一个队列中的消息满足下列情况之一时，可以成为死信（dead letter）：  消费者使用basic.reject或 basic.nack声明消费失败，并且...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%8D%E5%8A%A1%E6%9E%B6%E6%9E%84"><span class="toc-text">服务架构</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8D%95%E4%BD%93%E6%9E%B6%E6%9E%84"><span class="toc-text">单体架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E5%B8%83%E5%BC%8F%E6%9E%B6%E6%9E%84"><span class="toc-text">分布式架构</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BE%AE%E6%9C%8D%E5%8A%A1"><span class="toc-text">微服务</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringClound%E5%BE%AE%E6%9C%8D%E5%8A%A1"><span class="toc-text">SpringClound微服务</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%BB%E7%BB%93"><span class="toc-text"> 总结</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%8D%E5%8A%A1%E6%8B%86%E5%88%86%E5%92%8C%E8%BF%9C%E7%A8%8B%E8%B0%83%E7%94%A8"><span class="toc-text">服务拆分和远程调用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%8D%E5%8A%A1%E6%8B%86%E5%88%86%E5%8E%9F%E5%88%99"><span class="toc-text">服务拆分原则</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%8D%E5%8A%A1%E6%8B%86%E5%88%86%E4%BE%8B%E5%AD%90"><span class="toc-text">服务拆分例子</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E4%B8%A4%E4%B8%AA%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%8C%E7%BB%99%E4%B8%A4%E4%B8%AA%E7%8B%AC%E7%AB%8B%E7%9A%84%E6%A8%A1%E5%9D%97%EF%BC%88%E6%9C%8D%E5%8A%A1%EF%BC%89%E5%87%86%E5%A4%87%E4%B8%80%E4%B8%AA%E6%95%B0%E6%8D%AE%E5%BA%93"><span class="toc-text">准备两个数据库，给两个独立的模块（服务）准备一个数据库</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%87%86%E5%A4%87%E4%B8%80%E4%B8%AA%E7%88%B6%E5%B7%A5%E7%A8%8B%E7%AE%A1%E7%90%86%E4%BE%9D%E8%B5%96%EF%BC%8C%E4%B8%A4%E4%B8%AA%E5%AD%90%E5%B7%A5%E7%A8%8B"><span class="toc-text">准备一个父工程管理依赖，两个子工程</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#order-service%E7%9A%84application-yml%E6%96%87%E4%BB%B6"><span class="toc-text">order-service的application.yml文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#user-service%E7%9A%84application-yml%E6%96%87%E4%BB%B6"><span class="toc-text">user-service的application.yml文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9C%A8order-service%E5%B7%A5%E7%A8%8B%E4%B8%AD%E4%BD%BF%E7%94%A8restTemplate%E8%B0%83%E7%94%A8user-service%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%8E%A5%E5%8F%A3"><span class="toc-text">在order-service工程中使用restTemplate调用user-service工程的接口</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8F%90%E4%BE%9B%E8%80%85%E4%B8%8E%E6%B6%88%E8%B4%B9%E8%80%85"><span class="toc-text">提供者与消费者</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Eureka%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83"><span class="toc-text">Eureka注册中心</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Eureka%E7%9A%84%E7%BB%93%E6%9E%84%E5%92%8C%E4%BD%9C%E7%94%A8"><span class="toc-text">Eureka的结构和作用</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%90%AD%E5%BB%BAeureka"><span class="toc-text">搭建eureka</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%90%AD%E5%BB%BAeureka-server"><span class="toc-text">搭建eureka-server</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E9%A6%96%E5%85%88%E5%A4%A7%E5%AE%B6%E6%B3%A8%E5%86%8C%E4%B8%AD%E5%BF%83%E6%9C%8D%E5%8A%A1%E7%AB%AF%EF%BC%9Aeureka-server%EF%BC%8C%E8%BF%99%E5%BF%85%E9%A1%BB%E6%98%AF%E4%B8%80%E4%B8%AA%E7%8B%AC%E7%AB%8B%E7%9A%84%E5%BE%AE%E6%9C%8D%E5%8A%A1"><span class="toc-text">1.首先大家注册中心服务端：eureka-server，这必须是一个独立的微服务</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E5%AF%BC%E5%85%A5eureka%E4%BE%9D%E8%B5%96"><span class="toc-text">2.导入eureka依赖</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E7%BC%96%E5%86%99%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%8C%E5%B9%B6%E4%BD%BF%E7%94%A8-EnableEurekaServer%EF%BC%8C%E5%BC%80%E5%90%AFeureka%E6%9C%8D%E5%8A%A1%E7%AB%AF"><span class="toc-text">3.编写配置类，并使用@EnableEurekaServer，开启eureka服务端</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E7%BC%96%E5%86%99application-yml%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="toc-text">4.编写application.yml配置文件</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E5%90%AF%E5%8A%A8%E8%AE%BF%E9%97%AE"><span class="toc-text">5.启动访问</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B3%A8%E5%86%8Ceureka%E5%AE%A2%E6%88%B7%E7%AB%AF"><span class="toc-text">注册eureka客户端</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%BC%95%E5%85%A5%E4%BE%9D%E8%B5%96"><span class="toc-text">1.引入依赖</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E5%9C%A8application-yml%E6%96%87%E4%BB%B6%E4%B8%AD%E7%BC%96%E5%86%99eureka%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%9C%B0%E5%9D%80%E8%BF%9B%E8%A1%8C%E8%BF%9E%E6%8E%A5%EF%BC%8C%E5%B9%B6%E7%BB%99%E8%BF%99%E4%B8%AA%E6%9C%8D%E5%8A%A1%E8%B5%B7%E4%B8%80%E4%B8%AA%E5%90%8D%E5%AD%97"><span class="toc-text">2.在application.yml文件中编写eureka服务端地址进行连接，并给这个服务起一个名字</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%90%AF%E5%8A%A8eureka%E6%9C%8D%E5%8A%A1%E7%AB%AF%E5%92%8C%E4%B8%A4%E4%B8%AA%E5%AD%90%E5%B7%A5%E7%A8%8B%E7%9A%84%E6%9C%8D%E5%8A%A1"><span class="toc-text">3.启动eureka服务端和两个子工程的服务</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E5%90%AF%E5%8A%A8%E5%A4%9A%E4%B8%AAuser-service%E5%AE%9E%E4%BE%8B%EF%BC%8C%E6%90%AD%E5%BB%BA%E9%9B%86%E7%BE%A4"><span class="toc-text">4.启动多个user-service实例，搭建集群</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9C%A8order-service%E5%B7%A5%E7%A8%8B%E4%B8%8B%E4%BD%BF%E7%94%A8eureka%E6%A0%B9%E6%8D%AE%E5%BE%AE%E6%9C%8D%E5%8A%A1%E7%9A%84%E5%90%8D%E5%AD%97%E6%9D%A5%E8%8E%B7%E5%8F%96-user-service%E7%9A%84ip%E5%9C%B0%E5%9D%80%E5%92%8C%E7%AB%AF%E5%8F%A3%E5%8F%B7"><span class="toc-text">在order-service工程下使用eureka根据微服务的名字来获取 user-service的ip地址和端口号</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E4%BD%BF%E7%94%A8-LoadBalanced%E6%B3%A8%E8%A7%A3%EF%BC%8C%E8%AE%A9restTemplate%E5%BC%80%E5%90%AF%E5%BE%AE%E6%9C%8D%E5%8A%A1%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1"><span class="toc-text">1.使用@LoadBalanced注解，让restTemplate开启微服务负载均衡</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E7%9B%B4%E6%8E%A5%E4%BD%BF%E7%94%A8user-service%E6%9C%8D%E5%8A%A1%E7%9A%84%E5%90%8D%E5%AD%97%E4%BB%A3%E6%9B%BFip%E5%9C%B0%E5%9D%80%E5%92%8C%E7%AB%AF%E5%8F%A3%E5%8F%B7"><span class="toc-text">2.直接使用user-service服务的名字代替ip地址和端口号</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E5%9C%A8user-service%E5%AD%90%E5%B7%A5%E7%A8%8B%E4%B8%AD%E6%B7%BB%E5%8A%A0%E7%AB%AF%E5%8F%A3%E5%8F%B7%E6%A0%87%E8%AF%86%EF%BC%8C%E6%9D%A5%E7%A1%AE%E5%AE%9A%E8%AE%BF%E9%97%AE%E4%BA%86%E5%93%AA%E4%B8%AAuser-service-%E6%9C%89%E4%B8%A4%E4%B8%AA%E7%AB%AF%E5%8F%A3%E5%8F%B7%E4%B8%8D%E5%90%8C%E7%9A%84%E6%9C%8D%E5%8A%A1"><span class="toc-text">3.在user-service子工程中添加端口号标识，来确定访问了哪个user-service(有两个端口号不同的服务)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E6%B5%8B%E8%AF%95"><span class="toc-text">4.测试</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Ribbon%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1"><span class="toc-text">Ribbon负载均衡</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E5%8E%9F%E7%90%86"><span class="toc-text">负载均衡原理</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E7%AD%96%E7%95%A5"><span class="toc-text">负载均衡策略</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1%E7%AD%96%E7%95%A5"><span class="toc-text">自定义负载均衡策略</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E7%A7%8D%EF%BC%9A%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%EF%BC%8C%E9%87%8D%E6%96%B0%E7%BB%B4%E6%8A%A4%E4%B8%80%E4%B8%AAIRule%E7%B1%BB%E5%9E%8B%E7%9A%84bean-%E8%A6%86%E7%9B%96%E9%BB%98%E8%AE%A4%E7%9A%84IRule"><span class="toc-text">第一种：代码实现，重新维护一个IRule类型的bean,覆盖默认的IRule</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%A5%A5%E9%A5%BF%E5%8A%A0%E8%BD%BD"><span class="toc-text">饥饿加载</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

@@ -1,0 +1,372 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Servlet的request对象 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 request对象的继承关系 1.HttpServletRequest接口继承了ServletRequest接口，对其父接口进行了扩展，可以处理满足所有http协议的请求 2.HttpServletRequest和ServletRequest都是接口，不能创建对象，因此在tomcat底层定义实现类并创建实现类对象  public class RequestFacade implements">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Servlet的request对象">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/139152395/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 request对象的继承关系 1.HttpServletRequest接口继承了ServletRequest接口，对其父接口进行了扩展，可以处理满足所有http协议的请求 2.HttpServletRequest和ServletRequest都是接口，不能创建对象，因此在tomcat底层定义实现类并创建实现类对象  public class RequestFacade implements">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-05-24T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.898Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Servlet的request对象",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/139152395/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-05-24T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.898Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/139152395/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Servlet的request对象',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">Servlet的request对象</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">Servlet的request对象</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-05-24T04:00:00.000Z" title="发表于 2024-05-24 12:00:00">2024-05-24</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.898Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395">原文</a></p>
+<h2 id="request对象的继承关系">request对象的继承关系</h2>
+<p>1.HttpServletRequest接口继承了ServletRequest接口，对其父接口进行了扩展，可以处理满足所有http协议的请求</p>
+<p>2.HttpServletRequest和ServletRequest都是接口，不能创建对象，因此在tomcat底层定义实现类并创建实现类对象</p>
+<blockquote>
+<p>public class RequestFacade implements HttpServletRequest{}</p>
+</blockquote>
+<p>tomcat底层创建门面类RequestFacade对象</p>
+<blockquote>
+<p>ServletRequest request=new RequestFacade();多态</p>
+</blockquote>
+<h2 id="request对象的API方法">request对象的API方法</h2>
+<h3 id="获取请求行">获取请求行</h3>
+<h4 id="String-getMethod">String getMethod()</h4>
+<blockquote>
+<p>Get the request method, e.g. GET, POST, etc.</p>
+<p>获取请求方法</p>
+</blockquote>
+<h4 id="public-String-getContextPath">public String <strong>getContextPath</strong>()</h4>
+<blockquote>
+<p>访问虚拟目录（项目访问路径）就是我们在Tomcat配置的位置设置的路径，是虚拟的，就是随便定义的 如果设置虚拟路径位置是/ 那么该方法获取的内容是空字符串</p>
+<p><img src="/csdn-blog/media/csdn/3f17d9fdfc8405cbbe80d578.png" alt=""></p>
+</blockquote>
+<h4 id="public-StringBuffer-getRequestURL">public StringBuffer <strong>getRequestURL</strong>()</h4>
+<blockquote>
+<p><strong>返回的 URL 包含一个协议、服务器名称、端口号、服务器路径，但是不包含查询字符串参数（获取的是请求资源的绝对路径，包含三要素（IP协议，IP地址，端口号）），没有请求参数</strong></p>
+</blockquote>
+<h4 id="public-String-getRequestURI">public String <strong>getRequestURI</strong>()</h4>
+<blockquote>
+<p>**获取的是请求资源的绝对路径，**<strong>但是不包含三要素，没有请求参数</strong></p>
+</blockquote>
+<h4 id="public-String-getQueryString">public String <strong>getQueryString</strong>()</h4>
+<blockquote>
+<p><strong>返回包含在请求 URL 中路径后面的查询字符串。如果 URL 没有查询字符串，则此方法返回 <code>null</code>。只能获取GET请求的请求参数（因为get请求的请求参数在URL后面）</strong></p>
+</blockquote>
+<p>测试</p>
+<p>浏览器页面</p>
+<blockquote>
+<p><img src="/csdn-blog/media/csdn/6f86a6a3da6c53af85a28df2.png" alt=""></p>
+</blockquote>
+<blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@WebServlet(&quot;/requestDemo1&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">requestDemo1</span> <span class="keyword">extends</span> <span class="title class_">HttpServlet</span> &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">doGet</span><span class="params">(HttpServletRequest request, HttpServletResponse response)</span> <span class="keyword">throws</span> ServletException, IOException &#123;</span><br><span class="line">        <span class="comment">//获取请求方法</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">method</span> <span class="operator">=</span> request.getMethod();</span><br><span class="line">        System.out.println(method);<span class="comment">//GET</span></span><br><span class="line"> </span><br><span class="line">        <span class="comment">//访问虚拟目录</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">contextPath</span> <span class="operator">=</span> request.getContextPath();</span><br><span class="line">        System.out.println(contextPath);<span class="comment">//如果是/ 则为空字符串</span></span><br><span class="line"> </span><br><span class="line">        <span class="comment">//获取URL路径（资源的URL路径，包含三要素）</span></span><br><span class="line">        <span class="type">StringBuffer</span> <span class="variable">requestURL</span> <span class="operator">=</span> request.getRequestURL();</span><br><span class="line">        <span class="comment">//StringBufffer和StringBuilder都是字符串缓冲区 ，字符可以改变</span></span><br><span class="line">        <span class="comment">//StringBuilder线程不安全，效率高</span></span><br><span class="line">        <span class="comment">//StringBuffer线程安全，效率低</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">rs</span> <span class="operator">=</span> requestURL.toString();</span><br><span class="line">        System.out.println(rs);<span class="comment">//http://localhost:8080/requestDemo1</span></span><br><span class="line"> </span><br><span class="line">        <span class="comment">//获取URI路径（不包含三要素的URL路径）</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">requestURI</span> <span class="operator">=</span> request.getRequestURI();</span><br><span class="line">        System.out.println(requestURI);<span class="comment">///requestDemo1</span></span><br><span class="line"> </span><br><span class="line">        <span class="comment">//获取请求参数（GET方式适用）</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">queryString</span> <span class="operator">=</span> request.getQueryString();</span><br><span class="line">        System.out.println(queryString);<span class="comment">//username=aa&amp;pwd=bb</span></span><br><span class="line"> </span><br><span class="line"> </span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">doPost</span><span class="params">(HttpServletRequest request, HttpServletResponse response)</span> <span class="keyword">throws</span> ServletException, IOException &#123;</span><br><span class="line">        doGet(request, response);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<h3 id="获取请求头">获取请求头</h3>
+<h4 id="public-String-getHeader-String-name">public String <strong>getHeader</strong>(String name)</h4>
+<blockquote>
+<p><strong>以 <code>String</code> 的形式返回指定请求头的值。如果该请求不包含指定名称的头，则此方法返回 <code>null</code>。如果有多个具有相同名称的头，则此方法返回请求中的第一个头。头名称是不区分大小写的。可以将此方法与任何请求头一起使用。</strong></p>
+<h4 id=""></h4>
+<table>
+<thead>
+<tr>
+<th><em>name</em></th>
+<th>指定头名称的 <code>String</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>return</strong></td>
+<td>包含请求头的值的 <code>String</code>，如果该请求没有该名称的头，则返回 <code>null</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>name就是冒号左边的标识</strong></p>
+</blockquote>
+<h3 id="获取请求体（POST请求）">获取请求体（POST请求）</h3>
+<h4 id="public-ServletInputStream-getInputStream">public <a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/javax.servlet.ServletInputStream.html">ServletInputStream</a> <strong>getInputStream</strong>()</h4>
+<blockquote>
+<p>获取字节和字符数据</p>
+</blockquote>
+<h4 id="public-java-io-BufferedReader-getReader">public java.io.BufferedReader <strong>getReader</strong>()</h4>
+<blockquote>
+<p>获取字符数据</p>
+</blockquote>
+<p>前端页面</p>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span> <span class="attr">lang</span>=<span class="string">&quot;en&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">meta</span> <span class="attr">charset</span>=<span class="string">&quot;UTF-8&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>Title<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">h2</span>&gt;</span>POST请求<span class="tag">&lt;/<span class="name">h2</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">&quot;/requestDemo2&quot;</span> <span class="attr">method</span>=<span class="string">&quot;post&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">name</span>=<span class="string">&quot;username&quot;</span>/&gt;</span> <span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">name</span>=<span class="string">&quot;password&quot;</span>/&gt;</span> <span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;submit&quot;</span> <span class="attr">value</span>=<span class="string">&quot;提交&quot;</span>&gt;</span> <span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"> </span><br><span class="line"><span class="meta">@WebServlet(&quot;/requestDemo2&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">RequestDemo2</span> <span class="keyword">extends</span> <span class="title class_">HttpServlet</span> &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">doGet</span><span class="params">(HttpServletRequest request, HttpServletResponse response)</span> <span class="keyword">throws</span> ServletException, IOException &#123;</span><br><span class="line">        <span class="comment">//1.获取输入流对象</span></span><br><span class="line">        <span class="type">BufferedReader</span> <span class="variable">reader</span> <span class="operator">=</span> request.getReader();</span><br><span class="line">        <span class="type">String</span> <span class="variable">line</span><span class="operator">=</span><span class="literal">null</span>;</span><br><span class="line">        <span class="keyword">while</span>((line=reader.readLine())!=<span class="literal">null</span>)&#123;</span><br><span class="line">            System.out.println(line);<span class="comment">//username=hhhh&amp;password=123456</span></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">doPost</span><span class="params">(HttpServletRequest request, HttpServletResponse response)</span> <span class="keyword">throws</span> ServletException, IOException &#123;</span><br><span class="line">        doGet(request, response);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<p>浏览器：</p>
+<blockquote>
+<p><img src="/csdn-blog/media/csdn/3a0043f1443ab9d9d4d62bd0.png" alt=""></p>
+</blockquote>
+<h3 id="获取请求参数的通用方式">获取请求参数的通用方式</h3>
+<p>get请求是getQueryString()方法</p>
+<p>post请求是getReader(),getInputStream()</p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t14">request对象的继承关系</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t15">request对象的API方法</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t16">获取请求行</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t17">String getMethod()</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t18">public String getContextPath()</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t19">public StringBuffer getRequestURL()</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t20">public String getRequestURI()</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t21">public String getQueryString()</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t22">获取请求头</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t23">public String getHeader(String name)</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t24">获取请求体（POST请求）</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t25">public ServletInputStream getInputStream()</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t26">public java.io.BufferedReader getReader()</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t27">获取请求参数的通用方式</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t28">public java.util.MapgetParameterMap(),&gt;</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t29">String[] getParameterValues(String name)</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/139152395#t30">String getParameter(String name)</a></p>
+<hr>
+<p>通用方法</p>
+<h4 id="public-java-util-Map-String-String-getParameterMap">public java.util.Map&lt;String, String[]&gt;<strong>getParameterMap</strong>()</h4>
+<blockquote>
+<p>获取所有请求参数的map集合</p>
+</blockquote>
+<h4 id="String-getParameterValues-String-name">String[] getParameterValues(String name)</h4>
+<blockquote>
+<p>根据参数名字获取参数值(数组)</p>
+<p><strong>name是前端请求参数的等号左边的key</strong></p>
+</blockquote>
+<h4 id="String-getParameter-String-name">String getParameter(String name)</h4>
+<blockquote>
+<p>根据参数名字获取参数值(单个值)</p>
+<p><strong>注意:如果参数name有多个值，取第一个</strong></p>
+</blockquote>
+<p>前端</p>
+<blockquote>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">html</span> <span class="attr">lang</span>=<span class="string">&quot;en&quot;</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">head</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">meta</span> <span class="attr">charset</span>=<span class="string">&quot;UTF-8&quot;</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">title</span>&gt;</span>Title<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">head</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">body</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">form</span> <span class="attr">action</span>=<span class="string">&quot;/requestDemo3&quot;</span> <span class="attr">method</span>=<span class="string">&quot;post&quot;</span>&gt;</span></span><br><span class="line">        用户：<span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;text&quot;</span> <span class="attr">name</span>=<span class="string">&quot;username&quot;</span>&gt;</span> <span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">        密码：<span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;password&quot;</span> <span class="attr">name</span>=<span class="string">&quot;pwd&quot;</span>&gt;</span> <span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">        爱好：<span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;checkbox&quot;</span> <span class="attr">name</span>=<span class="string">&quot;hoppy&quot;</span> <span class="attr">value</span>=<span class="string">&quot;1&quot;</span>&gt;</span>爬山</span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;checkbox&quot;</span> <span class="attr">name</span>=<span class="string">&quot;hoppy&quot;</span> <span class="attr">value</span>=<span class="string">&quot;2&quot;</span>&gt;</span>游泳<span class="tag">&lt;<span class="name">br</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">input</span> <span class="attr">type</span>=<span class="string">&quot;submit&quot;</span> <span class="attr">value</span>=<span class="string">&quot;提交&quot;</span>&gt;</span></span><br><span class="line">        </span><br><span class="line">    <span class="tag">&lt;/<span class="name">form</span>&gt;</span></span><br><span class="line"> </span><br><span class="line"><span class="tag">&lt;/<span class="name">body</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">html</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@WebServlet(&quot;/requestDemo3&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">requestDemo3</span> <span class="keyword">extends</span> <span class="title class_">HttpServlet</span> &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">doGet</span><span class="params">(HttpServletRequest request, HttpServletResponse response)</span> <span class="keyword">throws</span> ServletException, IOException &#123;</span><br><span class="line">        System.out.println(<span class="string">&quot;前端提交数据的方式是&quot;</span>+request.getMethod());</span><br><span class="line">        <span class="comment">//获取所有请求参数的map对象</span></span><br><span class="line">        <span class="type">Map</span>&lt;String, String[]&gt; <span class="variable">map</span> <span class="operator">=</span> request.getParameterMap();</span><br><span class="line">        map.forEach((key,value)-&gt; System.out.println(key+<span class="string">&quot;---&gt;&quot;</span>+ Arrays.toString(value)));</span><br><span class="line"> </span><br><span class="line">        <span class="comment">//获取指定name的参数值(数组)</span></span><br><span class="line">        <span class="type">String</span>[] <span class="variable">usernames</span> <span class="operator">=</span> request.getParameterValues(<span class="string">&quot;username&quot;</span>);</span><br><span class="line">        System.out.println(Arrays.toString(usernames));</span><br><span class="line"> </span><br><span class="line">        <span class="comment">// //获取指定name的参数值(单个值)</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">hoppy</span> <span class="operator">=</span> request.getParameter(<span class="string">&quot;pwd&quot;</span>);</span><br><span class="line">        System.out.println(hoppy);</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">doPost</span><span class="params">(HttpServletRequest request, HttpServletResponse response)</span> <span class="keyword">throws</span> ServletException, IOException &#123;</span><br><span class="line">        doGet(request, response);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<p>浏览器</p>
+<blockquote>
+<p><img src="/csdn-blog/media/csdn/b285722bf2dabc6309b9dda1.png" alt=""></p>
+</blockquote>
+<p>结果：</p>
+<blockquote>
+<p>前端提交数据的方式是POST<br>
+username---&gt;[hhhh]<br>
+pwd---&gt;[aa]<br>
+hoppy---&gt;[1, 2]<br>
+[hhhh]<br>
+aa</p>
+</blockquote>
+<h2 id="POST请求-如果输入的值有中文就会出现-乱码-的问题">POST请求 如果输入的值有中文就会出现 乱码 的问题</h2>
+<blockquote>
+<p>前端提交数据的方式是POST<br>
+username---&gt;[?????????]<br>
+pwd---&gt;[qqq]<br>
+hoppy---&gt;[1, 2]<br>
+[?????????]<br>
+qqq</p>
+</blockquote>
+<p>解决方法</p>
+<blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//方法一：</span></span><br><span class="line"><span class="comment">//使用request对象调用方法</span></span><br><span class="line">request.setCharacterEncoding(<span class="string">&quot;UTF-8&quot;</span>);<span class="comment">//告知tomcat使用UTF-8进行解码</span></span><br><span class="line"><span class="comment">//注意：解决请求体数据的乱码（解决POST乱码的）</span></span><br><span class="line"> </span><br><span class="line"><span class="comment">//方法二：</span></span><br><span class="line"><span class="comment">//使用javase的API方法</span></span><br><span class="line"><span class="type">String</span> <span class="variable">username</span> <span class="operator">=</span> request.getParameter(<span class="string">&quot;username&quot;</span>);</span><br><span class="line">username = URLEncoder.encode(username, <span class="string">&quot;ISO-8859-1&quot;</span>);<span class="comment">//编码</span></span><br><span class="line">username = URLDecoder.decode(username,<span class="string">&quot;UTF-8&quot;</span>);<span class="comment">//解码</span></span><br><span class="line">System.out.println(username);</span><br><span class="line"> </span><br><span class="line"><span class="comment">//方法三：</span></span><br><span class="line"><span class="comment">//使用javase的API解决即String类</span></span><br><span class="line"><span class="type">byte</span>[] <span class="variable">bytes</span> <span class="operator">=</span> username.getBytes(<span class="string">&quot;ISO-8859-1&quot;</span>);<span class="comment">//编码</span></span><br><span class="line"><span class="type">String</span> <span class="variable">s</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">String</span>(bytes,<span class="string">&quot;UTF-8&quot;</span>);<span class="comment">//解码</span></span><br><span class="line">System.out.println(s);</span><br></pre></td></tr></table></figure></p>
+</blockquote>
+<p>request对象的生命周期</p>
+<blockquote>
+<p>何时创建？</p>
+<p>浏览器第一次访问tomcat服务器的时候</p>
+<p>谁创建?</p>
+<p>tomcat服务器</p>
+<p>创建request对象干什么？</p>
+<p>浏览器第一次访问tomcat服务器时，tomcat服务器创建request和reponse对象，传递给servlet中的service方法，然后我们就可以在servlet中使用request对象调用方法获取请求数据，然后处理业务逻辑，处理完毕后响应给浏览器，浏览器收到数据响应之后，tomcat会销毁request和reponse对象</p>
+</blockquote>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/140327224/" title="git和gitee的基本操作"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">git和gitee的基本操作</div></div><div class="info-2"><div class="info-item-1">原文 目录 git常见命令 1.初始化工作区(在某一文件路径下) 2.查看当前工作区的代码文件状态 3.将工作区的代码文件提交到暂存区 4.将暂存区的代码文件提交到本地仓库 5.工作区和暂存区文件差异化比较 6.暂存区和本地仓库的差异化比较 7.工作区和本地仓库差异化比较 8.版本回退（让工作区，暂存区，本地仓库的代码（文件内容）都发生改变） 9.查看提交日志 10.生成分支 11.查看所有分支 12.切换分支 13.合并分支 14.删除分支 使用Git连接gitee 1.连接 2.拉取仓库的代码 3.推送 4.查看连接的远程仓库 5.删除远程仓库的连接 6.克隆，新建一个文件夹，不用git init 初始化 将idea上的代码推送到gitee远程仓库上 第一步：在gitee上创建一个新的仓库 第二步：在idea中新建一个项目，并让该项目生成git本地仓库 第三步：书写代码并添加到暂存区和commit到本地仓库 第四步：远程连接仓库 ​编辑 从远程仓库克隆项目 ​编辑 拉取项目注意事项 1.需要修改maven的地址 2.需要修改sdk版本 ​编辑 3.修改编码版本 使用idea切...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/139073126/" title="Web工程和Servlet"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Web工程和Servlet</div></div><div class="info-2"><div class="info-item-1">原文 使用idea创建web项目 第一种方式：使用原型创建web项目， Archetype的选择如下图：  创建完成：  第二种方式：不使用原型创建web工程  点击new,选择 tomcat 的bin的上一级目录  创建完毕 使用：   再webapp目录下创建静态资源（html文件） 这是demo2.html的代码  12345678910&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;    &lt;meta charset=&quot;UTF-8&quot;&gt;    &lt;title&gt;Title&lt;/title&gt;&lt;/head&gt;&lt;body&gt;    &lt;h1&gt;哈哈&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;  设置：   选择edit configurations  把Application context的内容修改成&quot;/&quot;  运行   运行成功     为什么开始的页面是Hello Wo...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/145970005/" title="分布式日志和责任链路"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-03-02</div><div class="info-item-2">分布式日志和责任链路</div></div><div class="info-2"><div class="info-item-1">原文 目录 日志问题 责任链问题 分布式日志 GrayLog简介 部署安装 收集日志 配置Inputs 集成微服务 日志回收策略 搜索语法 搜索语法 自定义展示字段 日志统计仪表盘 创建仪表盘 链路追踪 APM 什么是APM 原理 技术选型 Skywalking简介 部署安装 微服务探针 整合到docker服务  在微服务架构体系中，微服务上线后，有两个不容忽略的问题，一是日志该怎么存储、查看，二是如何在复杂的调用链中排查问题。 日志问题 在微服务架构下，微服务被拆分成多个微小的服务，每个微小的服务都部署在不同的服务器实例上，当我们定位问题，检索日志的时候需要依次登录每台服务器进行检索。 这样是不是感觉很繁琐和效率低下？所以我们还需要一个工具来帮助集中收集、存储和搜索这些跟踪信息。 集中化管理日志后，日志的统计和检索又成为一件比较麻烦的事情。以前，我们通过使用grep、awk和wc等Linux命令能实现检索和统计，但是对于要求更高的查询、排序和统计等要求和庞大的机器数量依然使用这样的方法难免有点力不从心。 所以，需要通过分布式日志服务来帮我们解决上述问题的。 责任链问题 在微服务...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136114061/" title="Linux信号集与信号集相关函数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-15</div><div class="info-item-2">Linux信号集与信号集相关函数</div></div><div class="info-2"><div class="info-item-1">原文 阻塞信号集和未决信号集：  例如：当进程收到SIGINT信号后，首先被保留在未决信号集中，此时标识位为1，当这个信号被处理之前，先检查阻塞信号集中对应的编号的位上的标识是否为1； 为1表示该信号被当前进程阻塞了，此时该信号暂时不被处理，对应的标识仍然为1 为0表示该信号没有被当前进程阻塞，则未决信号集的这个信号需要被处理（忽略，执行默认动作，执行用户自定义函数），当信号被处理完成后，未决信号集中这个信号的标识从1变0，说明该信号已经抵达（被处理） **加入该信号在阻塞的使用产生多次，未决信号集标识位仍为1，在解除对该信号的阻塞后，**此信号只被处理一次 信号集相关函数：  int sigemptyset(sigset_t *set); 函数说明：将某个信号集清0(信号集的信号都变0) 返回值：成功返回0，失败-1   int sigfillset(sigset_t *set); 函数说明：将某个信号集置1 返回值：成功返回0，失败-1   int sigaddset(sigset_t *set,int signum); 函数说明：将某个函数加入到信号集中 返回值：成功返回0...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137939373/" title="java中Properties文件和XML文件"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-19</div><div class="info-item-2">java中Properties文件和XML文件</div></div><div class="info-2"><div class="info-item-1">原文 Properites: 相当于是一个Map集合 核心作用：Properites是用来代表属性文件的，通过Properites类来读写属性文件中的内容 public  Properties ()  Creates an empty property list with no default values.  public void load(InputStream inStream) throws IOException  通过字节输入流，读取属性文件中的键值对内容  public void load(Reader reader) throws IOException  通过字符输入流，读取属性文件中的键值对内容  public String getProperty(String key)  根据键获得值（跟get()方法一样）  public Set&lt;String&gt; stringPropertyNames()  获取全部键的集合（就是keySet()方法）   123456789101112131415161718192021222324252627public...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143195154/" title="项目集成es"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-24</div><div class="info-item-2">项目集成es</div></div><div class="info-2"><div class="info-item-1">原文 1024程序员节 | 征文  目录 旅游案例采用es搜索数据 酒店搜索和分页 前端发送请求接口 定义实体类 编写contoller接口 服务实现类 酒店结果过滤 传递的参数 修改实体类 修改服务方法 我周边的酒店 修改前端请求封装类 修改hotel实体类，增加location属性 修改服务方法 酒店竞价排名 1.给HotelDoc类添加isAD字段，Boolean类型 2. 挑选几个酒店，给它的文档数据添加isAD字段，值为true 3.修改方法，添加function score功能，给isAD值为true的酒店增加权重 酒店实现价格升序，评分降序排名 酒店查询实现查询关键字高亮显示 酒店竞价排名使用特定字段进行计算算法算分，而不是使用默认的直接权重(weight赋值) 给es索引库添加value字段 给有isAD为true的文档的value值赋值 文档实体类添加value成员变量 修改组装查询的方法 dsl语句  旅游案例采用es搜索数据 我通过旅游的案例来实战演练下之前学习的知识。 我们实现四部分功能：  酒店搜索和分页 酒店结果过滤 我周边的酒店 酒店竞价排名  酒店...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137150935/" title="java的抽象类和接口"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-30</div><div class="info-item-2">java的抽象类和接口</div></div><div class="info-2"><div class="info-item-1">原文 抽象类 ： abstract,可以用此关键字 修饰类和方法 abstract修饰类就是抽象类，修饰方法就是抽象方法  抽象类的注意事项，特点： 抽象类不一定有抽象方法，但有抽象方法的类一定是抽象类 类该有的成员（成员变量，方法，构造器）抽象类也可以有 抽象类的特点：抽象类不能创建对象，仅仅作为一种特殊的父类，让子类继承并实现 一个类继承抽象类，必须重写抽象类的全部抽象方法，否则这个类也变成抽象类   测试： 1234567891011121314public class test &#123;    public static void main(String[] args) &#123;        animal a1=new cat();        animal a2=new dog();        a1.bark();        a2.bark();         animal[]a=new animal[]&#123;new cat(&quot;hh&quot;),new dog(&quot;aa&quot;)&#125;;        for(i...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136586753/" title="poll开发服务器"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-09</div><div class="info-item-2">poll开发服务器</div></div><div class="info-2"><div class="info-item-1">原文 int poll(struct pollfd *fds, nfds_t nfds, int timeout); 函数说明：与select 类似，委托内核监控可读，可写，异常事件。 函数说明： fds：一个struct pollfd结构体 数组的首地址  struct pollfd {                int   fd;         要监控的文件描述符                short events;     输入参数，告诉内核要监控的可读，可写，异常事件                short revents;    输出参数，内核告诉应用程序改变的文件描述符            }; events/revents:  POLLIN :可读事件 POLLOUT：可写事件 POLLERR：异常事件  nfds:要监控的文件描述符的数量，最大数组 下标+1 timeout:  =0:不阻塞，立刻返回 -1:表示一直阻塞，直到事件发生  0:表示阻塞时长，在时长范围内若有事件发生就会立刻返回  时间到也会返回。  开发流程： 123456789101...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#request%E5%AF%B9%E8%B1%A1%E7%9A%84%E7%BB%A7%E6%89%BF%E5%85%B3%E7%B3%BB"><span class="toc-text">request对象的继承关系</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#request%E5%AF%B9%E8%B1%A1%E7%9A%84API%E6%96%B9%E6%B3%95"><span class="toc-text">request对象的API方法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E8%AF%B7%E6%B1%82%E8%A1%8C"><span class="toc-text">获取请求行</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#String-getMethod"><span class="toc-text">String getMethod()</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#public-String-getContextPath"><span class="toc-text">public String getContextPath()</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#public-StringBuffer-getRequestURL"><span class="toc-text">public StringBuffer getRequestURL()</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#public-String-getRequestURI"><span class="toc-text">public String getRequestURI()</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#public-String-getQueryString"><span class="toc-text">public String getQueryString()</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E8%AF%B7%E6%B1%82%E5%A4%B4"><span class="toc-text">获取请求头</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#public-String-getHeader-String-name"><span class="toc-text">public String getHeader(String name)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link"><span class="toc-text"></span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E8%AF%B7%E6%B1%82%E4%BD%93%EF%BC%88POST%E8%AF%B7%E6%B1%82%EF%BC%89"><span class="toc-text">获取请求体（POST请求）</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#public-ServletInputStream-getInputStream"><span class="toc-text">public ServletInputStream getInputStream()</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#public-java-io-BufferedReader-getReader"><span class="toc-text">public java.io.BufferedReader getReader()</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%8E%B7%E5%8F%96%E8%AF%B7%E6%B1%82%E5%8F%82%E6%95%B0%E7%9A%84%E9%80%9A%E7%94%A8%E6%96%B9%E5%BC%8F"><span class="toc-text">获取请求参数的通用方式</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#public-java-util-Map-String-String-getParameterMap"><span class="toc-text">public java.util.Map&lt;String, String[]&gt;getParameterMap()</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#String-getParameterValues-String-name"><span class="toc-text">String[] getParameterValues(String name)</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#String-getParameter-String-name"><span class="toc-text">String getParameter(String name)</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#POST%E8%AF%B7%E6%B1%82-%E5%A6%82%E6%9E%9C%E8%BE%93%E5%85%A5%E7%9A%84%E5%80%BC%E6%9C%89%E4%B8%AD%E6%96%87%E5%B0%B1%E4%BC%9A%E5%87%BA%E7%8E%B0-%E4%B9%B1%E7%A0%81-%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">POST请求 如果输入的值有中文就会出现 乱码 的问题</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

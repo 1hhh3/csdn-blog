@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>linux中vim的操作 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 (码字不易，关注一下吧w~~w) 命令模式： 当我们按下esc键时，我们会进入命令模式；当使用vi打开一个文件时也是进入命令模式。 光标移动： 1  保存退出：ZZ 2  代码格式化：gg&#x3D;G 3 光标移动： h--左移  l--右移  j--下移  k--上移 4  移动一个单词： w 5  光标移动到文件开头：gg 6  光标移动到文件末尾：G 7  移动到行首：0 8  移动到行尾：$">
+<meta property="og:type" content="article">
+<meta property="og:title" content="linux中vim的操作">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/135937494/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 (码字不易，关注一下吧w~~w) 命令模式： 当我们按下esc键时，我们会进入命令模式；当使用vi打开一个文件时也是进入命令模式。 光标移动： 1  保存退出：ZZ 2  代码格式化：gg&#x3D;G 3 光标移动： h--左移  l--右移  j--下移  k--上移 4  移动一个单词： w 5  光标移动到文件开头：gg 6  光标移动到文件末尾：G 7  移动到行首：0 8  移动到行尾：$">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-02-08T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.926Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "linux中vim的操作",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/135937494/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-02-08T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.926Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/135937494/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'linux中vim的操作',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">linux中vim的操作</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">linux中vim的操作</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-02-08T04:00:00.000Z" title="发表于 2024-02-08 12:00:00">2024-02-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.926Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/135937494">原文</a></p>
+<p>(码字不易，关注一下吧w~~w)</p>
+<h2 id="命令模式：">命令模式：</h2>
+<p><strong>当我们按下esc键时，我们会进入命令模式；当使用vi打开一个文件时也是进入命令模式。</strong></p>
+<h3 id="光标移动：">光标移动：</h3>
+<p>1  保存退出：ZZ</p>
+<p>2  代码格式化：gg=G</p>
+<p>3 光标移动： h--左移  l--右移  j--下移  k--上移</p>
+<p>4  移动一个单词： w</p>
+<p><strong>5  光标移动到文件开头：gg</strong></p>
+<p><strong>6  光标移动到文件末尾：G</strong></p>
+<p><strong>7  移动到行首：0</strong></p>
+<p><strong>8  移动到行尾：$</strong></p>
+<p>9  跳转到n行：nG</p>
+<h3 id="删除命令：">删除命令：</h3>
+<p><strong>1 删除光标所在的字符：x</strong></p>
+<p><strong>2 删除光标前一个字符：X</strong></p>
+<p>3 删除光标所在的单词：dw（光标要在单词开头）</p>
+<p><strong>4 删除光标前所有内容，不包含光标所在字符：d0</strong></p>
+<p><strong>5 删除光标后所有内容，包含光标所在字符：d$或则D</strong></p>
+<p><strong>6 删除光标所在行：dd   本质为剪切</strong></p>
+<p>7 从光标当前行向下删除n行：ndd(包含光标行）</p>
+<p><strong>8 ctrl+v/v :使用h j k l移动选择内容，然后按d删除。crtl+v为列模式，v为非列模式</strong></p>
+<h3 id="撤销命令和反撤销命令：">撤销命令和反撤销命令：</h3>
+<p>1  <strong>一步步撤销：u   相当于ctrl+z</strong></p>
+<p>2  <strong>反撤销：ctrl+r  相当于ctrl+y</strong></p>
+<h3 id="复制粘贴：">复制粘贴：</h3>
+<p>1  复制当前行：yy</p>
+<p>2  复制n行：nyy</p>
+<p>3  将光标所在位置向下新开辟一行，并粘贴：p</p>
+<p>3  将光标所在位置向上新开辟一行，并粘贴：P</p>
+<p>4  剪切操作：按dd或者ndd删除，将删除行保存到剪切板中，然后按p/P就可以粘贴了</p>
+<h3 id="可视模式：">可视模式：</h3>
+<p><strong>v/ctrl+v 使用d删除   使用y复制  使用p粘贴到光标后面   使用P粘贴到光标前面</strong></p>
+<h3 id="查找命令：">查找命令：</h3>
+<p><strong>想要查找xxx内容  ：/ xxx   光标会移动到xxx处，按n向下寻找相同的xxx,按N向上寻找相同的xxx</strong></p>
+<p>替换命令：<br>
+1  替换当前字符：r</p>
+<p>2  替换当前行光标后的字符</p>
+<h2 id="切换文本输入模式：">切换文本输入模式：</h2>
+<p><strong>1  光标前插入：i</strong></p>
+<p><strong>2  光标后插入：a</strong></p>
+<p>3  在光标所在行的行首插入：I</p>
+<p>4  在光标所在行的行尾插入：A</p>
+<p><strong>5 在光标所在行的下面新创建一行，行首插入：o</strong></p>
+<p><strong>6 在光标所在行的上面新建一行，行首插入：O</strong></p>
+<p>7  删除光标所在的字符，从光标当前位置插入：s</p>
+<p>8  删除光标所在行，从行首插入：S</p>
+<p><strong>9 按列模式插入：先按ctrl+v进入列模式，按hjkl移动选定某列，按I想前插入，然后插入字符，最后按两次esc退出</strong></p>
+<h2 id="末行模式的操作：">末行模式的操作：</h2>
+<p><strong>从命令模式切换到末行模式按  ：</strong></p>
+<h3 id="保存退出：">保存退出：</h3>
+<p>退出：q</p>
+<p><img src="/csdn-blog/media/csdn/3e77198fcb4a4f13a1070c1b.png" alt=""></p>
+<p>强制退出，不保存修改内容：q!</p>
+<p>保存修改内容，不退出：w</p>
+<p>保存并退出：wq/x</p>
+<h3 id="替换操作：">替换操作：</h3>
+<p><strong>：s/word1/word2   光标所在行的第一个word1替换为word2</strong></p>
+<p><strong>：s/word1/word2/g  光标所在行所有word1替换为word2</strong></p>
+<p><strong>：m,ns/word1/word2/g 将第m行到n行的所有word1替换为word2</strong></p>
+<p><strong>：%s/word1/word2/g  当前文件所有word1替换为word2</strong></p>
+<p>：%s/word1/word2/gc  当前文件所有word1替换为word2,但每次需要用户确认</p>
+<h3 id="快速翻屏：">快速翻屏：</h3>
+<p>向下翻半屏，光标向上移动：ctrl+u</p>
+<p>向上翻半屏，光标向下移动：ctrl+d</p>
+<p>向上翻一屏：ctrl+f</p>
+<p>向后翻半屏：ctrl+b</p>
+<h3 id="分屏操作：">分屏操作：</h3>
+<p>sp:当前文件水平分屏</p>
+<p><img src="/csdn-blog/media/csdn/a450109f721c0f0808425cbc.png" alt=""></p>
+<p>vsp:当前文件垂直分屏</p>
+<p><img src="/csdn-blog/media/csdn/fc82ca9fd9c96b6a82a56e63.png" alt=""></p>
+<p>sp 文件名   :当前文件与该文件水平分屏</p>
+<p>vsp 文件名 ：当前文件与该文件垂直分屏</p>
+<p><strong>ctrl+w+w ：在窗口间切换光标</strong></p>
+<p>wall:保存</p>
+<p>wqall:保存退出</p>
+<p>qall!强制退出</p>
+<p><strong>：！shell 可以执行shell命令</strong></p>
+<p><strong>：set nu 显示行数</strong></p>
+<p><strong>：set tabstop=4 设置缩进4个空格</strong></p>
+<p><strong>：set shiftsidth=4 设置gg=G缩进4个空格</strong></p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/135962261/" title="linux中的静态库和共享库"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">linux中的静态库和共享库</div></div><div class="info-2"><div class="info-item-1">原文 库：库是二进制文件，是源代码文件的另一种表现形式，是加了密的源代码；是一些功能相近或者相似函数的集合体 库的使用： 头文件--包含了库函数的声明 库文件--包含了库函数的代码实现 注意：库不能单独使用，只能作为其他执行程序的一部分完成某些功能，也就是说只能被其他程序调用才能实现 库分为静态库和共享库 静态库： 静态库是一些目标代码的集合 ，是在可执行程序运行前就已经加入到执行码中，成为执行程序的一部分。以.a为文件后缀名。 命名： 前缀：lib   库名称：自定义    后缀：.a 静态库的制作： 1 把.c文件编写成.o文件 gcc -c t1.c t2.c 2使用ar 命令将.o文件打包成.a文件 ar rcs  libx.a（库名字） t1.o t2.o 静态库的使用: gcc -o m m.c -I/.(头文件所在目录）  -L./(库文件所在目录） -lxt(l+库文件名） 如图： t.h头文件内容：  这是t1.c t2.c 内容：  这是m.c文件：                     执行者两步制作库：  使用：  动态库： 动态库在程序编译时并不会被连...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/135909235/" title="linux常用命令（二）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">linux常用命令（二）</div></div><div class="info-2"><div class="info-item-1">原文 （码字不易，关注一下吧w~~w) (其他常用命令可以去看看我昨天发布的文章linux中常用的命令-CSDN博客） ln -s命令（软连接） ln -s 源文件 连接文件 注意点：创建软连接源文件一定要使用绝对路径（如ln -s ~/公共的/33 33.s） ，否则当软连接文件移动位置之后，就会找不到指向的文件（源文件）。 ln 命令（硬链接） 使用方法：ln file file.hard file.hard是file的硬链接，这两个文件指向了同一个incode，同一个incode指向了相同的文件内容（数据块）。也就是说，改file中的内容，file.hard中的内容也会被修改。 ls -li:可以查看文件的incode stat:可以查看文件的i节点信息 注意：硬链接不能建立在目录上。 创建一个硬链接文件，硬链接计数加一，删除则减一。（新创建的文件初始硬链接数为1） 作用： 1 可以起到同步文件的作用 2 可以起到保护文件的作用 wc命令 可以显示文件行数，字节数，单词数 wc -l file 显示文件总行数 wc -c file 显示文件总字节数 wc -w file 显...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/136534569/" title="Linux多线程版本的服务器开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-07</div><div class="info-item-2">Linux多线程版本的服务器开发</div></div><div class="info-2"><div class="info-item-1">原文 开发大致步骤： 主线程负责监听，子线程负责通信 1 先创建一个监听文件描述符 lfd--socket(); 2 将lfd于PROT，IP进行绑定--bind(); 3 将lfd变成被动态--listen(); 4 while(1) { int cfd=accpet();//获取一个通信文件描述符 创建子线程--pthread_create(); 将子线程设置为分离状态--pthread_detach(); } 5 close(lfd);//关闭监听文件描述符 实现代码： 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;unistd.h&gt;#include&lt;sys/type...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142368621/" title="sharding-jdbc分库分表"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-22</div><div class="info-item-2">sharding-jdbc分库分表</div></div><div class="info-2"><div class="info-item-1">原文 目录 分库分表 分库分表概述 分库分表的方式 一.垂直分表 1.定义 2.优势 3.垂直分表的原则 二.垂直分库 1.垂直分表存在的问题 2.垂直分库的定义 3.垂直分库的优势 4.垂直分库的缺点 三.水平分表 1.定义 2.优势 3.缺点 四.水平分库 1.定义 2.优势 分库分表总结 sharding-jdbc 一.sharding-jdbc简介 二.sharding-jdbc的重要名词介绍 三.sharding-jdbc执行原理 举例 1.首先开发者编写sql语句 2.sql解析 3.执行器优化 4.sql路由 5.改写sql 6. sql执行 7.结果归并 四.sharding-jdbc分片方式介绍 sharding-jdbc配置步骤 基于inline实现水平分表 1.准备数据库 2.导入sharding-jdbc依赖 3.在application文件中书写配置 4.插入测试 ​编辑 基于inline实现水平分库分表 1.准备数据库 2.application配置 测试 实现sharding-jdbc广播表 1.准备数据库 2.application配置 3.测试 ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143273395/" title="实现mysql和es的数据同步以及es的集群"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-27</div><div class="info-item-2">实现mysql和es的数据同步以及es的集群</div></div><div class="info-2"><div class="info-item-1">原文 目录 我们需要实现mysql与es索引库的数据同步 第一种：同步调用 第二种：异步通知 第三种：监听binlog 总结 使用mq消息队列完成消息同步 第一步：创建hotel管理工程，然后导入mq依赖 第二步：编写rabbitmq配置类 第三步：编写mq的主题交换机和消息队列的配置类 第四步：给controller接口添加发送消息的代码 第五步：启动测试 第六步：在hotel子工程也导入amqp依赖和在application.yml文件中编写配置 第七步：启动子工程，可以发现delete的消息队列的消息被消费 es集群 如何解决海量数据的存储问题： 如何解决单节点故障导致这个节点的数据丢失问题 如何搭建es集群 集群脑裂问题 集群职责划分 脑裂问题 解决脑裂的方法是 小结 集群分布式存储 创建集群分片 分片存储测试 分片存储原理 集群分布式查询 集群故障转移  我们需要实现mysql与es索引库的数据同步 我们可以有三种方式  同步调用 异步通知 监听binlog  第一种：同步调用  基本步骤如下：  hotel-demo对外提供接口，用来修改elasticsearch中的...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137203522/" title="Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-01</div><div class="info-item-2">Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API</div></div><div class="info-2"><div class="info-item-1">原文 Object类： public String toString();  Returns a string representation of the object. 基本作用：返回对象的字符串表示形式 存在的意义：让子类重写，以便返回子类对象的内容  123456789101112131415161718192021222324252627282930313233343536public class student &#123;    private String name;    private int age;     public student() &#123;    &#125;     public student(String name, int age) &#123;        this.name = name;        this.age = age;    &#125;     public String getName() &#123;        return name;    &#125;     public void setName(...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/140790709/" title="SpringBoot的基础配置"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-07-30</div><div class="info-item-2">SpringBoot的基础配置</div></div><div class="info-2"><div class="info-item-1">原文 目录 SpringBoot快速搭建web程序 第一步：导包 第二步：配置SpringBoot引导类 第三步：编写controller类 第四步：在SpirngBoot引导类中启动项目 起步依赖 SpringBoot基础配置 配置文件格式 yaml语法规则 读取yml配置文件的方法 第一种：使用@Value注入 第二种：封装全部数据到Environment对象（SpringBoot自己封装的） 第三种：自定义对象封装指定数据 多环境配置开发 -配置文件 第一种：使用yml文件 第二种：使用properties文件 本地启动SpringBoot项目 可以发现启动的这个程序是pro环境，那如何在启动的时候切换环境呢？ 也可以临时改端口号 ​编辑 Maven的pom.xml文件中配置多环境 配置文件分类  SpringBoot快速搭建 web程序 第一步：导包  12345678910111213141516171819202122232425262728&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136308416/" title="pthread_exit和pthread_join函数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-27</div><div class="info-item-2">pthread_exit和pthread_join函数</div></div><div class="info-2"><div class="info-item-1">原文 pthread_exit： 在线程中禁止调用exit函数，否则会导致整个进程退出，取而代之的是调用pthread_exit函数，这个函数只会使一个线程退出，如果主线程使用pthread_exit函数也不会使整个进程退出，不会影响其他线程的执行 函数原型：void  pthread_exit(void *retval); 函数参数：retval通常传NULL 注意：pthread_exit或者return返回的指针所指向的内存 单元必须是全局的或者使用nalloc分配的，不能在线程函数的栈上分配，因为当其他线程得到这个返回指针时，这个线程函数已经退出了，栈空间会被回收 通过以下代码我们可以发现子线程执行exit会让整个进程结束。 12345678910111213141516171819202122232425#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;sys/types.h&gt;#include&lt;unistd.h&gt;#include &lt;...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%91%BD%E4%BB%A4%E6%A8%A1%E5%BC%8F%EF%BC%9A"><span class="toc-text">命令模式：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%89%E6%A0%87%E7%A7%BB%E5%8A%A8%EF%BC%9A"><span class="toc-text">光标移动：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%A0%E9%99%A4%E5%91%BD%E4%BB%A4%EF%BC%9A"><span class="toc-text">删除命令：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%92%A4%E9%94%80%E5%91%BD%E4%BB%A4%E5%92%8C%E5%8F%8D%E6%92%A4%E9%94%80%E5%91%BD%E4%BB%A4%EF%BC%9A"><span class="toc-text">撤销命令和反撤销命令：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%8D%E5%88%B6%E7%B2%98%E8%B4%B4%EF%BC%9A"><span class="toc-text">复制粘贴：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%AF%E8%A7%86%E6%A8%A1%E5%BC%8F%EF%BC%9A"><span class="toc-text">可视模式：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9F%A5%E6%89%BE%E5%91%BD%E4%BB%A4%EF%BC%9A"><span class="toc-text">查找命令：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%88%87%E6%8D%A2%E6%96%87%E6%9C%AC%E8%BE%93%E5%85%A5%E6%A8%A1%E5%BC%8F%EF%BC%9A"><span class="toc-text">切换文本输入模式：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AB%E8%A1%8C%E6%A8%A1%E5%BC%8F%E7%9A%84%E6%93%8D%E4%BD%9C%EF%BC%9A"><span class="toc-text">末行模式的操作：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BF%9D%E5%AD%98%E9%80%80%E5%87%BA%EF%BC%9A"><span class="toc-text">保存退出：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9B%BF%E6%8D%A2%E6%93%8D%E4%BD%9C%EF%BC%9A"><span class="toc-text">替换操作：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%BF%AB%E9%80%9F%E7%BF%BB%E5%B1%8F%EF%BC%9A"><span class="toc-text">快速翻屏：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E5%B1%8F%E6%93%8D%E4%BD%9C%EF%BC%9A"><span class="toc-text">分屏操作：</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>linux常用命令（二） | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 （码字不易，关注一下吧w~~w) (其他常用命令可以去看看我昨天发布的文章linux中常用的命令-CSDN博客） ln -s命令（软连接） ln -s 源文件 连接文件 注意点：创建软连接源文件一定要使用绝对路径（如ln -s ~&#x2F;公共的&#x2F;33 33.s） ，否则当软连接文件移动位置之后，就会找不到指向的文件（源文件）。 ln 命令（硬链接） 使用方法：ln file file.hard f">
+<meta property="og:type" content="article">
+<meta property="og:title" content="linux常用命令（二）">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/135909235/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 （码字不易，关注一下吧w~~w) (其他常用命令可以去看看我昨天发布的文章linux中常用的命令-CSDN博客） ln -s命令（软连接） ln -s 源文件 连接文件 注意点：创建软连接源文件一定要使用绝对路径（如ln -s ~&#x2F;公共的&#x2F;33 33.s） ，否则当软连接文件移动位置之后，就会找不到指向的文件（源文件）。 ln 命令（硬链接） 使用方法：ln file file.hard f">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-02-08T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.924Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "linux常用命令（二）",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/135909235/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-02-08T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.924Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/135909235/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'linux常用命令（二）',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">linux常用命令（二）</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">linux常用命令（二）</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-02-08T04:00:00.000Z" title="发表于 2024-02-08 12:00:00">2024-02-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.924Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/135909235">原文</a></p>
+<p>（码字不易，关注一下吧w~~w)</p>
+<p>(其他常用命令可以去看看我昨天发布的文章<a href="linux%E4%B8%AD%E5%B8%B8%E7%94%A8%E7%9A%84%E5%91%BD%E4%BB%A4.md" title="linux中常用的命令-CSDN博客">linux中常用的命令-CSDN博客</a>）</p>
+<h2 id="ln-s命令（软连接）">ln -s命令（软连接）</h2>
+<p>ln -s 源文件 连接文件</p>
+<p><strong>注意点：创建软连接源文件一定要使用绝对路径（如ln -s ~/公共的/33 33.s）<br>
+，否则当软连接文件移动位置之后，就会找不到指向的文件（源文件）。</strong></p>
+<h2 id="ln-命令（硬链接）">ln 命令（硬链接）</h2>
+<p>使用方法：ln file file.hard</p>
+<p>file.hard是file的硬链接，这两个文件指向了同一个incode，同一个incode指向了相同的文件内容（数据块）。<strong>也就是说，改file中的内容，file.hard中的内容也会被修改。</strong></p>
+<p>ls -li:可以查看文件的incode</p>
+<p>stat:可以查看文件的i节点信息</p>
+<p><strong>注意：硬链接不能建立在目录上。</strong></p>
+<p><strong>创建一个硬链接文件，硬链接计数加一，删除则减一。（新创建的文件初始硬链接数为1）</strong></p>
+<p><strong>作用：</strong></p>
+<p><strong>1 可以起到同步文件的作用</strong></p>
+<p><strong>2 可以起到保护文件的作用</strong></p>
+<h2 id="wc命令">wc命令</h2>
+<p>可以显示文件行数，字节数，单词数</p>
+<p>wc -l file 显示文件总行数</p>
+<p>wc -c file 显示文件总字节数</p>
+<p>wc -w file 显示文件总单词数</p>
+<p>wc file 显示文件总行数 单词数 总字节数</p>
+<h2 id="whoami命令">whoami命令</h2>
+<p>显示当前登录的用户名</p>
+<h2 id="chmod命令">chmod命令</h2>
+<p>修改文件权限</p>
+<p>使用方法：</p>
+<h3 id="文字设定法">文字设定法</h3>
+<p>命令：chmod [who] [+|-|=] [mode] 文件名</p>
+<p>操作对象[who]             操作符[+|-|=]                                             模式[mode]</p>
+<p>u 用户                         +  添加权限                                               r    读</p>
+<p>g 同组用户                   -  取消权限                                               w   写</p>
+<p>o 其他用户                   =  赋予给定权限并取消其他权限             x     执行</p>
+<p>a 所有用户（默认)</p>
+<p><strong>例如：给file的所有者和所属组取消读写权限</strong></p>
+<p><strong>chmode u-wr,g-wr file</strong></p>
+<p>执行前：</p>
+<p><img src="/csdn-blog/media/csdn/7d5b5282e8884630c5f17cf4.png" alt=""></p>
+<p>执行后：</p>
+<p><img src="/csdn-blog/media/csdn/142dc9b564b5d576e5ee7280.png" alt=""></p>
+<h3 id="数字设定法">数字设定法</h3>
+<p>命令：chmod [+|-|=] mode file</p>
+<p>数字表示含义：</p>
+<p><strong>0  没有权限</strong></p>
+<p><strong>1  执行权限（x)</strong></p>
+<p><strong>2  写权限(w)</strong></p>
+<p><strong>4  读权限 (r)</strong></p>
+<p>如给file文件设置为rw-rw-r--</p>
+<p>chmod  664 file</p>
+<p><strong>注意：要使用三位的八进制数：如 064</strong></p>
+<h2 id="chown命令">chown命令</h2>
+<p>修改文件所有则和所属组</p>
+<p><strong>使用方法：sudo chown user:group file</strong></p>
+<p>可以使用chgrp直接改所属组，例如：sudo chgrp group file</p>
+<h2 id="find命令">find命令</h2>
+<h3 id="一：按文件名查询：使用参数-name">一：按文件名查询：使用参数 -name</h3>
+<p>命令：find 路径  -name  &quot;文件名&quot;</p>
+<p>如下图：</p>
+<p><img src="/csdn-blog/media/csdn/083d4d43623f330756b56743.png" alt=""></p>
+<h3 id="二：按文件类-型查询：使用参数-type">二：按文件类 型查询：使用参数 -type</h3>
+<p>命令：find 路径 -type 类型</p>
+<p>类型：</p>
+<p>f-&gt;文件   d-&gt;目录   l-&gt;符号链接   b-&gt;块设备文件   c-&gt;字符设备文件   s-&gt;socket文件</p>
+<p>p-&gt;管道文件</p>
+<p>如图：</p>
+<p><img src="/csdn-blog/media/csdn/5c1b862ec2378efa7f5b8ab2.png" alt=""></p>
+<h3 id="三：按文件大小查询：使用参数-size">三：按文件大小查询：使用参数 -size</h3>
+<p>命令：find 路径 -size 范围</p>
+<p>范围：</p>
+<p>+ 表示大于；- 表示小于；等于则不用写</p>
+<p>大小：</p>
+<p>M(必须大写） 如：10M</p>
+<p>k（必须小写） 如：10k</p>
+<p>c 表示字节数</p>
+<p>例如：</p>
+<p>等于100k文件：find 路径 -size 100k</p>
+<p>大于100k文件：find 路径 -size +100k</p>
+<p>大于10k,小于100k的文件：find 路径 -size +10k -size -100k</p>
+<h3 id="四：按文件日期查询">四：按文件日期查询</h3>
+<p>创建日期：-ctime -n/+n</p>
+<p>+n:n天以外    -n:n天以内</p>
+<p>如：十天到二十天前的文件：find . -ctime +10 -ctime -20</p>
+<p>修改日期：-mtime -n/+n</p>
+<p>访问日期：-atime -n/+n</p>
+<h3 id="五：高级查找">五：高级查找</h3>
+<p>如何在指定目录查到所有相关目录，并列举出目录文件的详细信息</p>
+<p><strong>find . -type d -exec ls -l {}  ;</strong></p>
+<p><strong>或者：find . -type d -ok ls -l {}  ;(会提示用户是否执行，在执行rm命令时用的较多）</strong></p>
+<p><strong>或者：find . -type d | xargs ls -l</strong></p>
+<p>如下图操作:</p>
+<h2 id=""><img src="/csdn-blog/media/csdn/ad460cc8d831d6baff2715b0.png" alt=""></h2>
+<h2 id="grep命令">grep命令</h2>
+<p>使用方法：grep -r(有目录） ”查找的内容“   搜索的路径</p>
+<p>-r 参数，若是目录，则可以递归搜索</p>
+<p>-n 参数可以显示该查找内容所在的行数</p>
+<p>-i  参数可以忽略大小写进行查找</p>
+<p>-v  参数不显示含有某字符串</p>
+<p>例如：在当前目录查找包含 hhh 字符串 的文件</p>
+<p>grep -r -n &quot;hhh&quot; ./      显示行号</p>
+<p>grep -r  -i  &quot;Hhh&quot;  ./     忽略大小写查找</p>
+<p>如下图操作：</p>
+<p><img src="/csdn-blog/media/csdn/c3e00cd252fa14795b448a4b.png" alt=""></p>
+<p><strong>find和grep命令结合使用</strong></p>
+<p><strong>先使用find命令查找文件再使用grep命令查找哪些文件包含某个字符串</strong></p>
+<p><strong>find ./ -name &quot;*.c&quot; | xargs grep -rn &quot;hhh&quot;</strong></p>
+<h2 id="-2"></h2>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/135937494/" title="linux中vim的操作"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">linux中vim的操作</div></div><div class="info-2"><div class="info-item-1">原文 (码字不易，关注一下吧w~~w) 命令模式： 当我们按下esc键时，我们会进入命令模式；当使用vi打开一个文件时也是进入命令模式。 光标移动： 1  保存退出：ZZ 2  代码格式化：gg=G 3 光标移动： h--左移  l--右移  j--下移  k--上移 4  移动一个单词： w 5  光标移动到文件开头：gg 6  光标移动到文件末尾：G 7  移动到行首：0 8  移动到行尾：$ 9  跳转到n行：nG 删除命令： 1 删除光标所在的字符：x 2 删除光标前一个字符：X 3 删除光标所在的单词：dw（光标要在单词开头） 4 删除光标前所有内容，不包含光标所在字符：d0 5 删除光标后所有内容，包含光标所在字符：d$或则D 6 删除光标所在行：dd   本质为剪切 7 从光标当前行向下删除n行：ndd(包含光标行） 8 ctrl+v/v :使用h j k l移动选择内容，然后按d删除。crtl+v为列模式，v为非列模式 撤销命令和反撤销命令： 1  一步步撤销：u   相当于ctrl+z 2  反撤销：ctrl+r  相当于ctrl+y 复制粘贴： 1  复制当前...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/135896842/" title="Linux中的知识点"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Linux中的知识点</div></div><div class="info-2"><div class="info-item-1">原文 一：shell 的概念 1： 用户在终端输入命令，由shell命令解析器对命令进行解析，解析成内核能够识别的指令，然后由内核执行命令，最终由终端显示命令执行的结果给用户。 shell命令解析器相当于应用层和内核层的翻译官。 2： 常用的命令解析器： /bin/bash 在终端输入echo  $SHELL可以查看当前系统使用shell。 输入cat /etc/shells可以查看有多少种shell。 以下是输出结果 /bin/sh /bin/bash /usr/bin/bash /bin/rbash /usr/bin/rbash /bin/dash /usr/bin/dash 3： linux 的快捷键 1.tab键：1补齐命令 如：输入I然后按下tab键，会显示所有以I开头的命令。 2补齐文件（包含目录和文件） 如：如果在执行ls ,然后按下tab键，会显示当前目录下的所有文件。 2.使用history命令可以查看用户输入的所有命令。 3.光标 移动到头部：ctrl+a. 尾部：ctrl+e. 4.删除光标前所有内容：ctrl+u. 删除光标后所有内容：ctrl+k. 二：...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-12-09</div><div class="info-item-2">动态配置中心的搭建</div></div><div class="info-2"><div class="info-item-1">原文 目录 一.动态配置值注入流程 1.启动时字段值注入 2.运行时动态更新 二.bean的生命周期 三.业务实现 1.需要执行的后处理器方法 2.注解的定义 3.常量的定义 4.监听redis消息的接口 四.编写配置类 1.动态配置中心的配置类实现BeanPostProcessor的后置处理方法。 2.配置类，用来注册redission，服务类，监听器类，还有redis的订阅频道 3.属性类 五.测试  我们想要实现动态配置，先了解一下流程 一.动态配置值注入流程 1.启动时字段值注入 在 Spring Boot 启动过程中，[DynamicConfigCenterAutoConfig] 类实现了 BeanPostProcessor 接口，通过 postProcessAfterInitialization 方法处理所有 Bean 的初始化后操作。 具体流程如下：  当任何 Bean 初始化完成后，调用 自定义proxyObject 方法 检查 Bean 中是否有使用 @DDCValue 注解的字段 解析注解中的值，格式为 &quot;key:defaultValue&quot;...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143218562/" title="es实现桶聚合"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-25</div><div class="info-item-2">es实现桶聚合</div></div><div class="info-2"><div class="info-item-1">原文 目录 聚合 聚合的分类 DSL实现桶聚合 dsl语句 结果 聚合结果排序 限定聚合范围 总结 聚合必须的三要素： 聚合可配置的属性 DSL实现metric聚合 例如：我们需要获取每个品牌的用户评分的min,max,avg等值 只求socre的max 利用RestHighLevelClient实现聚合 业务需求 dsl语句 java代码 结果 ​编辑  聚合 聚合是根据查询后的结果来聚合的，如果没有写query查询条件，就是对索引库的所有文档进行聚合 聚合的分类 聚合（aggregations）可以实现对文档数据的统计，分析，运算。聚合常见的有三类： 1.桶(Bucket)聚合：用来对文档进行分组，相当于mysql的group by  TermAggregation:按照文档字段值进行分组，注意：这个文档字段不可分词 Date Histogram:按照日期阶梯分组，例如一周为一组，或者一个月为一组  2.度量(Metric)聚合：用来计算一些值，比如：最大值，最小值，平均值 3.管道（pipeline）聚合：其他聚合的结果为基础做聚合 参与聚合的字段类型必须是：  keywo...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141320598/" title="RabbitMQ"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-19</div><div class="info-item-2">RabbitMQ</div></div><div class="info-2"><div class="info-item-1">原文 目录 同步调用：一次只能干一件事 异步通信：一次可以同时做很多事 MQ(MessageQueue) docker安装RabbitMq 第一步：拉取镜像 第二步：启动rabbitmq 方式一：直接启动 方式二：使用docker-compose创建并运行容器 RabbitMQ消息模型 一.基本消息队列（BasicQueue） 二. 工作消息队列（WorkQueue） 三.发布订阅（Publish、Subscribe） 1.Fanout Exchange：广播 2.Direct Exchange：路由 3.topic Exchange：主题 SpringAMQP 第一步：先创建一个SpringBoot项目，然后在当前项目创建出两个新的模块，分别命名为publisher,consumer。 第二步：修改主项目的打包方式为pom,java版本为1.8,springboot版本为2.3.10.RELEASE，并导入amqp的依赖 第三步：让两个模块继承这个主项目的依赖，使用标签 第四步：在两个子模块下的applicaton.yml文件下配置连接RabbitMQ的信息 使用SpringA...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136421522/" title="Linux网络字节序&#x2F;IP地址转换"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-02</div><div class="info-item-2">Linux网络字节序&#x2F;IP地址转换</div></div><div class="info-2"><div class="info-item-1">原文 网络字节序： 大（高）端字节序（网络字节序）：低位地址存放高位数据，高位地址存放低位数据 小（低）端字节序（主机字节序）：低位地址存放低位数据，高位地址存放高位数据 在网络中需要考虑大小端的是IP和端口。 可以通过编写以下代码查看自己的电脑的字节序种类 ： 1234567891011121314151617181920212223#include&lt;stdio.h&gt;#include&lt;string.h&gt;#include&lt;stdlib.h&gt;#include&lt;sys/types.h&gt;#include&lt;unistd.h&gt;union &#123;	short s;	char c[sizeof(short)];&#125;un2;union&#123;	int s;	char c[sizeof(int)];&#125;un4;int main()&#123;	un2.s=0x0102;	printf(&quot;[%d],[%d],[%d]\n&quot;,un2.c[0],un2.c[1],un2.s);	un4.s=0x01...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143129326/" title="RestHighLevelClient操作es查询文档"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-21</div><div class="info-item-2">RestHighLevelClient操作es查询文档</div></div><div class="info-2"><div class="info-item-1">原文 目录 利用RestHighLevelClient客户端操作es查询文档 查询match_all dsl语句： ​编辑 java代码 小结 match字段全文检索查询 dsl语句 java代码 multi_match多字段全文检索查询 dsl语句 java代码 term精确查询 dsl语句 java代码 range范围查询 dsl语句 java代码 bool查询 dsl语句 java代码 算分查询 dsl语句 java代码 排序和分页 dsl语句 java代码 高亮显示 dsl语句 ​编辑 java代码  利用RestHighLevelClient客户端操作es查询文档 查询match_all dsl语句：   java代码   第一步，创建SearchRequest对象，指定索引库名   第二步，利用request.source()构建DSL，DSL中可以包含查询、分页、排序、高亮等  query()：代表查询条件，利用QueryBuilders.matchAllQuery()构建一个match_all查询的DSL    第三步，利用client.search()发送请求，...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136534569/" title="Linux多线程版本的服务器开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-07</div><div class="info-item-2">Linux多线程版本的服务器开发</div></div><div class="info-2"><div class="info-item-1">原文 开发大致步骤： 主线程负责监听，子线程负责通信 1 先创建一个监听文件描述符 lfd--socket(); 2 将lfd于PROT，IP进行绑定--bind(); 3 将lfd变成被动态--listen(); 4 while(1) { int cfd=accpet();//获取一个通信文件描述符 创建子线程--pthread_create(); 将子线程设置为分离状态--pthread_detach(); } 5 close(lfd);//关闭监听文件描述符 实现代码： 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;unistd.h&gt;#include&lt;sys/type...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#ln-s%E5%91%BD%E4%BB%A4%EF%BC%88%E8%BD%AF%E8%BF%9E%E6%8E%A5%EF%BC%89"><span class="toc-text">ln -s命令（软连接）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ln-%E5%91%BD%E4%BB%A4%EF%BC%88%E7%A1%AC%E9%93%BE%E6%8E%A5%EF%BC%89"><span class="toc-text">ln 命令（硬链接）</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#wc%E5%91%BD%E4%BB%A4"><span class="toc-text">wc命令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#whoami%E5%91%BD%E4%BB%A4"><span class="toc-text">whoami命令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#chmod%E5%91%BD%E4%BB%A4"><span class="toc-text">chmod命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%96%87%E5%AD%97%E8%AE%BE%E5%AE%9A%E6%B3%95"><span class="toc-text">文字设定法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%95%B0%E5%AD%97%E8%AE%BE%E5%AE%9A%E6%B3%95"><span class="toc-text">数字设定法</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#chown%E5%91%BD%E4%BB%A4"><span class="toc-text">chown命令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#find%E5%91%BD%E4%BB%A4"><span class="toc-text">find命令</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%EF%BC%9A%E6%8C%89%E6%96%87%E4%BB%B6%E5%90%8D%E6%9F%A5%E8%AF%A2%EF%BC%9A%E4%BD%BF%E7%94%A8%E5%8F%82%E6%95%B0-name"><span class="toc-text">一：按文件名查询：使用参数 -name</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C%EF%BC%9A%E6%8C%89%E6%96%87%E4%BB%B6%E7%B1%BB-%E5%9E%8B%E6%9F%A5%E8%AF%A2%EF%BC%9A%E4%BD%BF%E7%94%A8%E5%8F%82%E6%95%B0-type"><span class="toc-text">二：按文件类 型查询：使用参数 -type</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%89%EF%BC%9A%E6%8C%89%E6%96%87%E4%BB%B6%E5%A4%A7%E5%B0%8F%E6%9F%A5%E8%AF%A2%EF%BC%9A%E4%BD%BF%E7%94%A8%E5%8F%82%E6%95%B0-size"><span class="toc-text">三：按文件大小查询：使用参数 -size</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%9B%9B%EF%BC%9A%E6%8C%89%E6%96%87%E4%BB%B6%E6%97%A5%E6%9C%9F%E6%9F%A5%E8%AF%A2"><span class="toc-text">四：按文件日期查询</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%94%EF%BC%9A%E9%AB%98%E7%BA%A7%E6%9F%A5%E6%89%BE"><span class="toc-text">五：高级查找</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link"><span class="toc-text"></span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#grep%E5%91%BD%E4%BB%A4"><span class="toc-text">grep命令</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#-2"><span class="toc-text"></span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

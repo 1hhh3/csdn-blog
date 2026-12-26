@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Linux中三次握手，四次挥手状态图，端口复用 半关闭状态，心跳包 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 tcp 三次握手和四次挥手状态图：  为什么需要2MSL： 原因1：让四次挥手过程更加可靠，确保最后一个发送给对方的ACK到达；若对方没有收到ACK应答，对方会再次发送FIN请求关闭，此时在2MSL时间内被动关闭方仍然可以发送ACK给对方； 原因2：为了保证在2MSL时间内，不能启用相同的SOCKET_PAIR 问题： 启动服务端 和客户端，然后先关闭服务端，又立即启用时会报错：bind e">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux中三次握手，四次挥手状态图，端口复用 半关闭状态，心跳包">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/136561709/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 tcp 三次握手和四次挥手状态图：  为什么需要2MSL： 原因1：让四次挥手过程更加可靠，确保最后一个发送给对方的ACK到达；若对方没有收到ACK应答，对方会再次发送FIN请求关闭，此时在2MSL时间内被动关闭方仍然可以发送ACK给对方； 原因2：为了保证在2MSL时间内，不能启用相同的SOCKET_PAIR 问题： 启动服务端 和客户端，然后先关闭服务端，又立即启用时会报错：bind e">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-03-08T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.918Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Linux中三次握手，四次挥手状态图，端口复用 半关闭状态，心跳包",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/136561709/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-03-08T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.918Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/136561709/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Linux中三次握手，四次挥手状态图，端口复用 半关闭状态，心跳包',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">Linux中三次握手，四次挥手状态图，端口复用 半关闭状态，心跳包</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">Linux中三次握手，四次挥手状态图，端口复用 半关闭状态，心跳包</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-03-08T04:00:00.000Z" title="发表于 2024-03-08 12:00:00">2024-03-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.918Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/136561709">原文</a></p>
+<h2 id="tcp-三次握手和四次挥手状态图：">tcp 三次握手和四次挥手状态图：</h2>
+<p><img src="/csdn-blog/media/csdn/26c14b00e5fdf3357708d015.png" alt=""></p>
+<p>为什么需要2MSL：</p>
+<p>原因1：让四次挥手过程更加可靠，确保最后一个发送给对方的ACK到达；若对方没有收到ACK应答，对方会再次发送FIN请求关闭，此时在2MSL时间内被动关闭方仍然可以发送ACK给对方；</p>
+<p>原因2：为了保证在2MSL时间内，不能启用相同的SOCKET_PAIR</p>
+<p>问题：</p>
+<p>启动服务端 和客户端，然后先关闭服务端，又立即启用时会报错：bind error:Adddress already in use；先关闭客户端，又立即启用就不会报错。</p>
+<h2 id="端口复用：">端口复用：</h2>
+<p>解决端口复用的问题：bind error:Adddress already in use，发生在关闭服务端后，又立即启用。</p>
+<h3 id="int-setsockopt-int-sockfd-int-level-int-optname-const-void-optval-socklen-t-optlen">int setsockopt(int sockfd, int level, int optname,                       const void *optval, socklen_t optlen);</h3>
+<p>在bind函数之前调用，添加以下代码就可以解决端口复用：</p>
+<p><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">int</span> opt=<span class="number">1</span>;</span><br><span class="line"><span class="built_in">setsockopt</span>(lfd,SOL_SOCKET,SO_REUSEADDR,&amp;opet,<span class="keyword">sizeof</span>(<span class="type">int</span>));</span><br></pre></td></tr></table></figure></p>
+<p>SO_REUSEADDR:如果*val为非零，重用bind中的地址。</p>
+<h2 id="半关闭状态：">半关闭状态：</h2>
+<p>如果一方close,另一方没有close,则认为时半关闭状态，处于半关闭状态的时候，可以接收数据，但是不能发送数据，相当于把缓冲区的写缓冲区操作关闭了。</p>
+<p>注意：半关闭一定出现在主动关闭的一方。</p>
+<h3 id="int-shutdown-int-sockfd-int-how"><strong>int shutdown(int sockfd, int how);</strong></h3>
+<p><strong>函数参数：<br>
+sockfd:监听描述符</strong></p>
+<p><strong>how:</strong></p>
+<blockquote>
+<p>If how is  SHUT_RD,<br>
+       further  receptions  will  be  disallowed.   If how is SHUT_WR, further<br>
+       transmissions will be disallowed.  If how is SHUT_RDWR, further  recep‐<br>
+       tions and transmissions will be disallowed.</p>
+</blockquote>
+<p>shutdown和close的区别：</p>
+<p>1 shutdown可以实现半关闭，close不行；</p>
+<p>2 shutdown关闭的时候，不考文件描述符的引用计数，是彻底关闭；</p>
+<p>close考虑文件描述符的引用计数（创建子进程加一，dup函数也加一），调用一次close只是将引用次数减一，只有减到零才真正关闭。</p>
+<h2 id="长连接和短连接：">长连接和短连接：</h2>
+<p>长连接：连接建立好之后，一直保持连接不关闭</p>
+<p>短连接：连接使用完之后就立刻关闭。</p>
+<h2 id="心跳包：">心跳包：</h2>
+<p>心跳包是用于长连接是否正常的字符串 ；</p>
+<p>作用：检查与对方的连接是否正常；</p>
+<p>心跳包一般用于长连接。</p>
+<h3 id="发送心跳过程：">发送心跳过程：</h3>
+<p>1 服务A给B发送心跳数据AAAA，服务B收到AAAA之后，给A回复BBBB,此时A收到BBBB之后，认为连接正常。</p>
+<p>假如A连续发送多次（3~5）之后，仍然没有收到B的回复，则认为连接异常。</p>
+<p>异常之后，A应该重新建立连接：</p>
+<p>先close原来的连接，然后在connect 连接。</p>
+<h3 id="如何让心跳数据和正常的业务数据不混淆：">如何让心跳数据和正常的业务数据不混淆：</h3>
+<p>解决方法：</p>
+<p>双方可以协商协议 ，如四个字节长度+具体数据</p>
+<p>如果对方发送心态数据应该：0004AAAA;</p>
+<p>如果发送业务数据：0009123456789；</p>
+<p>对方收数据的时候，先收4个字节的报头数据，若最后计算长度为4，且数据内容是AAAA,则认为是心跳数据，然后B发送0004BBBB。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/136570468/" title="Linux select开发服务端"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">Linux select开发服务端</div></div><div class="info-2"><div class="info-item-1">原文 多路IO技术：select ,同时监听多个文件描述符，将监控的操作交给内核去处理。 数据类型fd_set:文件描述符集合 。 int select(int nfds, fd_set *readfds, fd_set *writefds,                   fd_set *exceptfds, struct timeval *timeout); 函数介绍：委托内核监控该文件描述符对应的写，读或者错误事件的发生。 参数说明： nfds:最大的文件描述符+1；  readfds:读集合，是一个传入传出参数 传入：指的是告诉内核哪些文件描述符需要监控 传出：指的是内核告诉应用程序哪些文件描述符发生了变化（是否有可读事件发生）   writefds:写集合，是一个传入传出参数 传入：指的是告诉内核哪些文件描述符需要监控 传出：指的是内核告诉应用程序哪些文件描述符发生了变化   exceptfds：传入传出参数，一般表示异常事件；   Timeout: 超时时间： NULL:表示永久阻塞，直到有事件发生 0：表示不阻塞，不管有没有事件发生，都回立刻返回  0：表示阻塞...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136534569/" title="Linux多线程版本的服务器开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Linux多线程版本的服务器开发</div></div><div class="info-2"><div class="info-item-1">原文 开发大致步骤： 主线程负责监听，子线程负责通信 1 先创建一个监听文件描述符 lfd--socket(); 2 将lfd于PROT，IP进行绑定--bind(); 3 将lfd变成被动态--listen(); 4 while(1) { int cfd=accpet();//获取一个通信文件描述符 创建子线程--pthread_create(); 将子线程设置为分离状态--pthread_detach(); } 5 close(lfd);//关闭监听文件描述符 实现代码： 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;unistd.h&gt;#include&lt;sys/type...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/137278139/" title="java中Date类，SimpleDateFormat类和Calendar类"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-03</div><div class="info-item-2">java中Date类，SimpleDateFormat类和Calendar类</div></div><div class="info-2"><div class="info-item-1">原文 Date类 public Date()  创建一个Date对象，代表的是系统当前此刻的日期时间  public Date(long date)  Constructs a Date object using the given milliseconds time value. 把时间毫秒值转变成Date日期对象  public void  setTime(long date)  Sets an existing Date object using the given milliseconds time value. 设置日期对象的时间为当前时间毫秒值（data）对应的时间  public long getTime()  Returns the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this Date object. 获取总的毫秒值  123456789101112131415161718192021222324import java.util.Date; publi...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136446261/" title="Linux客户端开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-04</div><div class="info-item-2">Linux客户端开发</div></div><div class="info-2"><div class="info-item-1">原文 1 创建socket,返回一个文件描述符cfd---socket(); 2 连接服务端---connect（）； 3 while（1） { //发送数据 write //接收数据 read } 4 close(cfd); 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;sys/types.h&gt;#include&lt;unistd.h&gt;#include &lt;sys/socket.h&gt;#include &lt;netinet/in.h&gt;#include&lt;arpa/inet.h&gt;int main()&#123;	int cfd=socket(AF_INET,SOCK_STREAM,0);	if(cfd&lt;0)	&#123;		perror...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/138509423/" title="Mybatis进阶4-权限管理"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-07</div><div class="info-item-2">Mybatis进阶4-权限管理</div></div><div class="info-2"><div class="info-item-1">原文 权限管理  1.权限        //相当于 职责 2.用户        //相当于 职员（职员就职于一个职位） 3.角色        //相当于 职位（有多个职责） 权限管理基础表：权限表，用户表，角色表 问题1：一个用户可以有多个角色吗  y 问题2：一个角色可以被多个用户使用吗 y 问题3：一个角色可以有多个权限吗 y 问题4：一个权限可以被多个角色使用 y 权限管理需要的表：用户表&lt;=用户角色表=&gt;角色表&lt;=角色权限表=&gt;权限表 这就是权限5张表  那么我们现在数据库创建五张表 1234567891011121314151617181920212223242526272829303132333435363738394041424344-- 权限表CREATE TABLE Permission (    PermissionID INT PRIMARY KEY,    PermissionName VARCHAR(255) NOT NULL); insert into Permission(permissionid, permission...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142741586/" title="微服务概述"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-08</div><div class="info-item-2">微服务概述</div></div><div class="info-2"><div class="info-item-1">原文 目录 服务架构 单体架构 分布式架构 微服务 SpringClound微服务 ​编辑 总结 服务拆分和远程调用 服务拆分原则 服务拆分例子 准备两个数据库，给两个独立的模块（服务）准备一个数据库 准备一个父工程管理依赖，两个子工程 order-service的application.yml文件 user-service的application.yml文件 在order-service工程中使用restTemplate调用user-service工程的接口 提供者与消费者 Eureka注册中心 Eureka的结构和作用 搭建eureka 搭建eureka-server 1.首先大家注册中心服务端：eureka-server，这必须是一个独立的微服务 2.导入eureka依赖 3.编写配置类，并使用@EnableEurekaServer，开启eureka服务端 4.编写application.yml配置文件 5.启动访问 注册eureka客户端 1.引入依赖 2.在application.yml文件中编写eureka服务端地址进行连接，并给这个服务起一个名字 3.启动eurek...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136114061/" title="Linux信号集与信号集相关函数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-15</div><div class="info-item-2">Linux信号集与信号集相关函数</div></div><div class="info-2"><div class="info-item-1">原文 阻塞信号集和未决信号集：  例如：当进程收到SIGINT信号后，首先被保留在未决信号集中，此时标识位为1，当这个信号被处理之前，先检查阻塞信号集中对应的编号的位上的标识是否为1； 为1表示该信号被当前进程阻塞了，此时该信号暂时不被处理，对应的标识仍然为1 为0表示该信号没有被当前进程阻塞，则未决信号集的这个信号需要被处理（忽略，执行默认动作，执行用户自定义函数），当信号被处理完成后，未决信号集中这个信号的标识从1变0，说明该信号已经抵达（被处理） **加入该信号在阻塞的使用产生多次，未决信号集标识位仍为1，在解除对该信号的阻塞后，**此信号只被处理一次 信号集相关函数：  int sigemptyset(sigset_t *set); 函数说明：将某个信号集清0(信号集的信号都变0) 返回值：成功返回0，失败-1   int sigfillset(sigset_t *set); 函数说明：将某个信号集置1 返回值：成功返回0，失败-1   int sigaddset(sigset_t *set,int signum); 函数说明：将某个函数加入到信号集中 返回值：成功返回0...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142184105/" title="xxl-job"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-13</div><div class="info-item-2">xxl-job</div></div><div class="info-2"><div class="info-item-1">原文 目录 XXL-JOB XXL-JOB概述 配置xxl-job-admin(xxl-job管理系统) 1. 使用数据库初始化脚本生成xxl-job所需要的数据库表 2.基于docker布置xxl-job-admin 3.基于windows主机访问xxl-job-admin服务 配置xxl-job任务 1.springboot导入xxl-job依赖 2.配置application连接xxl-job-admin(通过心跳端口让xxl-job-admin来管理不同的xxl-job) 3.通过XxlJobConfig配置类加载配置信息，实现xxljob相关资源的初始化工作 4.配置任务（通过@xxlJob注解） 5.启动springboot项目（xxl-job执行器启动） 在xxl-job-admin管理xxl-job(执行器) 1.在手动xxl-job-admin手动添加执行器 2.在xxl-job-admin手动添加任务执行器 3.启动任务执行器 cron表达式 cron表达式时间取值范围： cron表达式语法 cron表达式阅读练习 使用xxl-job来定时采集股票数据 1.定...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#tcp-%E4%B8%89%E6%AC%A1%E6%8F%A1%E6%89%8B%E5%92%8C%E5%9B%9B%E6%AC%A1%E6%8C%A5%E6%89%8B%E7%8A%B6%E6%80%81%E5%9B%BE%EF%BC%9A"><span class="toc-text">tcp 三次握手和四次挥手状态图：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AB%AF%E5%8F%A3%E5%A4%8D%E7%94%A8%EF%BC%9A"><span class="toc-text">端口复用：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#int-setsockopt-int-sockfd-int-level-int-optname-const-void-optval-socklen-t-optlen"><span class="toc-text">int setsockopt(int sockfd, int level, int optname,                       const void *optval, socklen_t optlen);</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8D%8A%E5%85%B3%E9%97%AD%E7%8A%B6%E6%80%81%EF%BC%9A"><span class="toc-text">半关闭状态：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#int-shutdown-int-sockfd-int-how"><span class="toc-text">int shutdown(int sockfd, int how);</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%95%BF%E8%BF%9E%E6%8E%A5%E5%92%8C%E7%9F%AD%E8%BF%9E%E6%8E%A5%EF%BC%9A"><span class="toc-text">长连接和短连接：</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%BF%83%E8%B7%B3%E5%8C%85%EF%BC%9A"><span class="toc-text">心跳包：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%91%E9%80%81%E5%BF%83%E8%B7%B3%E8%BF%87%E7%A8%8B%EF%BC%9A"><span class="toc-text">发送心跳过程：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E8%AE%A9%E5%BF%83%E8%B7%B3%E6%95%B0%E6%8D%AE%E5%92%8C%E6%AD%A3%E5%B8%B8%E7%9A%84%E4%B8%9A%E5%8A%A1%E6%95%B0%E6%8D%AE%E4%B8%8D%E6%B7%B7%E6%B7%86%EF%BC%9A"><span class="toc-text">如何让心跳数据和正常的业务数据不混淆：</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

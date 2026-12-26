@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>java的Math类，System类，Runtime类和BigDemical类常用的API | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 Math 类： 代表数学，是一个工具类； public static  int abs(int a)  Returns the absolute value of an int value. If the argument is not negative, the argument is returned. If the argument is negative, the negation">
+<meta property="og:type" content="article">
+<meta property="og:title" content="java的Math类，System类，Runtime类和BigDemical类常用的API">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/137271542/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 Math 类： 代表数学，是一个工具类； public static  int abs(int a)  Returns the absolute value of an int value. If the argument is not negative, the argument is returned. If the argument is negative, the negation">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-04-02T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.903Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "java的Math类，System类，Runtime类和BigDemical类常用的API",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/137271542/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-04-02T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.903Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/137271542/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'java的Math类，System类，Runtime类和BigDemical类常用的API',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">java的Math类，System类，Runtime类和BigDemical类常用的API</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">java的Math类，System类，Runtime类和BigDemical类常用的API</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-04-02T04:00:00.000Z" title="发表于 2024-04-02 12:00:00">2024-04-02</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.903Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Java/">Java</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/137271542">原文</a></p>
+<h2 id="Math-类：-代表数学，是一个工具类；">Math 类： 代表数学，是一个工具类；</h2>
+<h3 id="public-static-int-abs-int-a">public static  int abs(int a)</h3>
+<blockquote>
+<p>Returns the absolute value of an <code>int</code> value. If the argument is not negative, the argument is returned. If the argument is negative, the negation of the argument is returned.</p>
+<p>取绝对值</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">test</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        System.out.println(Math.abs(-<span class="number">23</span>));<span class="comment">//23</span></span><br><span class="line">        System.out.println(Math.abs(-<span class="number">4.3</span>));<span class="comment">//4.3</span></span><br><span class="line">        System.out.println(Math.abs(<span class="number">2</span>));<span class="comment">//2</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="public-static-double-ceil-double-a">public static double  ceil(double a)</h3>
+<blockquote>
+<p>Returns the smallest (closest to negative infinity) <code>double</code> value that is greater than or equal to the argument and is equal to a mathematical integer。</p>
+<p>向上取整</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">System.out.println(Math.ceil(<span class="number">4.0001</span>));<span class="comment">//5.0</span></span><br><span class="line">System.out.println(Math.ceil(<span class="number">3.0</span>));<span class="comment">//3.0</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="public-static-double-floor-double-a">public static double floor(double a)</h3>
+<blockquote>
+<p>Returns the largest (closest to positive infinity) <code>double</code> value that is less than or equal to the argument and is equal to a mathematical integer.</p>
+<p>向下取整</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">System.out.println(Math.floor(<span class="number">3.999</span>));<span class="comment">//3.0</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="public-static-long-round-double-a">public static long round (double a)</h3>
+<blockquote>
+<p>Returns the closest <code>long</code> to the argument, with ties rounding to positive infinity.</p>
+<p>四舍五入</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">System.out.println(Math.round(<span class="number">3.56</span>));<span class="comment">//4</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="public-static-int-max-int-a-int-b">public static int max(int a, int b)</h3>
+<blockquote>
+<p>Returns the greater of two <code>int</code> values.</p>
+<p>取最大值</p>
+</blockquote>
+<h3 id="public-static-int-min-int-a-int-b">public static int min(int a, int b)</h3>
+<blockquote>
+<p>Returns the smaller of two <code>int</code> values.</p>
+<p>取最小值</p>
+</blockquote>
+<h3 id="public-static-double-pow-double-a-double-b">public static double pow(double a, double b)</h3>
+<blockquote>
+<p>幂运算</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">System.out.println(Math.pow(<span class="number">2</span>,<span class="number">3</span>));<span class="comment">//8.0</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="public-static-double-random">public static double random()</h3>
+<blockquote>
+<p>Returns a <code>double</code> value with a positive sign, greater than or equal to <code>0.0</code> and less than <code>1.0</code>.</p>
+<p>返回0.0到1.0的数，不包括1.0</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">System.out.println(Math.random());<span class="comment">//0.8425849812213428</span></span><br></pre></td></tr></table></figure></p>
+<h2 id="System类：代表程序所在的系统，也是一个工具类">System类：代表程序所在的系统，也是一个工具类</h2>
+<h3 id="public-static-void-exit-int-status">public static void  exit(int status)</h3>
+<blockquote>
+<p>Initiates the <a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/Runtime.html#shutdown">shutdown sequence</a> of the Java Virtual Machine.</p>
+<p>终止当前运行的JVM虚拟机</p>
+<p>status非零表示异常终止</p>
+</blockquote>
+<h3 id="public-static-long-currentTimeMillis">public static long currentTimeMillis()</h3>
+<blockquote>
+<p>Returns the current time in milliseconds.</p>
+<p>获取当前系统的时间，返回的是毫秒值，返回的是从1970-1-1 0：0：0开始到现在的毫秒值。1s=1000ms</p>
+</blockquote>
+<h2 id="Runtime-类：代表程序所在的运行环境">Runtime 类：代表程序所在的运行环境</h2>
+<p>Runtime是一个单例类</p>
+<h3 id="public-void-exit-int-status">public void exit(int status)</h3>
+<blockquote>
+<p>Initiates the <a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/137271542#shutdown">shutdown sequence</a> of the Java Virtual Machine.</p>
+</blockquote>
+<h3 id="public-int-availableProcessors">public int availableProcessors()</h3>
+<blockquote>
+<p>Returns the number of processors available to the Java virtual machine.</p>
+<p>获取虚拟机能够使用的处理器数</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">test</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">Runtime</span> <span class="variable">r</span><span class="operator">=</span>Runtime.getRuntime();</span><br><span class="line">        System.out.println(r.availableProcessors());<span class="comment">//16</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="public-long-totalMemory">public long totalMemory()</h3>
+<blockquote>
+<p>Returns the total amount of memory in the Java virtual machine.</p>
+<p>返回虚拟机的内存总量</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">System.out.println(r.totalMemory()/<span class="number">1024.0</span>+<span class="string">&quot;KB&quot;</span>);<span class="comment">//1024=1KB</span></span><br><span class="line">        System.out.println(r.totalMemory()/<span class="number">1024.0</span>/<span class="number">1024.0</span>+<span class="string">&quot;MB&quot;</span>);<span class="comment">//252.0MB</span></span><br><span class="line"><span class="comment">//freeMemory()返回虚拟机的可用内存量</span></span><br><span class="line">        System.out.println(r.freeMemory()/<span class="number">1024.0</span>/<span class="number">1024.0</span>+<span class="string">&quot;MB&quot;</span>);<span class="comment">//246.67790985107422MB</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="public-Process-exec-String-command-throws-IOException">public <a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/Process.html">Process</a> exec(<a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/String.html">String</a> command ) throws <a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/io/IOException.html">IOException</a></h3>
+<blockquote>
+<p>启动某个程序，并返回代表程序的对象</p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">Process</span> <span class="variable">p</span><span class="operator">=</span>r.exec(<span class="string">&quot;QQ&quot;</span>);</span><br><span class="line">       Thread.sleep(<span class="number">4000</span>);<span class="comment">//让当前程序运行4s</span></span><br><span class="line">       p.destroy();<span class="comment">//销毁程序</span></span><br></pre></td></tr></table></figure></p>
+<h2 id="BigDecimal类：用于解决浮点型运算时，出现结果失真的问题">BigDecimal类：用于解决浮点型运算时，出现结果失真的问题</h2>
+<h3 id="public-BigDecimal-String-val">public BigDecimal(<a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/lang/String.html">String</a> val)</h3>
+<blockquote>
+<p>Translates the string representation of a <code>BigDecimal</code> into a <code>BigDecimal</code>.</p>
+<p>把字符串变成BigDecimal类型</p>
+</blockquote>
+<h3 id=""></h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">test</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="type">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">double</span> <span class="variable">a</span><span class="operator">=</span><span class="number">0.1</span>;</span><br><span class="line">        <span class="type">double</span> <span class="variable">b</span><span class="operator">=</span><span class="number">0.2</span>;</span><br><span class="line"> </span><br><span class="line">        <span class="comment">//1:把他们变成字符串再变成Bigdecimal类型</span></span><br><span class="line">        <span class="comment">/*BigDecimal a1=new BigDecimal(Double.toString(a));</span></span><br><span class="line"><span class="comment">        BigDecimal b1=new BigDecimal(Double.toString(b));*/</span></span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">a1</span><span class="operator">=</span>BigDecimal.valueOf(a);<span class="comment">//在底层调用了上面的构造器，更简洁</span></span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">b1</span><span class="operator">=</span>BigDecimal.valueOf(b);</span><br><span class="line"> </span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">c1</span><span class="operator">=</span>a1.add(b1);</span><br><span class="line">        System.out.println(c1.toString());<span class="comment">//0.3</span></span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">c2</span><span class="operator">=</span>a1.subtract(b1);<span class="comment">//减法</span></span><br><span class="line">        System.out.println(c2);<span class="comment">//-0.1</span></span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">c3</span><span class="operator">=</span>a1.multiply(b1);<span class="comment">//乘法</span></span><br><span class="line">        System.out.println(c3);<span class="comment">//0.02//</span></span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">c4</span><span class="operator">=</span>a1.divide(b1);<span class="comment">//除法</span></span><br><span class="line">        System.out.println(c4);<span class="comment">//0.5</span></span><br><span class="line">        </span><br><span class="line"> </span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">i</span><span class="operator">=</span>BigDecimal.valueOf(<span class="number">0.1</span>);</span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">j</span><span class="operator">=</span>BigDecimal.valueOf(<span class="number">0.3</span>);</span><br><span class="line"><span class="comment">//        BigDecimal k=i.divide(j);//error,无限循环小数</span></span><br><span class="line">        <span class="type">BigDecimal</span> <span class="variable">k</span><span class="operator">=</span>i.divide(j,<span class="number">2</span>,RoundingMode.HALF_UP);<span class="comment">//两位小数，以四舍五入的方式</span></span><br><span class="line">        System.out.println(k);<span class="comment">//0.33</span></span><br><span class="line"> </span><br><span class="line">        <span class="type">double</span> <span class="variable">x</span><span class="operator">=</span>k.doubleValue();<span class="comment">//将BigDecimal类型变成double类型</span></span><br><span class="line">        System.out.println(k);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/137278139/" title="java中Date类，SimpleDateFormat类和Calendar类"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">java中Date类，SimpleDateFormat类和Calendar类</div></div><div class="info-2"><div class="info-item-1">原文 Date类 public Date()  创建一个Date对象，代表的是系统当前此刻的日期时间  public Date(long date)  Constructs a Date object using the given milliseconds time value. 把时间毫秒值转变成Date日期对象  public void  setTime(long date)  Sets an existing Date object using the given milliseconds time value. 设置日期对象的时间为当前时间毫秒值（data）对应的时间  public long getTime()  Returns the number of milliseconds since January 1, 1970, 00:00:00 GMT represented by this Date object. 获取总的毫秒值  123456789101112131415161718192021222324import java.util.Date; publi...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137203522/" title="Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API</div></div><div class="info-2"><div class="info-item-1">原文 Object类： public String toString();  Returns a string representation of the object. 基本作用：返回对象的字符串表示形式 存在的意义：让子类重写，以便返回子类对象的内容  123456789101112131415161718192021222324252627282930313233343536public class student &#123;    private String name;    private int age;     public student() &#123;    &#125;     public student(String name, int age) &#123;        this.name = name;        this.age = age;    &#125;     public String getName() &#123;        return name;    &#125;     public void setName(...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/138259247/" title="MySQL的事务，函数和索引"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-28</div><div class="info-item-2">MySQL的事务，函数和索引</div></div><div class="info-2"><div class="info-item-1">原文 事务 数据库的事务是一种机制，一种操作序列，包含了一组数据库的操作命令 简单了解：如果一个包含多个步骤的业务操作，被业务管理，要么这些操作同时操作成功，要么同时操作失败 事务是一个不可分割的工作逻辑单元，可以在事务中写多种sql语句 MYSQL的事务机制  1.自动提交（默认） 每执行一行SQL语句，就开启一个事务，SQL提交完成，事务提交（一行SQL一个事务） 2.手动提交（自己写代码） 先开启事务，在执行多条SQL语句，提交事务（回滚）  事务的使用操作机制  1.开启事务 START TRANSACTION 2.执行多行sql语句 COMMIT 3.提交事务(成功) | 回滚事务（失败） ROLLBACK  123456789101112131415161718192021create table people(    id int primary key auto_increment,    name varchar(10),    money int);insert into mysql_day2.people (id, name,money) VALUE (nu...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/138292594/" title="JDBC 常用的API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-29</div><div class="info-item-2">JDBC 常用的API</div></div><div class="info-2"><div class="info-item-1">原文 JDBC是通过IDEA来操作数据库 简单的例子 12345678910111213141516171819202122232425262728public class jdbcStart &#123;    @Test    public void testjdbc()throws Exception    &#123;        //1.注册驱动（确认使用哪个数据库）        Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);        //2.连接数据库（获取到一个数据库连接对象）        String url=&quot;jdbc:mysql://127.0.0.1:3306/mysql_day2&quot;;        Connection connection = DriverManager.getConnection(url, &quot;root&quot;, &quot;123456&quot;);        //3.编写sql语句        String sql=&quo...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143633664/" title="线程隔离和熔断降级并配置对应的服务降级"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-09</div><div class="info-item-2">线程隔离和熔断降级并配置对应的服务降级</div></div><div class="info-2"><div class="info-item-1">原文 目录 隔离和降级 FeignClient整合Sentinel 通过Feign设置服务降级 1.创建类实现FallbackFactory接口，并让这个类和使用@FeignClient的接口类绑定 2.让order-service服务的feign开启sentinel 3.测试，只开启order-service服务，而不开启user-order服务 总结： 线程隔离 线程隔离的实现方式 sentinel的线程隔离 1）配置隔离规则 2）jemter测试 总结 熔断降级 慢调用 ​编辑 异常比例、异常数 授权规则 基本规则 如何获取origin 案例：我们需要只能从gateway网关才能访问资源接口 1.在order-service服务中编写类实现RequestOriginParser接口 2.gateway添加origin请求头 3.在sentinel中设置授权规则 4.结果 自定义异常结果 异常类型 自定义异常处理类实现BlockExceptionHandler接口 总结：  隔离和降级 虽然限流可以尽量避免因高并发而引起的服务故障，但服务还是会因为某些原因(服务自己出现问题)...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/135908006/" title="linux中常用的命令"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-08</div><div class="info-item-2">linux中常用的命令</div></div><div class="info-2"><div class="info-item-1">原文 一：tree命令 （码字不易，关注一下吧，w~~w) 以树状形式查看指定目录内容。 tree    --树状显示当前目录下的文件信息。 tree 目录  --树状显示指定目录下的文件信息。 注意： tree只能查看目录内容，不能查看普通文件的内容。 一个目录保存了一些文件的文件位置。 二：ls 命令 查看指定目录下的文件信息。 一：ls --显示当前目录下的文件信息 ls -目录 --显示该目录下的文件信息 二： 相关参数 -a:列出当前目录下的所有文件 有.当前目录，..当前目录的上一级目录，隐藏文件（以.开头的文件名 ），普通文件。 -l:列出文件的详细信息 如下图  第一个字符表示文件类型 -表示普通文件 d表示目录 l表示符号链接 s表示套接字 p表示管道 b表示块设备 c表示字符设备 234字符：文件所有者对文件的操作权限 567字符：文件所属组用户对文件的操作权限 8910字符：其他人对文件的操作权限 硬链接 计数： 目录：表示该目录下的所有目录总和，但是不包含该目录的子目录下的目录文件数                                     ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143492217/" title="Sentinel通过限流对微服务进行保护"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-11-08</div><div class="info-item-2">Sentinel通过限流对微服务进行保护</div></div><div class="info-2"><div class="info-item-1">原文 目录 雪崩问题 解决雪崩问题的方法： 我们使用sentinel组件实现微服务的保护 一：下载sentinel 二.启动sentinel 三.访问：localhost:8080 默认的账号和密码都是sentinel 微服务整合sentinel 一.导入sentinel依赖 二.在application.yml配置文件中编写配置sentinel控制台的地址 第三步：启动微服务项目，并访问微服务的某一个接口 Sentinel设置流控 使用jmeter工具测试接口 jmeter介绍 jmeter安装 启动 ​编辑 使用 测试计划添加线程组 添加http请求行为​编辑 ​编辑 添加响应结果监听器 启动线程组 查看结果树，有一个成功，因为设置了sentinel流控设置了一秒只能访问一次这个接口 查看聚合报告 ​编辑 流控模式 直接模式 关联模式 链路模式 总结： 流控效果 warm up 排队等待 热点参数限流 1.给接口使用@SentinelResource注解，标记为资源 2.配置热点参数限流规则​编辑  雪崩问题 微服务调用链路中的某一个服务故障，引起整个链路中所有微服务都不可用...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143273395/" title="实现mysql和es的数据同步以及es的集群"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-27</div><div class="info-item-2">实现mysql和es的数据同步以及es的集群</div></div><div class="info-2"><div class="info-item-1">原文 目录 我们需要实现mysql与es索引库的数据同步 第一种：同步调用 第二种：异步通知 第三种：监听binlog 总结 使用mq消息队列完成消息同步 第一步：创建hotel管理工程，然后导入mq依赖 第二步：编写rabbitmq配置类 第三步：编写mq的主题交换机和消息队列的配置类 第四步：给controller接口添加发送消息的代码 第五步：启动测试 第六步：在hotel子工程也导入amqp依赖和在application.yml文件中编写配置 第七步：启动子工程，可以发现delete的消息队列的消息被消费 es集群 如何解决海量数据的存储问题： 如何解决单节点故障导致这个节点的数据丢失问题 如何搭建es集群 集群脑裂问题 集群职责划分 脑裂问题 解决脑裂的方法是 小结 集群分布式存储 创建集群分片 分片存储测试 分片存储原理 集群分布式查询 集群故障转移  我们需要实现mysql与es索引库的数据同步 我们可以有三种方式  同步调用 异步通知 监听binlog  第一种：同步调用  基本步骤如下：  hotel-demo对外提供接口，用来修改elasticsearch中的...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#Math-%E7%B1%BB%EF%BC%9A-%E4%BB%A3%E8%A1%A8%E6%95%B0%E5%AD%A6%EF%BC%8C%E6%98%AF%E4%B8%80%E4%B8%AA%E5%B7%A5%E5%85%B7%E7%B1%BB%EF%BC%9B"><span class="toc-text">Math 类： 代表数学，是一个工具类；</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-int-abs-int-a"><span class="toc-text">public static  int abs(int a)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-double-ceil-double-a"><span class="toc-text">public static double  ceil(double a)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-double-floor-double-a"><span class="toc-text">public static double floor(double a)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-long-round-double-a"><span class="toc-text">public static long round (double a)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-int-max-int-a-int-b"><span class="toc-text">public static int max(int a, int b)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-int-min-int-a-int-b"><span class="toc-text">public static int min(int a, int b)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-double-pow-double-a-double-b"><span class="toc-text">public static double pow(double a, double b)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-double-random"><span class="toc-text">public static double random()</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#System%E7%B1%BB%EF%BC%9A%E4%BB%A3%E8%A1%A8%E7%A8%8B%E5%BA%8F%E6%89%80%E5%9C%A8%E7%9A%84%E7%B3%BB%E7%BB%9F%EF%BC%8C%E4%B9%9F%E6%98%AF%E4%B8%80%E4%B8%AA%E5%B7%A5%E5%85%B7%E7%B1%BB"><span class="toc-text">System类：代表程序所在的系统，也是一个工具类</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-void-exit-int-status"><span class="toc-text">public static void  exit(int status)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-static-long-currentTimeMillis"><span class="toc-text">public static long currentTimeMillis()</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Runtime-%E7%B1%BB%EF%BC%9A%E4%BB%A3%E8%A1%A8%E7%A8%8B%E5%BA%8F%E6%89%80%E5%9C%A8%E7%9A%84%E8%BF%90%E8%A1%8C%E7%8E%AF%E5%A2%83"><span class="toc-text">Runtime 类：代表程序所在的运行环境</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#public-void-exit-int-status"><span class="toc-text">public void exit(int status)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-int-availableProcessors"><span class="toc-text">public int availableProcessors()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-long-totalMemory"><span class="toc-text">public long totalMemory()</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#public-Process-exec-String-command-throws-IOException"><span class="toc-text">public Process exec(String command ) throws IOException</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#BigDecimal%E7%B1%BB%EF%BC%9A%E7%94%A8%E4%BA%8E%E8%A7%A3%E5%86%B3%E6%B5%AE%E7%82%B9%E5%9E%8B%E8%BF%90%E7%AE%97%E6%97%B6%EF%BC%8C%E5%87%BA%E7%8E%B0%E7%BB%93%E6%9E%9C%E5%A4%B1%E7%9C%9F%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">BigDecimal类：用于解决浮点型运算时，出现结果失真的问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#public-BigDecimal-String-val"><span class="toc-text">public BigDecimal(String val)</span></a></li><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-text"></span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

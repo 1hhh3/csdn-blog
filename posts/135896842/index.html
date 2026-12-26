@@ -1,0 +1,263 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>Linux中的知识点 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 一：shell 的概念 1： 用户在终端输入命令，由shell命令解析器对命令进行解析，解析成内核能够识别的指令，然后由内核执行命令，最终由终端显示命令执行的结果给用户。 shell命令解析器相当于应用层和内核层的翻译官。 2： 常用的命令解析器： &#x2F;bin&#x2F;bash 在终端输入echo  $SHELL可以查看当前系统使用shell。 输入cat &#x2F;etc&#x2F;shells可以查看有多少种she">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux中的知识点">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/135896842/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 一：shell 的概念 1： 用户在终端输入命令，由shell命令解析器对命令进行解析，解析成内核能够识别的指令，然后由内核执行命令，最终由终端显示命令执行的结果给用户。 shell命令解析器相当于应用层和内核层的翻译官。 2： 常用的命令解析器： &#x2F;bin&#x2F;bash 在终端输入echo  $SHELL可以查看当前系统使用shell。 输入cat &#x2F;etc&#x2F;shells可以查看有多少种she">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-01-28T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.938Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Linux中的知识点",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/135896842/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-01-28T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.938Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/135896842/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'Linux中的知识点',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">Linux中的知识点</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">Linux中的知识点</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-01-28T04:00:00.000Z" title="发表于 2024-01-28 12:00:00">2024-01-28</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.938Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/135896842">原文</a></p>
+<h2 id="一：shell-的概念">一：shell 的概念</h2>
+<p>1：</p>
+<p><strong>用户在终端输入命令，由shell命令解析器对命令进行解析，解析成内核能够识别的指令，然后由内核执行命令，最终由终端显示命令执行的结果给用户。</strong></p>
+<p><strong>shell命令解析器相当于应用层和内核层的翻译官。</strong></p>
+<p>2：</p>
+<p>常用的命令解析器：</p>
+<p>/bin/bash</p>
+<p>在终端输入echo  $SHELL可以查看当前系统使用shell。</p>
+<p>输入cat /etc/shells可以查看有多少种shell。</p>
+<p>以下是输出结果</p>
+<p>/bin/sh<br>
+/bin/bash<br>
+/usr/bin/bash<br>
+/bin/rbash<br>
+/usr/bin/rbash<br>
+/bin/dash<br>
+/usr/bin/dash<br>
+3：</p>
+<p>linux 的快捷键</p>
+<p>1.tab键：1补齐命令</p>
+<p>如：输入I然后按下tab键，会显示所有以I开头的命令。</p>
+<p>2补齐文件（包含目录和文件）</p>
+<p>如：如果在执行ls ,然后按下tab键，会显示当前目录下的所有文件。</p>
+<p>2.使用history命令可以查看用户输入的所有命令。</p>
+<p>3.光标 移动到头部：ctrl+a.</p>
+<p>尾部：ctrl+e.</p>
+<p>4.删除光标前所有内容：ctrl+u.</p>
+<p>删除光标后所有内容：ctrl+k.</p>
+<h2 id="二：linux下的目录结构">二：linux下的目录结构</h2>
+<p>一：linux系统的目录结构是一个倒立的树状结构。</p>
+<p>二：常用的目录</p>
+<p>/bin:存放shell命令等。如：ls cp mv</p>
+<p><strong>/sbin:ifconfig halt shutdown</strong></p>
+<p><strong>/dev:字符设备和块设备。在linux下，一切皆是文件。如鼠标，键盘等。</strong></p>
+<p><strong>/lib:库目录。运行时需要加载的一些动态库。</strong></p>
+<p>/home:用户的家目录。</p>
+<p>/root:root用户的家目录。</p>
+<p>/usr:相当于windows的program files。</p>
+<p>/etc:系统级别的配置文件。</p>
+<p>/mnt:</p>
+<p>/media:</p>
+<p>/tmp:</p>
+<p>/opt:</p>
+<h2 id="三：相对路径和绝对路径">三：相对路径和绝对路径</h2>
+<p>一：绝对路径：从根目录开始表示的路径。也就是从/开始，例如/home/itcast.</p>
+<p>二：相对路径：从当前所处的目录开始表示的路径。</p>
+<p>.表示当前目录。</p>
+<p>..表示当前目录的上一级目录。</p>
+<p>三：linux的命令提示符hhh@hhh-virtual-machine:~/桌面$</p>
+<p>hhh：表示当前用户</p>
+<p>~/桌面 表示当前工作目录，~表示宿主目录。</p>
+<p>可通过echo ~查看。</p>
+<p>$ ：表示当前用户为普通用户，#表示当前用户为root用户。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/135909235/" title="linux常用命令（二）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">linux常用命令（二）</div></div><div class="info-2"><div class="info-item-1">原文 （码字不易，关注一下吧w~~w) (其他常用命令可以去看看我昨天发布的文章linux中常用的命令-CSDN博客） ln -s命令（软连接） ln -s 源文件 连接文件 注意点：创建软连接源文件一定要使用绝对路径（如ln -s ~/公共的/33 33.s） ，否则当软连接文件移动位置之后，就会找不到指向的文件（源文件）。 ln 命令（硬链接） 使用方法：ln file file.hard file.hard是file的硬链接，这两个文件指向了同一个incode，同一个incode指向了相同的文件内容（数据块）。也就是说，改file中的内容，file.hard中的内容也会被修改。 ls -li:可以查看文件的incode stat:可以查看文件的i节点信息 注意：硬链接不能建立在目录上。 创建一个硬链接文件，硬链接计数加一，删除则减一。（新创建的文件初始硬链接数为1） 作用： 1 可以起到同步文件的作用 2 可以起到保护文件的作用 wc命令 可以显示文件行数，字节数，单词数 wc -l file 显示文件总行数 wc -c file 显示文件总字节数 wc -w file 显...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/134766064/" title="c++的查找算法总结"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">c++的查找算法总结</div></div><div class="info-2"><div class="info-item-1">原文 一1：find 算法函数：   函数原型：template&lt;class InputIterator, class T&gt; InputIterator find(InputIterator first, InputIterator last, const T&amp; value);   功能：在指定范围 [first, last) 内查找第一个等于 value 的元素。   返回值：如果找到，则返回指向该元素的迭代器；如果找不到，则返回 last。   find_if 算法函数：   2：find_if算法函数   函数原型：template&lt;class InputIterator, class UnaryPredicate&gt; InputIterator find_if(InputIterator first, InputIterator last, UnaryPredicate pred);   功能：在指定范围 [first, last) 内查找第一个满足谓词 pred 的元素。   返回值：如如果找到，则返回指向该元素的迭代器；如果找不到，则返回...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/137978376/" title="java中InetAddress类和实现UDP通信（使用DatagramSocket和DatagramPacket类）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-20</div><div class="info-item-2">java中InetAddress类和实现UDP通信（使用DatagramSocket和DatagramPacket类）</div></div><div class="info-2"><div class="info-item-1">原文 InetAddress: 代表IP地址 public static InetAddress getLocalHost() throws UnknownHostException  Returns the address of the local host. 获取本机IP，会以一个inetAddress的对象返回  public static InetAddress getByName(String host) throws UnknownHostException  Determines the IP address of a host, given the host's name. 根据ip地址或者域名，返回一个inetAddress对象  public String getHostName()  Gets the host name for this IP address. 获取ip地址对象对应的主机名  public String getHostAddress()  Returns the IP address string in textual presentati...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136990213/" title="java面向对象编程基础"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-24</div><div class="info-item-2">java面向对象编程基础</div></div><div class="info-2"><div class="info-item-1">原文 对象： java 程序中的对象： 本质上是一种特殊的数据结构 对象是由类new出来的，有了类就可以创建对象 对象在计算机的执行原理：  student s1=new student(); 每次new student(),就是在堆内存中开辟一块内存区域代表一个学生对象 s1变量里面记住的学生对象的地址  类： 类中定义的变量也叫成员变量（对象的属性），类中定义的方法也称成员方法（对象的行为） 成员变量存在默认值 （0.0 or null） 一个代码文件，可以写多个class类 ，但只能一个用public修饰 //用public修饰的class必须成为文件名 对象与对象之间的数据不会相互影响，但多个变量指向同一个对象就会相互影响 this : this就是一个变量（c++的this是指针），可以用在方法上，来指定当前对象。 构造器： 创建对象时，对象就会调用构造器。 1234567891011public student()        &#123;            System.out.println(&quot;无参构造触发&quot;);        &#125...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137688897/" title="java中的Optional类和线程"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-13</div><div class="info-item-2">java中的Optional类和线程</div></div><div class="info-2"><div class="info-item-1">原文 Optional类： public static &lt;T&gt; Optional&lt;T&gt; of(T value)  Returns an Optional describing the given non-null value. 通过非null值构建一个Optional容器，注意value不能为null，否则抛出异常  public static &lt;T&gt; Optional&lt;T&gt; ofNullable(T value)  Returns an Optional describing the given value, if non-null, otherwise returns an empty Optional.  public T orElse(T other)  If a value is present, returns the value, otherwise returns the result produced by the supplying function. 如果返回值存在 ，返回返回值。  public boolea...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136789596/" title="简单的html页面制作"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-17</div><div class="info-item-2">简单的html页面制作</div></div><div class="info-2"><div class="info-item-1">原文 html页面主要包括以下部分 &lt;html&gt; &lt;head&gt; //标题&lt;title&gt;内容&lt;/title&gt; &lt;/head&gt; &lt;body&gt; //内容&lt;font&gt;内容//&lt;/font&gt; &lt;/body&gt; &lt;/html&gt; &lt;br/&gt;是换行 123456789101112131415161718192021222324252627282930313233343536371 &lt;html&gt; 2     &lt;head&gt; 3         &lt;title&gt;my first html page&lt;/title&gt; 4     &lt;/head&gt; 5  6     &lt;body&gt; 7         &lt;font color=&quot;green&quot; size=5&gt;hello world&lt;/font&gt; 8         &lt;h1&gt;hello world&lt;/h1&g...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137203522/" title="Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-01</div><div class="info-item-2">Java的Object类和Objects类和包装类和StringBuilder类和StringJoiner的简单API</div></div><div class="info-2"><div class="info-item-1">原文 Object类： public String toString();  Returns a string representation of the object. 基本作用：返回对象的字符串表示形式 存在的意义：让子类重写，以便返回子类对象的内容  123456789101112131415161718192021222324252627282930313233343536public class student &#123;    private String name;    private int age;     public student() &#123;    &#125;     public student(String name, int age) &#123;        this.name = name;        this.age = age;    &#125;     public String getName() &#123;        return name;    &#125;     public void setName(...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137150935/" title="java的抽象类和接口"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-30</div><div class="info-item-2">java的抽象类和接口</div></div><div class="info-2"><div class="info-item-1">原文 抽象类 ： abstract,可以用此关键字 修饰类和方法 abstract修饰类就是抽象类，修饰方法就是抽象方法  抽象类的注意事项，特点： 抽象类不一定有抽象方法，但有抽象方法的类一定是抽象类 类该有的成员（成员变量，方法，构造器）抽象类也可以有 抽象类的特点：抽象类不能创建对象，仅仅作为一种特殊的父类，让子类继承并实现 一个类继承抽象类，必须重写抽象类的全部抽象方法，否则这个类也变成抽象类   测试： 1234567891011121314public class test &#123;    public static void main(String[] args) &#123;        animal a1=new cat();        animal a2=new dog();        a1.bark();        a2.bark();         animal[]a=new animal[]&#123;new cat(&quot;hh&quot;),new dog(&quot;aa&quot;)&#125;;        for(i...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%EF%BC%9Ashell-%E7%9A%84%E6%A6%82%E5%BF%B5"><span class="toc-text">一：shell 的概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%EF%BC%9Alinux%E4%B8%8B%E7%9A%84%E7%9B%AE%E5%BD%95%E7%BB%93%E6%9E%84"><span class="toc-text">二：linux下的目录结构</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%EF%BC%9A%E7%9B%B8%E5%AF%B9%E8%B7%AF%E5%BE%84%E5%92%8C%E7%BB%9D%E5%AF%B9%E8%B7%AF%E5%BE%84"><span class="toc-text">三：相对路径和绝对路径</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

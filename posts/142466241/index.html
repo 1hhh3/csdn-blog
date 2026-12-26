@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>SpringSecurity | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 目录 认证授权概念 1.1 什么是认证 1.2 什么是授权 权限数据类型 常见的认证方式 一:Cookie-Session 二: jwt令牌无状态认证 JWT 一.JWT简介 二.JWT组成 三.JWT使用 1.导入jwt依赖 2.生成JWT令牌 3.JWT令牌校验 四.JWT在前端保存方案 SpringSecurity SpringSecurity简介 SpringSecurity基本使用">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SpringSecurity">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/142466241/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 目录 认证授权概念 1.1 什么是认证 1.2 什么是授权 权限数据类型 常见的认证方式 一:Cookie-Session 二: jwt令牌无状态认证 JWT 一.JWT简介 二.JWT组成 三.JWT使用 1.导入jwt依赖 2.生成JWT令牌 3.JWT令牌校验 四.JWT在前端保存方案 SpringSecurity SpringSecurity简介 SpringSecurity基本使用">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-09-26T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.904Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "SpringSecurity",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/142466241/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-09-26T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.904Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/142466241/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: 'SpringSecurity',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">SpringSecurity</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">SpringSecurity</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-09-26T04:00:00.000Z" title="发表于 2024-09-26 12:00:00">2024-09-26</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.904Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241">原文</a></p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t0">认证授权概念</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#11--%E4%BB%80%E4%B9%88%E6%98%AF%E8%AE%A4%E8%AF%81">1.1 什么是认证</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#12-%E4%BB%80%E4%B9%88%E6%98%AF%E6%8E%88%E6%9D%83">1.2 什么是授权</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t1">权限数据类型</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t2">常见的认证方式</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t3">一:Cookie-Session</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#42-jwt%E4%BB%A4%E7%89%8C%E6%97%A0%E7%8A%B6%E6%80%81%E8%AE%A4%E8%AF%81">二: jwt令牌无状态认证</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t4">JWT</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t5">一.JWT简介</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t6">二.JWT组成</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t7">三.JWT使用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t8">1.导入jwt依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t9">2.生成JWT令牌</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t10">3.JWT令牌校验</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t11">四.JWT在前端保存方案</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t12">SpringSecurity</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t13">SpringSecurity简介</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t14">SpringSecurity基本使用</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t15">controller</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t16">一.导入依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t17">二.SpringSecurity自定义认证配置</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t18">三.SpringSecurity自定义授权配置</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t19">四.使用注解自定义授权</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#1.%E5%BC%80%E5%90%AFSpringSecurity%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81">1.开启SpringSecurity注解支持</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#2.%E6%B7%BB%E5%8A%A0%E6%B3%A8%E8%A7%A3">2.添加注解</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t20">密码加密方式</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t21">一.可逆加密算法</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t22">1.对称加密</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t23">2.非对称加密</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142466241#t24">二.不可逆加密算法</a></p>
+<hr>
+<h2 id="认证授权概念">认证授权概念</h2>
+<h3 id="1-1-什么是认证">1.1 什么是认证</h3>
+<p>​ 在互联网中，我们每天都会使用到各种各样的APP和网站，在使用过程中通常还会遇到需要注册登录的情况，输入你的用户名和密码才能正常使用，也就是说成为这个应用的合法身份才可以访问应用的资源，这个过程就是认证。认证是为了保护系统的隐私数据与资源，用户的身份合法方可访问该系统的资源。</p>
+<p>​ 当然认证的方式有很多，常见的账号密码登录，手机验证码登录，指纹登录，刷脸登录等等。</p>
+<p>​ 简单说: 认证就是让系统知道我们是谁。</p>
+<h3 id="1-2-什么是授权">1.2 什么是授权</h3>
+<p>​ 认证是为了保护身份的合法性，授权则是为了更细粒度的对数据进行划分，授权是在认证通过的前提下发生的。控制不同的用户能够访问不同的资源。</p>
+<blockquote>
+<p>**授权是用户认证通过后根据用户的权限来控制用户访问资源的过程**，拥有资源的访问权限则正常访问，没有权限则拒绝访问。</p>
+</blockquote>
+<h2 id="权限数据类型">权限数据类型</h2>
+<p>授权过程中，我们需要知道如何对用户访问的资源进行控制，需要了解一些简单的授权数据模型。</p>
+<p>授权可以非常简单的理解成谁（Who）对什么资源（What）进行怎么样（How）的操作。</p>
+<table>
+<thead>
+<tr>
+<th>名词</th>
+<th>含义</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who</td>
+<td>主体(Subject)</td>
+<td>一般指用户，也可以是应用程序</td>
+</tr>
+<tr>
+<td>What</td>
+<td>资源(Resource)</td>
+<td>例如商品信息，订单信息，页面按钮或程序中的接口等信息</td>
+</tr>
+<tr>
+<td>How</td>
+<td>权限(Permission)</td>
+<td>规定了用户或程序对资源操作的许可。例如普通用户只能查看订单，管理员可修改或删除订单，这是因为普通用户和管理员用户对订单资源的操作权限不一样。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="常见的认证方式">常见的认证方式</h2>
+<h3 id="一-Cookie-Session">一:Cookie-Session</h3>
+<p>​ 早期互联网以 web 为主，客户端是<br>
+浏览器<br>
+，所以 Cookie-Session 方式最那时候最常用的方式，直到现在，一些 web 网站依然用这种方式做认证；</p>
+<p><strong>认证过程大致如下：</strong></p>
+<p>A. 用户输入用户名、密码或者用短信验证码方式登录系统；</p>
+<p>B. 服务端验证后，创建一个 Session 记录用户登录信息 ，并且将 SessionID 存到 cookie，响应回浏览器；</p>
+<p>C. 下次客户端再发起请求，自动带上 cookie 信息，服务端通过 cookie 获取 Session 信息进行校验；</p>
+<p><strong>弊端</strong></p>
+<ul>
+<li>只能在 web 场景下使用，如果是 APP 中，不能使用 cookie 的情况下就不能用了；</li>
+<li>即使能在 web 场景下使用，也要考虑跨域问题，因为 cookie 不能跨域；（域名或者ip一致，端口号一致，协议要一致）</li>
+<li>cookie 存在 CSRF（跨站请求伪造）的风险；</li>
+<li>如果是分布式服务，需要考虑 Session 同步（同步）问题；</li>
+<li>session-cookie机制是有状态的方式（后端保存主题的用户信息-浪费后端服务器内存）</li>
+</ul>
+<h3 id="二-jwt令牌无状态认证">二: jwt令牌无状态认证</h3>
+<p>JSON<br>
+Web Token（JWT-<br>
+字符串<br>
+）是一个非常轻巧的规范。这个规范允许我们使用JWT在用户和服务器之间传递安全可靠的信息。</p>
+<p>**认证过程: **</p>
+<p>A. 依然是用户登录系统；</p>
+<p>B. 服务端验证，并通过指定的<br>
+算法<br>
+生成令牌返回给客户端;</p>
+<p><strong>C. 客户端（浏览器）拿到返回的 Token，存储到 local storage（关闭浏览器后，token不会消失）/session Storate（关闭浏览器后，token会消失）/Cookie中；</strong></p>
+<p>D. 下次客户端再次发起请求，将 Token 附加到 header 中；</p>
+<p>E. 服务端获取 header 中的 Token ，通过相同的算法对 Token 进行验证，如果验证结果相同，则说明这个请求是正常的，没有被篡改。这个过程可以完全不涉及到查询 Redis 或其他存储；</p>
+<p><strong>优点</strong></p>
+<p>A. 使用 json 作为数据传输，有广泛的通用型，并且体积小，便于传输；</p>
+<p>B. 不需要在服务器端保存相关信息，节省内存资源的开销；</p>
+<p>C. jwt 载荷部分可以存储业务相关的信息（非敏感的），例如用户信息、角色等；</p>
+<h2 id="JWT">JWT</h2>
+<h3 id="一-JWT简介">一.JWT简介</h3>
+<p>JSON Web Token（JWT）是为了在网络应用环境间传递声明而执行的一种基于JSON的开放标准。这个规范允许我们使用JWT在用户和服务器之间传递安全可靠的信息。该token被设计为紧凑且安全的，特别适用于前后端无状态认证的场景。</p>
+<h3 id="二-JWT组成">二.JWT组成</h3>
+<ul>
+<li><strong>头部（Header）（非敏感）</strong>
+<ul>
+<li>头部用于描述关于该JWT的最基本的信息，例如数据类型以及签名所用的算法等，本质是一个JSON格式对象；</li>
+<li>举例说明
+<ul>
+<li>{&quot;typ&quot;:&quot;JWT&quot;,&quot;alg&quot;:&quot;HS256&quot;} 解释：在头部指明了签名算法是HS256算法，整个JSON对象被BASE64编码形成JWT头部字符串信息；</li>
+<li>BASE64编码详见：<a target="_blank" rel="noopener" href="https://tool.oschina.net/encrypt%EF%BC%8C%E7%BC%96%E7%A0%81%E5%90%8E%E7%9A%84%E5%AD%97%E7%AC%A6%E4%B8%B2%EF%BC%9AeyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9" title="https://tool.oschina.net/encrypt，编码后的字符串：eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9">https://tool.oschina.net/encrypt，编码后的字符串：eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9</a></li>
+<li>值得注意的是BASE64不是加密算法，可进行正向编码和反向解码处理;</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>载荷（playload）（非敏感数据）</strong>
+<ul>
+<li>载荷就是存放有效信息的地方，该部分的信息是可以自定义的；</li>
+<li>载荷payload格式:{&quot;sub&quot;:&quot;1234567890&quot;,&quot;name&quot;:&quot;John Doe&quot;,&quot;admin&quot;:true}</li>
+<li>载荷相关的JSON对象经过BASE64编码形成JWT第二部分：eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG7CoERvZSIsImFkbWluIjp0cnVlfQ==</li>
+</ul>
+</li>
+<li><strong>签证（signature）</strong>
+<ul>
+<li>jwt的第三部分是一个签证信息，这个签证信息由三部分组成：签名算法( header (base64后的).payload (base64后的) . secret )</li>
+<li>这个部分需要base64加密后的header和base64加密后的payload使用.连接组成的字符串，然后通过header中声明的加密方式进行加盐secret秘钥组合加密，然后就构成了jwt的第三部分：TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ</li>
+</ul>
+</li>
+</ul>
+<p>最后将这三部分用●连接成一个完整的字符串,构成了最终的jwt:</p>
+<p><strong>eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9</strong>.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG7CoERvZSIsImFkbWluIjp0cnVlfQ==.<strong>TJVA95OrM7E2cBab30RMHrHDcEfxjoYZgeFONFh7HgQ</strong></p>
+<h2 id="三-JWT使用">三.JWT使用</h2>
+<h3 id="1-导入jwt依赖">1.导入jwt依赖</h3>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependencies</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>io.jsonwebtoken<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>jjwt<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">        <span class="tag">&lt;<span class="name">version</span>&gt;</span>0.9.1<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependencies</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="2-生成JWT令牌">2.生成JWT令牌</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Test</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">testGenerate</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="type">String</span> <span class="variable">compact</span> <span class="operator">=</span> Jwts.builder()</span><br><span class="line">        .setId(UUID.randomUUID().toString())<span class="comment">//设置唯一标识</span></span><br><span class="line">        .setSubject(<span class="string">&quot;JRZS&quot;</span>) <span class="comment">//设置主题</span></span><br><span class="line">        .claim(<span class="string">&quot;name&quot;</span>, <span class="string">&quot;nineclock&quot;</span>) <span class="comment">//自定义信息</span></span><br><span class="line">        .claim(<span class="string">&quot;age&quot;</span>, <span class="number">88</span>) <span class="comment">//自定义信息</span></span><br><span class="line">        .setExpiration(<span class="keyword">new</span> <span class="title class_">Date</span>()) <span class="comment">//设置过期时间</span></span><br><span class="line">        .setIssuedAt(<span class="keyword">new</span> <span class="title class_">Date</span>()) <span class="comment">//令牌签发时间</span></span><br><span class="line">        .signWith(SignatureAlgorithm.HS256, <span class="string">&quot;hhH&quot;</span>)<span class="comment">//签名算法, 秘钥</span></span><br><span class="line">        .compact();</span><br><span class="line">    System.out.println(compact);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="3-JWT令牌校验">3.JWT令牌校验</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Test</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">void</span> <span class="title function_">testVerify</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="type">String</span> <span class="variable">jwt</span> <span class="operator">=</span> <span class="string">&quot;eyJhbGciOiJIUzI1NiJ9.eyJqdGkiOiI5MzljNjU4MC0yMTQyLTRlOWEtYjcxOC0yNzlmNzRhODVmNDMiLCJzdWIiOiJOSU5FQ0xPQ0siLCJuYW1lIjoibmluZWNsb2NrIiwiYWdlIjo4OCwiaWF0IjoxNjE3MDMxMjUxfQ.J-4kjEgyn-Gkh0ZuivUCevrzDXt0K9bAyF76rn1BfUs&quot;</span>;</span><br><span class="line">    <span class="type">Claims</span> <span class="variable">claims</span> <span class="operator">=</span> Jwts.parser().setSigningKey(<span class="string">&quot;hhh&quot;</span>).parseClaimsJws(jwt).getBody();</span><br><span class="line">    System.out.println(claims);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<blockquote>
+<p><strong>当我们对令牌进行任何部分(header , payload , signature)任何部分进行篡改, 都会造成令牌解析失败 ;</strong></p>
+</blockquote>
+<h2 id="四-JWT在前端保存方案">四.JWT在前端保存方案</h2>
+<p>后端基于JWT生成的Token信息在前端有如下保存方式：</p>
+<ul>
+<li>LocalStorage(浏览器关闭后，token不会消失)</li>
+<li>SessionStorage(浏览器关闭后，token会消失)</li>
+<li>cookie</li>
+<li>页面中</li>
+<li>其它</li>
+</ul>
+<p>以LocalStorage为例：</p>
+<p><figure class="highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;script&gt;</span><br><span class="line">	<span class="comment">//保存信息</span></span><br><span class="line">    <span class="variable language_">localStorage</span>.<span class="title function_">setItem</span>(<span class="string">&quot;token&quot;</span>, <span class="string">&quot;xxx&quot;</span>);</span><br><span class="line">    <span class="comment">//获取信息</span></span><br><span class="line">    <span class="title function_">alert</span>(<span class="variable language_">localStorage</span>.<span class="title function_">getItem</span>(<span class="string">&quot;token&quot;</span>))</span><br><span class="line">    <span class="comment">//删除信息</span></span><br><span class="line">    <span class="variable language_">localStorage</span>.<span class="title function_">removeItem</span>(<span class="string">&quot;token&quot;</span>);</span><br><span class="line">&lt;/script&gt;</span><br></pre></td></tr></table></figure></p>
+<h2 id="SpringSecurity">SpringSecurity</h2>
+<h3 id="SpringSecurity简介">SpringSecurity简介</h3>
+<ul>
+<li>Spring Security是基于Spring的安全框架,提供了包含认证和授权的落地方案；</li>
+<li>Spring Security底层充分利用了Spring IOC和AOP功能，为企业应用系统提供了声明式安全访问控制解决方案；</li>
+<li>SpringSecurity可在Web请求级别和方法调用级别处理身份认证和授权，为应用系统提供声明式的安全访问控制功能；</li>
+</ul>
+<h3 id="SpringSecurity基本使用">SpringSecurity基本使用</h3>
+<h4 id="controller">controller</h4>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@RestController</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserController</span> &#123;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@GetMapping(&quot;/hello&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">hello</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;hello security&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@GetMapping(&quot;/say&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">say</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;say security&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@GetMapping(&quot;/register&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">register</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;register security&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h4 id="一-导入依赖">一.导入依赖</h4>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>org.springframework.boot<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>spring-boot-starter-security<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="二-SpringSecurity自定义认证配置">二.SpringSecurity自定义认证配置</h4>
+<p><strong>声明配置类，定义用户名密码信息</strong></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@EnableWebSecurity</span><span class="comment">//开启web安全设置生效</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SecurityConfig</span> <span class="keyword">extends</span> <span class="title class_">WebSecurityConfigurerAdapter</span> &#123;</span><br><span class="line">    <span class="comment">//使用该方法创建用户，并为用户赋予权限</span></span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     * 构建认证服务，并将对象注入spring IOC容器，用户登录时，会调用该服务进行用户合法信息认证</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">protected</span> <span class="type">UserDetailsService</span> <span class="title function_">userDetailsService</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">//从内存获取用户认证信息的服务类（了解）后期用户的信息要从表中获取</span></span><br><span class="line">        <span class="type">InMemoryUserDetailsManager</span> <span class="variable">inMemoryUserDetailsManager</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">InMemoryUserDetailsManager</span>();</span><br><span class="line">        <span class="comment">//创建用户，这里自定义用户，以后通过数据库进行用户创建</span></span><br><span class="line">        <span class="type">UserDetails</span> <span class="variable">u1</span><span class="operator">=</span> User.withUsername(<span class="string">&quot;hhh&quot;</span>)</span><br><span class="line">                .password(<span class="string">&quot;&#123;noop&#125;123456&quot;</span>)<span class="comment">//&#123;noop&#125;--&gt;表示no operation 就是直接明文比对</span></span><br><span class="line">                .authorities(<span class="string">&quot;P1&quot;</span>,<span class="string">&quot;ROLE_SELECT&quot;</span>)<span class="comment">//用户的权限信息</span></span><br><span class="line">                .build();</span><br><span class="line">        <span class="type">UserDetails</span> <span class="variable">u2</span><span class="operator">=</span>User.withUsername(<span class="string">&quot;aaa&quot;</span>)</span><br><span class="line">                .password(<span class="string">&quot;&#123;noop&#125;123456&quot;</span>)</span><br><span class="line">                .authorities(<span class="string">&quot;P2&quot;</span>,<span class="string">&quot;ROLE_ADMIN&quot;</span>)</span><br><span class="line">                .build();</span><br><span class="line">        <span class="comment">//构建用户</span></span><br><span class="line">        inMemoryUserDetailsManager.createUser(u1);</span><br><span class="line">        inMemoryUserDetailsManager.createUser(u2);</span><br><span class="line"> </span><br><span class="line">        <span class="keyword">return</span> inMemoryUserDetailsManager;</span><br><span class="line"> </span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<blockquote>
+<p>说明：</p>
+<p>1.在userDetailsService()方法中 返回了一个UserDetailsService对象给spring容器管理，当用户发生登录认证行为时，Spring Security底层会自动调用UserDetailsService类型bean提供的用户信息进行合法比对，如果比对成功则资源放行，否则就认证失败；</p>
+<p>2.当前暂时使用InMemoryUserDetailsManager实现类，后续我们也可手动实现UserDetailsService接口，做最大程度的自定义；</p>
+</blockquote>
+<p><strong>可以发现，在访问所有的资源时，必须进行认证才能访问</strong></p>
+<p><img src="/csdn-blog/media/csdn/cd89965535994f594b656123.png" alt=""></p>
+<h4 id="三-SpringSecurity自定义授权配置">三.SpringSecurity自定义授权配置</h4>
+<p>给每个路径分配权限 ,访问某一个路径时，需要访问某一个路径时，需要进行用户认证，只有这个用户拥有访问这个路径的权限时，才能访问这个路径</p>
+<p>permitAll()这个方法不用进行用户认证，可以直接访问</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Override</span></span><br><span class="line"><span class="keyword">protected</span> <span class="type">void</span> <span class="title function_">configure</span><span class="params">(HttpSecurity http)</span> <span class="keyword">throws</span> Exception &#123;</span><br><span class="line">    http.formLogin()<span class="comment">//开启默认form表单登录方式</span></span><br><span class="line">            .and()</span><br><span class="line">            .logout()<span class="comment">//登出用默认的路径登出 /logout</span></span><br><span class="line">            .permitAll()<span class="comment">//允许所有的用户访问登录或者登出的路径</span></span><br><span class="line">            .and()</span><br><span class="line">            .csrf().disable()<span class="comment">//启用CSRF,防止CSRF攻击</span></span><br><span class="line">            .authorizeRequests()<span class="comment">//授权方法，该方法后有若干子方法进行不同的授权规则处理</span></span><br><span class="line">            <span class="comment">//允许所有账户都可访问（不登录即可访问）,同时可指定多个路径</span></span><br><span class="line">            .antMatchers(<span class="string">&quot;/register&quot;</span>).permitAll()<span class="comment">//允许所有的用户访问</span></span><br><span class="line">            .antMatchers(<span class="string">&quot;/hello&quot;</span>).hasAuthority(<span class="string">&quot;P1&quot;</span>) <span class="comment">//具有P5权限才可以访问</span></span><br><span class="line">            .antMatchers(<span class="string">&quot;/say&quot;</span>).hasRole(<span class="string">&quot;SELECT&quot;</span>) <span class="comment">//具有ROLE_ADMIN 角色才可以访问,会自动加上ROLE_</span></span><br><span class="line">            .antMatchers(<span class="string">&quot;/aa&quot;</span>,<span class="string">&quot;/bb&quot;</span>).hasAnyAuthority(<span class="string">&quot;P1&quot;</span>,<span class="string">&quot;ROLE_SELECT&quot;</span>)<span class="comment">//有任意一个权限都可以访问</span></span><br><span class="line">            .antMatchers(<span class="string">&quot;/aa&quot;</span>,<span class="string">&quot;/bb&quot;</span>).hasAnyRole(<span class="string">&quot;SELECT&quot;</span>,<span class="string">&quot;ADMIN)//有任意一个权限都可以访问</span></span><br><span class="line"><span class="string">            .antMatchers(&quot;</span>/aa<span class="string">&quot;,&quot;</span>/bb<span class="string">&quot;).hasIpAddress(&quot;</span><span class="number">192.168</span>.xxx.xxx<span class="string">&quot;)//必须是192.168.地址才能访问</span></span><br><span class="line"><span class="string">            .antMatchers(&quot;</span>/aa<span class="string">&quot;,&quot;</span>/bb<span class="string">&quot;).denyAll()//任何用户都不可以访问</span></span><br><span class="line"><span class="string">            .anyRequest().authenticated(); //除了上边配置的请求资源，其它资源都必须授权才能访问</span></span><br><span class="line"><span class="string">&#125;</span></span><br></pre></td></tr></table></figure></p>
+<h4 id="四-使用注解自定义授权">四.使用注解自定义授权</h4>
+<h5 id="1-开启SpringSecurity注解支持">1.开启SpringSecurity注解支持</h5>
+<blockquote>
+<p><strong>@EnableGlobalMethodSecurity(prePostEnabled = true)</strong></p>
+</blockquote>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@EnableWebSecurity</span><span class="comment">//开启web安全设置生效</span></span><br><span class="line"><span class="comment">//开启SpringSecurity相关注解支持</span></span><br><span class="line"><span class="meta">@EnableGlobalMethodSecurity(prePostEnabled = true)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SecurityConfig</span> <span class="keyword">extends</span> <span class="title class_">WebSecurityConfigurerAdapter</span> &#123;&#125;</span><br></pre></td></tr></table></figure></p>
+<h5 id="2-添加注解">2.添加注解</h5>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@RestController</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserController</span> &#123;</span><br><span class="line">    <span class="comment">//拥有ROLE_ADMIN权限的用户才能访问此接口</span></span><br><span class="line">    <span class="meta">@PreAuthorize(&quot;hasRole(&#x27;ADMIN&#x27;)&quot;)</span></span><br><span class="line">    <span class="meta">@GetMapping(&quot;/hello&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">hello</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;hello security&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="comment">//拥有ROLE_SELECT权限的用户才能访问此接口</span></span><br><span class="line">    <span class="meta">@PreAuthorize(&quot;hasRole(&#x27;SELECT&#x27;)&quot;)</span></span><br><span class="line">    <span class="meta">@GetMapping(&quot;/say&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">say</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;say security&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line"> </span><br><span class="line">    <span class="meta">@PermitAll</span><span class="comment">//任何用户都可以访问此接口，不需要进行认证</span></span><br><span class="line">    <span class="meta">@GetMapping(&quot;/register&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">register</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;register security&quot;</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h2 id="密码-加密-方式">密码 加密 方式</h2>
+<p>以上SpringSecurity的入门程序中存在两个问题:</p>
+<ul>
+<li>用户的认证密码采用是明文处理的，不安全 ;</li>
+<li>用户名的密码直接通过程序硬编码，不够灵活 ；</li>
+</ul>
+<h3 id="一-可逆加密算法">一.可逆加密算法</h3>
+<p>加密后, 密文可以反向解密得明文原文;</p>
+<h4 id="1-对称加密">1.对称加密</h4>
+<p>指加密和解密使用相同密钥的加密算法。</p>
+<p>优点: 对称加密算法的优点是算法公开、计算量小、加密速度快、加密效率高。 <strong>缺点: 把密钥发送给对方时，可能也会把这个密钥泄露，然后就会把加密内容解密出来</strong></p>
+<p>常见的对称加密算法：DES、3DES、DESX、Blowfish、RC4、RC5、RC6和AES</p>
+<p>==说白了加密和解密都使用同一个秘钥处理；==</p>
+<h4 id="2-非对称加密">2.非对称加密</h4>
+<p>指加密和解密使用不同密钥的加密算法，也称为公私钥加密。<strong>假设两个用户要加密交换数据，双方交换公钥，使用时一方用对方的公钥加密，另一方即可用自己的私钥解密。</strong></p>
+<p>加密和解密:</p>
+<ul>
+<li>私钥加密，持有私钥或公钥才可以解密</li>
+<li>公钥加密，持有私钥才可解密</li>
+</ul>
+<p>优点: 非对称加密与对称加密相比，其安全性更好； 缺点: 非对称加密的缺点是加密和解密花费时间长、速度慢，只<strong>适合对少量数据进行加密</strong>。</p>
+<h3 id="二-不可逆加密算法">二.不可逆加密算法</h3>
+<p>一旦加密就不能反向解密得到密码原文 。通常用于密码数据加密。</p>
+<p>常见的不可逆加密算法有： MD5 、SHA、HMAC</p>
+<p><strong>1).MD5</strong></p>
+<p>​ MD5是比较常见的加密算法，广泛的应用于软件开发中的密码加密，通过MD5生成的密文，是无法解密得到明文密码的。但是现在在大数据背景下，很多的网站通过大数据可以将简单的MD5加密的密码破解。</p>
+<p><strong>因为同样的密码通过MD5加密后的结果都是一样的</strong></p>
+<p><strong>2). Bcrypt</strong></p>
+<p>​ 用户表的密码通常使用 MD5 等不可逆算法加密后存储，为防止彩虹表破解，会先使用一个特定的字符串（如域名）加密，然后再使用一个随机的 salt（盐值）加密。 特定字符串是程序代码中固定的，salt 是每个密码单独随机，一般给用户表加一个字段单独存储，比较麻烦。</p>
+<p><strong>BCrypt 算法将 salt 随机并混入最终加密后的密码，验证时也无需单独提供之前的salt（通过加密后的密码解析出salt盐值），从而无需单独处理 salt 问题。</strong></p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/142577469/" title="自定义认证过滤器和自定义授权过滤器"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">自定义认证过滤器和自定义授权过滤器</div></div><div class="info-2"><div class="info-item-1">原文 目录 通过数据库动态加载用户信息 具体实现步骤 一.创建数据库 二.编写secutity配置类 三.编写controller 四.编写服务类实现UserDetailsService接口类 五.debug springboot启动类 认证过滤器 SpringSecurity内置认证流程 自定义认证流程 第一步:自定义一个类继承AbstractAuthenticationProcessingFilter类 第二步:把自定义的认证过滤器交给spring管理，并配置认证的路径 第三步:把自定义的认证过滤器配置在默认认证过滤器之前 第四步：测试 基于JWT实现无状态认证 第一步:编写生成jwt票据工具类 第二步:在认证成功后执行的方法里生成jwt令牌并返回给前端 第三步:结果 SpringSecurity基于Jwt实现认证小结 授权过滤器 授权流程 自定义授权过滤器流程 第一步：自定义一个类继承 OncePerRequestFilter类 第二步：把这个授权过滤器交给spring管理 第三步：测试 自定义权限拒绝处理 自定义认证用户权限拒绝处理器 自定义匿名用户拒绝处理器 在配置类中...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142368621/" title="sharding-jdbc分库分表"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">sharding-jdbc分库分表</div></div><div class="info-2"><div class="info-item-1">原文 目录 分库分表 分库分表概述 分库分表的方式 一.垂直分表 1.定义 2.优势 3.垂直分表的原则 二.垂直分库 1.垂直分表存在的问题 2.垂直分库的定义 3.垂直分库的优势 4.垂直分库的缺点 三.水平分表 1.定义 2.优势 3.缺点 四.水平分库 1.定义 2.优势 分库分表总结 sharding-jdbc 一.sharding-jdbc简介 二.sharding-jdbc的重要名词介绍 三.sharding-jdbc执行原理 举例 1.首先开发者编写sql语句 2.sql解析 3.执行器优化 4.sql路由 5.改写sql 6. sql执行 7.结果归并 四.sharding-jdbc分片方式介绍 sharding-jdbc配置步骤 基于inline实现水平分表 1.准备数据库 2.导入sharding-jdbc依赖 3.在application文件中书写配置 4.插入测试 ​编辑 基于inline实现水平分库分表 1.准备数据库 2.application配置 测试 实现sharding-jdbc广播表 1.准备数据库 2.application配置 3.测试 ...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/138292594/" title="JDBC 常用的API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-29</div><div class="info-item-2">JDBC 常用的API</div></div><div class="info-2"><div class="info-item-1">原文 JDBC是通过IDEA来操作数据库 简单的例子 12345678910111213141516171819202122232425262728public class jdbcStart &#123;    @Test    public void testjdbc()throws Exception    &#123;        //1.注册驱动（确认使用哪个数据库）        Class.forName(&quot;com.mysql.cj.jdbc.Driver&quot;);        //2.连接数据库（获取到一个数据库连接对象）        String url=&quot;jdbc:mysql://127.0.0.1:3306/mysql_day2&quot;;        Connection connection = DriverManager.getConnection(url, &quot;root&quot;, &quot;123456&quot;);        //3.编写sql语句        String sql=&quo...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142438464/" title="项目集成sharding-jdbc"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-22</div><div class="info-item-2">项目集成sharding-jdbc</div></div><div class="info-2"><div class="info-item-1">原文 目录 项目集成sharding-jdbc 1.业务分析 2.数据库构建 3.分库分表策略 项目配置默认数据源 一：导入sharding-jdbc依赖 二：在application文件中编写配置 三：注释掉主配置文件中配置的数据源 注意：这里添加了spring.main.allow-bean-definition-overriding: true 四：测试 项目配置广播表（公共表） 一:application配置 二：测试 项目使用standard标准模式配置分库算法 一.分库算法类 二.application中配置逻辑表对应的数据节点和分库算法 项目使用stardard标准模式配置分表算法 一.分表算法类 二.application配置 分库分表注意事项  项目集成sharding-jdbc 1.业务分析 我1们分析一下 股票数据 的预期增长情况：    表名 时间周期 累计数量 分库分表策略      股票流水表-stock_rt_info 月 1(钟)x60（时）x4（天）x21(月)x1500（重点股票）约等于：750W+ 按年分库，按月分表    股票主营业务表-s...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136100100/" title="Linux中FIFO管道"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-12</div><div class="info-item-2">Linux中FIFO管道</div></div><div class="info-2"><div class="info-item-1">原文 介绍： FIFO被称为命名管道，pipe只能用于有血缘关系的进程间通信，但通过FIFO，不相关的进程也可以进程间通信。 FIFO是linux基础文件类型的一种（文件类型为p），FIFO文件在磁盘上没有数据块，文件大小为0，仅仅表示内核中一条通道。进程可以打开这个文件进行read/write 创建FIFO管道：  方式一：使用命令mkfifo  如：mkfifo 管道名 方式二：使用函数 int mkfifo(const char*pathname,mode_t mode);  注意：FIFO严格遵循先进先出**，对FIFO的读总是从开始处返回数据，对他们写则是把数据添加到末尾**。他们不支持lseek()，等文件定位操作 操作：  这是fifo_write.c文件，创建myfifo管道文件,并写入数据。 access函数可以判断文件是否存在，返回值为零则存在。 注意：这个sleep(10)是让这个写进程不结束，如果写进程比读进程提前结束，读进程会读不到内容，一直阻塞。  这是fifo_write.c文件，执行读进程。 </div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145936413/" title="物流信息的二级缓存"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-28</div><div class="info-item-2">物流信息的二级缓存</div></div><div class="info-2"><div class="info-item-1">原文 目录 物流信息的存储 场景引入 实现存储物流信息和查询物流信息的功能 获取物流信息 ​编辑 多级缓存 什么是多级缓存 ​编辑 Caffeine 使用 驱逐策略 使用caffeine作为物流信息的一级缓存 SpringCache Redis配置 使用 缓存更新问题 redis二级缓存更新 caffeine一级缓存更新问题 测试： 分布式场景下的问题 问题解决 使用 Redis的缓存问题 缓存击穿 说明 解决方案 实现 缓存雪崩 说明 解决方案 实现 缓存穿透 说明 6.3.2、解决方案 6.3.3、布隆过滤器 6.3.4、实现  物流信息的存储 场景引入 在项目开发中，我们需要经常存储物流信息等数据，物流信息有状态、时间、具体信息、快递员姓名、快递员联系方式等信息。 物流信息的特点：  数据量大 查询频率高（签收后查询频率低）  对于数据量大这一个方面，我们可以选择关系型数据库和非 关系型数据库 如果我们要选择mysql这样的关系型数据库，存储这个一个运单的物流信息时，每到一次新的机构节点，我们都需要往表中存入一个新的数据，数据量就十分的庞大。这也是关系性数据库的一个缺点，不...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141871419/" title="项目技巧三"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-05</div><div class="info-item-2">项目技巧三</div></div><div class="info-2"><div class="info-item-1">原文 目录 我们现在要实现一个接口功能 1.我们先书写sql语句 2.编写接口 3.书写业务逻辑 4.书写mapper 结果： 缺点：没有根据涨跌幅区间的大小来排序 1.yml文件 2.在value object包下映射这个yml文件 3.开启这个配置类进行映射，并把它交给spring管理 4.修改后的业务逻辑 5.新的结果 6.第二种业务逻辑，使用lambda表达式 实现第二个接口：获取一段时间内，特定的股票每天的最大交易点的信息数据 1.返回的数据格式 2.domain类 3.sql语句分析 4.接口编写 5.业务逻辑 7.mapperXml文件 结果 把复杂的sql语句分步 1.mapper 2.mapperXml文件 3.业务逻辑  我们现在要实现一个接口功能 查询当前时间下股票的涨跌幅度区间统计功能  如果当前日期不在有效时间内，则以最近的一个股票交易时间作为查询点 股票涨跌幅区间定义: &quot;&lt;-7%&quot; 、 &quot;-7~-5%&quot;、 &quot;-5~-3%&quot; 、 &quot;-3~0%&quot; 、&quot;0~3%...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142663029/" title="SpringCache"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-30</div><div class="info-item-2">SpringCache</div></div><div class="info-2"><div class="info-item-1">原文 目录 SpringCache缓存 一.为什么使用缓存 二.SpringCache概述 三.如何导入SpringCache框架 第一步.导入依赖 第二步.在application编写配置信息 四.SpringCache注解的使用 第一个 @Cacheable ​编辑 使用： 测试： 第二个 @CacheEvict ​编辑 使用 第三个 @CachePut注解 第四个 @Caching注释 五.注解小结 缓存层 项目集成SpringCache 一.导入依赖 二.编写配置文件 三.编写配置类 四.编写缓存层 五.使用  SpringCache缓存 一.为什么使用缓存 ​ 前台请求，后台先从缓存中取数据，取到直接返回结果，取不到时从数据库中取，数据库取到更新缓存，并返回结果，数据库也没取到，那直接返回空结果： 耗时比较大的往往有两个地方： 1、查数据库； 2、调用其它服务的 API （因为其它服务最终也要去做查数据库等耗时操作）； 重复查询也有两种： 1、我们在应用程序中代码写得不好，写的for循环，可能每次循环都用重复的参数去查询了。 2、大量的相同或相似请求造成的。比如资讯网站...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%AE%A4%E8%AF%81%E6%8E%88%E6%9D%83%E6%A6%82%E5%BF%B5"><span class="toc-text">认证授权概念</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-1-%E4%BB%80%E4%B9%88%E6%98%AF%E8%AE%A4%E8%AF%81"><span class="toc-text">1.1 什么是认证</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#1-2-%E4%BB%80%E4%B9%88%E6%98%AF%E6%8E%88%E6%9D%83"><span class="toc-text">1.2 什么是授权</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9D%83%E9%99%90%E6%95%B0%E6%8D%AE%E7%B1%BB%E5%9E%8B"><span class="toc-text">权限数据类型</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E7%9A%84%E8%AE%A4%E8%AF%81%E6%96%B9%E5%BC%8F"><span class="toc-text">常见的认证方式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80-Cookie-Session"><span class="toc-text">一:Cookie-Session</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C-jwt%E4%BB%A4%E7%89%8C%E6%97%A0%E7%8A%B6%E6%80%81%E8%AE%A4%E8%AF%81"><span class="toc-text">二: jwt令牌无状态认证</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#JWT"><span class="toc-text">JWT</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80-JWT%E7%AE%80%E4%BB%8B"><span class="toc-text">一.JWT简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C-JWT%E7%BB%84%E6%88%90"><span class="toc-text">二.JWT组成</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89-JWT%E4%BD%BF%E7%94%A8"><span class="toc-text">三.JWT使用</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%AF%BC%E5%85%A5jwt%E4%BE%9D%E8%B5%96"><span class="toc-text">1.导入jwt依赖</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%94%9F%E6%88%90JWT%E4%BB%A4%E7%89%8C"><span class="toc-text">2.生成JWT令牌</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-JWT%E4%BB%A4%E7%89%8C%E6%A0%A1%E9%AA%8C"><span class="toc-text">3.JWT令牌校验</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B-JWT%E5%9C%A8%E5%89%8D%E7%AB%AF%E4%BF%9D%E5%AD%98%E6%96%B9%E6%A1%88"><span class="toc-text">四.JWT在前端保存方案</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#SpringSecurity"><span class="toc-text">SpringSecurity</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringSecurity%E7%AE%80%E4%BB%8B"><span class="toc-text">SpringSecurity简介</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#SpringSecurity%E5%9F%BA%E6%9C%AC%E4%BD%BF%E7%94%A8"><span class="toc-text">SpringSecurity基本使用</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#controller"><span class="toc-text">controller</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%80-%E5%AF%BC%E5%85%A5%E4%BE%9D%E8%B5%96"><span class="toc-text">一.导入依赖</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%BA%8C-SpringSecurity%E8%87%AA%E5%AE%9A%E4%B9%89%E8%AE%A4%E8%AF%81%E9%85%8D%E7%BD%AE"><span class="toc-text">二.SpringSecurity自定义认证配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%89-SpringSecurity%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%88%E6%9D%83%E9%85%8D%E7%BD%AE"><span class="toc-text">三.SpringSecurity自定义授权配置</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9B%9B-%E4%BD%BF%E7%94%A8%E6%B3%A8%E8%A7%A3%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8E%88%E6%9D%83"><span class="toc-text">四.使用注解自定义授权</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#1-%E5%BC%80%E5%90%AFSpringSecurity%E6%B3%A8%E8%A7%A3%E6%94%AF%E6%8C%81"><span class="toc-text">1.开启SpringSecurity注解支持</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-%E6%B7%BB%E5%8A%A0%E6%B3%A8%E8%A7%A3"><span class="toc-text">2.添加注解</span></a></li></ol></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AF%86%E7%A0%81-%E5%8A%A0%E5%AF%86-%E6%96%B9%E5%BC%8F"><span class="toc-text">密码 加密 方式</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80-%E5%8F%AF%E9%80%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95"><span class="toc-text">一.可逆加密算法</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86"><span class="toc-text">1.对称加密</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86"><span class="toc-text">2.非对称加密</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BA%8C-%E4%B8%8D%E5%8F%AF%E9%80%86%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95"><span class="toc-text">二.不可逆加密算法</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

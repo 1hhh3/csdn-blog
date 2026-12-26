@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>线程池 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 123456789101112131415161718192021222324252627282930313233343536&#x2F;&#x2F;把编码信息分组进行查询，不然请求url过长，会出现错误       &#x2F;&#x2F;使用google的guava包       Lists.partition(allCodes,15).forEach(codes-&gt;&#123;&#x2F;&#x2F;15个股票编码为一组">
+<meta property="og:type" content="article">
+<meta property="og:title" content="线程池">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/142216030/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 123456789101112131415161718192021222324252627282930313233343536&#x2F;&#x2F;把编码信息分组进行查询，不然请求url过长，会出现错误       &#x2F;&#x2F;使用google的guava包       Lists.partition(allCodes,15).forEach(codes-&gt;&#123;&#x2F;&#x2F;15个股票编码为一组">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2024-09-14T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.888Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "线程池",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/142216030/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2024-09-14T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.888Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/142216030/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '线程池',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">线程池</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">线程池</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-09-14T04:00:00.000Z" title="发表于 2024-09-14 12:00:00">2024-09-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.888Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030">原文</a></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//把编码信息分组进行查询，不然请求url过长，会出现错误</span></span><br><span class="line">       <span class="comment">//使用google的guava包</span></span><br><span class="line">       Lists.partition(allCodes,<span class="number">15</span>).forEach(codes-&gt;&#123;<span class="comment">//15个股票编码为一组</span></span><br><span class="line">           <span class="comment">//<span class="doctag">TODO:</span>使用RestTemplate发送请求，获取个股的JS格式信息</span></span><br><span class="line">           <span class="comment">//设置url</span></span><br><span class="line">           <span class="type">String</span> <span class="variable">url</span><span class="operator">=</span>stockInfoConfig.getMarketUrl()+String.join(<span class="string">&quot;,&quot;</span>,codes);</span><br><span class="line">          <span class="comment">/* //设置请求头</span></span><br><span class="line"><span class="comment">           HttpHeaders headers = new HttpHeaders();</span></span><br><span class="line"><span class="comment">           //必须填写，否则数据采集不到</span></span><br><span class="line"><span class="comment">           headers.add(&quot;Referer&quot;,&quot;https://finance.sina.com.cn/stock/&quot;);</span></span><br><span class="line"><span class="comment">           headers.add(&quot;User-Agent&quot;,&quot;Mozilla/5.0 (Windows NT 10.0; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.121 Safari/537.36&quot;);</span></span><br><span class="line"><span class="comment">           //组装请求对象</span></span><br><span class="line"><span class="comment">           HttpEntity&lt;Object&gt; httpEntity = new HttpEntity&lt;&gt;(headers);*/</span></span><br><span class="line"></span><br><span class="line">           <span class="comment">//使用restTemplate发送请求数据</span></span><br><span class="line">           <span class="type">ResponseEntity</span>&lt;String&gt; <span class="variable">responseEntity</span> <span class="operator">=</span> restTemplate.exchange(url, HttpMethod.GET, httpEntity, String.class);</span><br><span class="line">           <span class="comment">//获取响应码</span></span><br><span class="line">           <span class="type">int</span> <span class="variable">statusCode</span><span class="operator">=</span> responseEntity.getStatusCodeValue();</span><br><span class="line">           <span class="keyword">if</span>(statusCode!=<span class="number">200</span>)&#123;</span><br><span class="line">               log.error(<span class="string">&quot;时间:&#123;&#125;，采集数据出错，响应码状态为：&#123;&#125;&quot;</span>, DateTime.now().toString(DateTimeFormat.forPattern(<span class="string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>)),statusCode);</span><br><span class="line">               <span class="keyword">return</span>;</span><br><span class="line">           &#125;</span><br><span class="line">           <span class="comment">//获取js响应数据</span></span><br><span class="line">           <span class="type">String</span> <span class="variable">resData</span> <span class="operator">=</span> responseEntity.getBody();<span class="comment">//<span class="doctag">TODO:</span>会查询出15行个股JS数据</span></span><br><span class="line">           log.info(<span class="string">&quot;时间:&#123;&#125;,采集数据成功，数据为:&#123;&#125;&quot;</span>,DateTime.now().toString(DateTimeFormat.forPattern(<span class="string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>)),resData);</span><br><span class="line">           <span class="comment">//TODO：使用工具类把JS数据封装成个股entity对象</span></span><br><span class="line">           <span class="type">List</span>&lt;StockRtInfo&gt; <span class="variable">list</span> <span class="operator">=</span> myParserStockInfoUtil.parseStockMarketInfo(resData, ParseStockType.ASHARE);</span><br><span class="line"></span><br><span class="line">           <span class="comment">//<span class="doctag">TODO:</span>批量把15个 个股entity对象入库</span></span><br><span class="line">           <span class="type">int</span> <span class="variable">count</span><span class="operator">=</span>stockRtInfoMapper.insertBatch(list);</span><br><span class="line">           <span class="keyword">if</span>(count&gt;<span class="number">0</span>)&#123;</span><br><span class="line">               log.info(<span class="string">&quot;插入成功&quot;</span>);</span><br><span class="line">           &#125;<span class="keyword">else</span> &#123;</span><br><span class="line">               log.error(<span class="string">&quot;插入失败&quot;</span>);</span><br><span class="line">           &#125;</span><br><span class="line">       &#125;);</span><br></pre></td></tr></table></figure></p>
+<p>分组对个股股票进行查询插入时，是串行执行的，是一组一组依次执行，如果个股的数量太多，数据IO时间成本较高，则会导致运行超时，所以我们可引入多线程并发插入数据来提高操作效率，但是也会有随之而来的问题：</p>
+<ul>
+<li>当前项目是单体架构，股票数据采集线程和主业务线程共享(线程资源竞争问题)，如果股票数据采集线程长时间占用CPU，会造成主业务线程无法正常提供有效服务（线程挤压问题），这时我们可以通过线程池与主业务进行隔离；</li>
+<li>线程频繁的创建和销毁会带来非常大的性能开销，我们尽量提高线程的复用性</li>
+</ul>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t0">所以我们还要引入线程池</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t1">第一步：在yml文件中配置线程池的基本参数</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t2">第二步：在 value object(vo)包下创建一个信息类，来映射这个yml文件的属性</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t3">第三步：书写线程池的配置类，并开启信息类</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t4">第四步：在分组的操作中使用线程池</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t5">线程池的工作流程</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t6">线程池的拒绝策略</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t7">怎么触发线程池的拒绝策略</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t8">拒绝策略的类型</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t9">自定义拒绝策略</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t10">并发情况</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t11">1.并发任务数小于等于核心线程数情况</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t12">2.并发任务数大于核心线程数 ，且小于等于（核心线程数+任务队列长度）</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t13">3.阻塞队列已满，且线程池中的线程数为未达到最大线程数：</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t14">4.并发任务数量超过（最大线程数+任务队列长度）的情况；</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142216030#t15">如何为线程池设置合适的核心线程数量</a></p>
+<hr>
+<h2 id="所以我们还要引入线程池">所以我们还要引入线程池</h2>
+<h3 id="第一步：在yml文件中配置线程池的基本参数">第一步：在yml文件中配置线程池的基本参数</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">  # 定时任务线程池基础参数</span><br><span class="line">task:</span><br><span class="line">  pool:</span><br><span class="line">    corePoolSize: <span class="number">5</span> # 核心线程数</span><br><span class="line">    maxPoolSize: <span class="number">20</span> # 设置最大线程数</span><br><span class="line">    keepAliveSeconds: <span class="number">300</span> # 设置线程活跃时间，单位秒</span><br><span class="line">    queueCapacity: <span class="number">100</span> # 设置队列容量</span><br></pre></td></tr></table></figure></p>
+<h3 id="第二步：在-value-object-vo-包下创建一个信息-类-，来映射这个yml文件的属性">第二步：在 value object(vo)包下创建一个信息 类 ，来映射这个yml文件的属性</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"> </span><br><span class="line"><span class="meta">@ConfigurationProperties(prefix = &quot;task.pool&quot;)</span></span><br><span class="line"><span class="meta">@Data</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">TaskThreadPoolInfo</span> &#123;</span><br><span class="line">    <span class="comment">/**</span></span><br><span class="line"><span class="comment">     *  核心线程数（获取硬件）：线程池创建时候初始化的线程数</span></span><br><span class="line"><span class="comment">     */</span></span><br><span class="line">    <span class="keyword">private</span> Integer corePoolSize;</span><br><span class="line">    <span class="keyword">private</span> Integer maxPoolSize;</span><br><span class="line">    <span class="keyword">private</span> Integer keepAliveSeconds;</span><br><span class="line">    <span class="keyword">private</span> Integer queueCapacity;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="第三步：书写线程池的配置类，并开启信息类">第三步：书写线程池的配置类，并开启信息类</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@EnableConfigurationProperties(TaskThreadPoolInfo.class)</span></span><br><span class="line"><span class="comment">//开启后才让TaskThreadPoolInfo类成为bean，并自动映射yml文件的值</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">TaskExecutePoolConfig</span> &#123;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> TaskThreadPoolInfo taskThreadPoolInfo;</span><br><span class="line">    <span class="meta">@Bean(name=&quot;threadPoolTaskExecutor&quot;,destroyMethod = &quot;shutdown&quot;)</span><span class="comment">//使用父类的销毁方法</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">ThreadPoolTaskExecutor</span> <span class="title function_">threadPoolTaskExecutor</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="type">ThreadPoolTaskExecutor</span> <span class="variable">threadPoolTaskExecutor</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">ThreadPoolTaskExecutor</span>();</span><br><span class="line">        <span class="comment">//设置核心线程池数量</span></span><br><span class="line">        threadPoolTaskExecutor.setCorePoolSize(taskThreadPoolInfo.getCorePoolSize());</span><br><span class="line">        <span class="comment">//设置最大线程数</span></span><br><span class="line">        threadPoolTaskExecutor.setMaxPoolSize(taskThreadPoolInfo.getMaxPoolSize());</span><br><span class="line">        <span class="comment">//设置空闲线程的最大存活时间</span></span><br><span class="line">        threadPoolTaskExecutor.setKeepAliveSeconds(taskThreadPoolInfo.getKeepAliveSeconds());</span><br><span class="line">        <span class="comment">//设置任务队列长度</span></span><br><span class="line">        threadPoolTaskExecutor.setQueueCapacity(taskThreadPoolInfo.getQueueCapacity());</span><br><span class="line">        <span class="comment">//将参数初始化</span></span><br><span class="line">        threadPoolTaskExecutor.initialize();</span><br><span class="line">        <span class="keyword">return</span> threadPoolTaskExecutor;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<h3 id="第四步：在分组的操作中使用线程池">第四步：在分组的操作中使用线程池</h3>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">Lists.partition(allCodes,<span class="number">15</span>).forEach(codes-&gt;&#123; <span class="comment">//<span class="doctag">TODO:</span>15个个股股票编码为一组</span></span><br><span class="line">    threadPoolTaskExecutor.execute(()-&gt;&#123;<span class="comment">//<span class="doctag">TODO:</span>使用线程池，每一组都开一个子线程开执行</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">url</span><span class="operator">=</span>stockInfoConfig.getMarketUrl()+String.join(<span class="string">&quot;,&quot;</span>,codes);</span><br><span class="line">        <span class="comment">//发送请求</span></span><br><span class="line">        <span class="type">ResponseEntity</span>&lt;String&gt; <span class="variable">responseEntity</span> <span class="operator">=</span> restTemplate.exchange(url, HttpMethod.GET, httpEntity, String.class);</span><br><span class="line">        <span class="comment">//获取响应码</span></span><br><span class="line">        <span class="type">int</span> <span class="variable">statusCodeValue</span> <span class="operator">=</span> responseEntity.getStatusCodeValue();</span><br><span class="line">        <span class="keyword">if</span>(statusCodeValue!=<span class="number">200</span>)&#123;</span><br><span class="line">            log.error(<span class="string">&quot;当前时间为:&#123;&#125;,采集数据失败&quot;</span>,DateTime.now().toString(DateTimeFormat.forPattern(<span class="string">&quot;yyyy-MM-dd HH:mm:ss&quot;</span>)));</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="comment">//获取JS数据</span></span><br><span class="line">        <span class="type">String</span> <span class="variable">resData</span> <span class="operator">=</span> responseEntity.getBody();</span><br><span class="line">        <span class="comment">//解析js数据封装成个股类对象集合(15个)</span></span><br><span class="line">        <span class="type">List</span>&lt;StockRtInfo&gt; <span class="variable">list</span> <span class="operator">=</span> myParserStockInfoUtil.parseStockMarketInfo(resData, ParseStockType.ASHARE);</span><br><span class="line">        <span class="comment">//批量插入</span></span><br><span class="line">        <span class="type">int</span> <span class="variable">count</span> <span class="operator">=</span> stockRtInfoMapper.insertBatch(list);</span><br><span class="line">        <span class="keyword">if</span>(count&gt;<span class="number">0</span>)&#123;</span><br><span class="line">            log.info(<span class="string">&quot;插入成功&quot;</span>);</span><br><span class="line">        &#125;<span class="keyword">else</span>&#123;</span><br><span class="line">            log.error(<span class="string">&quot;插入失败&quot;</span>);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;);</span><br><span class="line">&#125;);</span><br></pre></td></tr></table></figure></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Autowired</span></span><br><span class="line"> <span class="keyword">private</span> ThreadPoolTaskExecutor threadPoolTaskExecutor;</span><br><span class="line"> </span><br><span class="line">     Lists.partition(list,<span class="number">20</span>).forEach(l-&gt;&#123;</span><br><span class="line">         threadPoolTaskExecutor.execute(()-&gt;&#123;<span class="comment">//每个分片的数据开启一个线程异步执行任务</span></span><br><span class="line">             <span class="comment">//批量插入数据</span></span><br><span class="line">             <span class="type">int</span> <span class="variable">count</span><span class="operator">=</span>stockBlockRtInfoMapper.insertBatch(l);</span><br><span class="line">             <span class="keyword">if</span>(count&gt;<span class="number">0</span>)&#123;</span><br><span class="line">                 log.info(<span class="string">&quot;插入成功，数量为:&#123;&#125;&quot;</span>,count);</span><br><span class="line">             &#125;<span class="keyword">else</span> &#123;</span><br><span class="line">                 log.error(<span class="string">&quot;当前时间:&#123;&#125;,插入失败&quot;</span>,DateTime.now().toString(DateTimeFormat.forPattern(<span class="string">&quot;yyyy-HH-mm HH:mm:ss&quot;</span>)));</span><br><span class="line">             &#125;</span><br><span class="line">         &#125;);</span><br><span class="line">     &#125;);</span><br><span class="line">     log.info(<span class="string">&quot;需要的时间为:&#123;&#125;ms&quot;</span>,System.currentTimeMillis()-start);</span><br></pre></td></tr></table></figure></p>
+<h2 id="线程池的工作流程">线程池的工作流程</h2>
+<p>说明：</p>
+<ul>
+<li>当一个任务通过submit或者execute方法提交到线程池的时候，如果当前池中线程数（包括闲置线程）小于coolPoolSize，则创建一个新的线程执行该任务;</li>
+<li>如果当前线程池中线程数已经达到coolPoolSize，则将任务放入等待队列;</li>
+<li>如果任务队列已满，则任务无法入队列，此时如果当前线程池中线程数小于maxPoolSize，则创建一个临时线程（非核心线程）执行该任务;</li>
+<li>如果当前池中线程数已经等于maxPoolSize，此时无法执行该任务，对于新的任务会根据拒绝执行策略处理；</li>
+</ul>
+<blockquote>
+<p>注意：</p>
+<p>当池中线程数大于coolPoolSize，超过keepAliveTime时间的闲置线程会被回收掉。回收的是非核心线程，核心线程一般是不会回收的。如果设置allowCoreThreadTimeOut(true)，则核心线程在闲置keepAliveTime时间后也会被回收。</p>
+</blockquote>
+<h2 id="线程池的拒绝策略">线程池的拒绝策略</h2>
+<h3 id="怎么触发线程池的拒绝策略">怎么触发线程池的拒绝策略</h3>
+<ul>
+<li>当线程池调用 shutdown() 等方法关闭线程池后，如果再向线程池内提交任务，就会遭到拒绝；</li>
+<li><strong>当线程达到最大线程数，且无空闲线程，同时任务队列已经满；</strong></li>
+</ul>
+<h3 id="拒绝策略的类型">拒绝策略的类型</h3>
+<ul>
+<li>
+<p>AbortPolicy（抛出异常中断程序执行）</p>
+<p>这种拒绝策略在拒绝任务时，会直接抛出一个类型为 RejectedExecutionException 的 RuntimeException，让你感知到任务被拒绝了，于是你便可以根据业务逻辑选择重试或者放弃提交等策略（默认）。 说白了不仅不处理当前任务，并且还抛出异常，中断当前任务的执行；</p>
+</li>
+<li>
+<p>DiscardPolicy（任务丢弃不抛出异常）</p>
+<p>当有新任务被提交后直接被丢弃掉，也不会给你任何的通知，相对而言存在一定的风险，因为我们提交的时候根本不知道这个任务会被丢弃，可能造成数据丢失。</p>
+</li>
+<li>
+<p>DiscardOldestPolicy（丢弃存活时长最长的任务）</p>
+<p>丢弃任务队列中的头结点，通常是存活时间最长的任务，它也存在一定的数据丢失风险。</p>
+</li>
+<li>
+<p>CallerRunsPolicy（多出来的任务让主线程去执行）</p>
+<p>第四种拒绝策略是 ，相对而言它就比较完善了，当有新任务提交后，如果线程池没被关闭且没有能力执行，则把这个任务交于提交任务的线程执行，也就是谁提交任务，谁就负责执行任务。 任务线程满了后，改策略可将执行的人为交换给主线程执行，这个过程相当于一个正反馈，此时如果主线程能处理，则处理，如果也不能处理，也就以为这当前服务不能接收新的任务了； 主线程处理任务期间，可以为线程池腾出时间，如果此时有新的空闲线程，那么继续协助主线程处理任务；</p>
+</li>
+</ul>
+<h3 id="自定义拒绝策略">自定义拒绝策略</h3>
+<p><strong>​ 通过实现RejectedExecutionHandler接口来自定义任务拒绝策略；</strong></p>
+<h2 id="并发情况">并发情况</h2>
+<h3 id="1-并发任务数小于等于核心线程数情况">1.并发任务数小于等于核心线程数情况</h3>
+<ul>
+<li>线程池对象初始化时采用延迟加载的方式构建核心线程对象，因为线程对象构建有资源开销；</li>
+<li>当线程池内的线程数未达到核心线程数时，此时哪怕线程是空闲的，不会复用线程，而是最大努力构建新的线程，直到达到核心线程数为止；</li>
+</ul>
+<h3 id="2-并发任务数大于核心线程数-，且小于等于（核心线程数-任务队列长度）">2.并发任务数大于核心线程数 ，且小于等于（核心线程数+任务队列长度）</h3>
+<p>结论：当核心线程数使用完后，多余的任务优先压入任务队列；</p>
+<ul>
+<li>当核心线程数被占用，且有新的任务时，优先将新的任务压入队列；</li>
+<li>当核心线程数已满，且阻塞队列如果未填满，会持续填入；</li>
+<li>当核心线程存在空闲时，会主动去阻塞队列下领取新的任务处理；</li>
+</ul>
+<h3 id="3-阻塞队列已满，且线程池中的线程数为未达到最大线程数：">3.阻塞队列已满，且线程池中的线程数为未达到最大线程数：</h3>
+<p>结论：</p>
+<ul>
+<li>当核心线程数已被使用，且任务队列已满，优先开启临时线程处理任务；</li>
+<li>线程执行流程：1.先扩容5个核心线程处理任务 2.将多余的10个任务压入队列 3.剩下的构建临时线程处理任务（最大线程数=临时线程数+核心线程数）</li>
+<li>临时线程如果空闲，且达到keepAliveSenconds指定的最大存活时间，则会被淘汰，直到达到核心线程数为止；</li>
+</ul>
+<h3 id="4-并发任务数量超过（最大线程数-任务队列长度）的情况；">4.并发任务数量超过（最大线程数+任务队列长度）的情况；</h3>
+<p>默认采用AbortPolicy策略，直接中断程序执行</p>
+<p>结论：</p>
+<ul>
+<li>什么时候触发任务的拒绝策略？
+<ul>
+<li>1.任务队列已满，且没有空闲的线程（线程已经达到最大线程数），则会触发拒绝策略；</li>
+<li>2.线程池对象sutdown关闭拒绝服务时，也会触发拒绝策略；</li>
+<li>3.拒绝策略：
+<ul>
+<li>jdk给我们提供了4种；
+<ul>
+<li>AbortPolicy 抛出异常，终止程序允许</li>
+<li>DiscardPolicy 丢弃新的任务，不抛出异常</li>
+<li>DiscardOldestPolicy 丢弃旧的任务，不抛出异常</li>
+<li>CallsRunerPolicy 委托主线程执行任务 不抛出异常</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="如何为线程池设置合适的核心线程数量">如何为线程池设置合适的核心线程数量</h2>
+<p>目前根据一些开源框架，设置多少个核心线程数量通常是根据应用的类型**：I/O 密集型、CPU 密集型。**</p>
+<ul>
+<li>
+<p>I/O密集型</p>
+<ul>
+<li>I/O密集型的场景在开发中比较常见，比如像 MySQL数据库读写、文件的读写、网络通信等任务，这类任务不会 特别消耗CPU资源，但是IO操作比较耗时，会占用比较多时间;</li>
+<li>IO密集型<strong>核心线程数通常设置为 2n+1</strong>，其中 n 为 CPU 核数;</li>
+<li>说白了，对于i/o密集型的场景，不太占用cpu资源，所以并发的任务数大于cpu的核数，这样的话能更加充分的利用CPU资源；</li>
+</ul>
+</li>
+<li>
+<p>CPU密集型</p>
+<ul>
+<li>CPU密集型的场景，比如像加解密，压缩、计算等一系列需要大量耗费 CPU 资源的任务，这些场景大部分都是纯 CPU计算;</li>
+<li>CPU密集型**核心线程数通常设置为n+1,**这样也可避免多线程环境下CPU资源挣钱带来上下文频繁切换的开销；</li>
+</ul>
+</li>
+</ul>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/142438464/" title="项目集成sharding-jdbc"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">项目集成sharding-jdbc</div></div><div class="info-2"><div class="info-item-1">原文 目录 项目集成sharding-jdbc 1.业务分析 2.数据库构建 3.分库分表策略 项目配置默认数据源 一：导入sharding-jdbc依赖 二：在application文件中编写配置 三：注释掉主配置文件中配置的数据源 注意：这里添加了spring.main.allow-bean-definition-overriding: true 四：测试 项目配置广播表（公共表） 一:application配置 二：测试 项目使用standard标准模式配置分库算法 一.分库算法类 二.application中配置逻辑表对应的数据节点和分库算法 项目使用stardard标准模式配置分表算法 一.分表算法类 二.application配置 分库分表注意事项  项目集成sharding-jdbc 1.业务分析 我1们分析一下 股票数据 的预期增长情况：    表名 时间周期 累计数量 分库分表策略      股票流水表-stock_rt_info 月 1(钟)x60（时）x4（天）x21(月)x1500（重点股票）约等于：750W+ 按年分库，按月分表    股票主营业务表-s...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142184105/" title="xxl-job"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">xxl-job</div></div><div class="info-2"><div class="info-item-1">原文 目录 XXL-JOB XXL-JOB概述 配置xxl-job-admin(xxl-job管理系统) 1. 使用数据库初始化脚本生成xxl-job所需要的数据库表 2.基于docker布置xxl-job-admin 3.基于windows主机访问xxl-job-admin服务 配置xxl-job任务 1.springboot导入xxl-job依赖 2.配置application连接xxl-job-admin(通过心跳端口让xxl-job-admin来管理不同的xxl-job) 3.通过XxlJobConfig配置类加载配置信息，实现xxljob相关资源的初始化工作 4.配置任务（通过@xxlJob注解） 5.启动springboot项目（xxl-job执行器启动） 在xxl-job-admin管理xxl-job(执行器) 1.在手动xxl-job-admin手动添加执行器 2.在xxl-job-admin手动添加任务执行器 3.启动任务执行器 cron表达式 cron表达式时间取值范围： cron表达式语法 cron表达式阅读练习 使用xxl-job来定时采集股票数据 1.定...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/138474280/" title="Mybatis进阶3--注解开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-06</div><div class="info-item-2">Mybatis进阶3--注解开发</div></div><div class="info-2"><div class="info-item-1">原文 先看： Mybatis进阶1-CSDN博客 Mybatis进阶2-CSDN博客 mybatis注解开发 前置：不需要xxxMapper..xml文件（映射文件） 在核心配置文件中：&lt;mappers&gt;标签只能使用：&lt;package name=&quot;扫描的包&quot;/&gt;; @Insert注解 @Insert(&quot;插入的sql语句&quot;) BrandMapper接口： 1234567/**    *    * @param brand 品牌类型    * @return 返回受改变的行数    */   @Insert(&quot;insert into brand(name, people, status) VALUE (#&#123;name&#125;,#&#123;people&#125;,#&#123;status&#125;)&quot;)   public int addBrand(Brand brand); 测试： 12345678910111213141516171819@Test   public void te...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/139073126/" title="Web工程和Servlet"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-21</div><div class="info-item-2">Web工程和Servlet</div></div><div class="info-2"><div class="info-item-1">原文 使用idea创建web项目 第一种方式：使用原型创建web项目， Archetype的选择如下图：  创建完成：  第二种方式：不使用原型创建web工程  点击new,选择 tomcat 的bin的上一级目录  创建完毕 使用：   再webapp目录下创建静态资源（html文件） 这是demo2.html的代码  12345678910&lt;!DOCTYPE html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;head&gt;    &lt;meta charset=&quot;UTF-8&quot;&gt;    &lt;title&gt;Title&lt;/title&gt;&lt;/head&gt;&lt;body&gt;    &lt;h1&gt;哈哈&lt;/h1&gt;&lt;/body&gt;&lt;/html&gt;  设置：   选择edit configurations  把Application context的内容修改成&quot;/&quot;  运行   运行成功     为什么开始的页面是Hello Wo...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136105930/" title="Linux中的信号简单介绍"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-13</div><div class="info-item-2">Linux中的信号简单介绍</div></div><div class="info-2"><div class="info-item-1">原文 信号的机制： 进程A给进程B发送信号，进程B收到信号之前先执行自己的代码，收到信号后，不管执行到程序的什么位置，都要暂停运行去处理信号，处理完毕后再继续执行。 信号的状态： 信号有三种状态：产生，未决和递达。 信号的产生：  按键：Ctrl+z-&gt;将当前正在前台运行的命令挂起（Suspend），并放入后台,但它仍然会保持在内存中。使用fg命令将其恢复到前台继续执行,使用bg命令将其放入后台继续执行。 Ctrl+c-&gt;发送中断信号（SIGINT）给当前正在前台运行的命令，强制其终止执行。 Ctrl+/-&gt;杀死进程 系统调用：kill,raise,absort 软件条件产生：如：定时器alarm（每一个进程都有一个唯一的定时器） 硬件异常产生：如：段错误，总线错误 命令产生：如:kill命令  **未决：**产生和递达之间的状态。主要由于阻塞导致该状态 **递达：**递送并且到达进程。 信号的处理方式：  执行默认动作 忽略信号（丢弃不处理） 捕获信号（调用用户的自定义的处理函数）  默认动作有： 1234567891011Term   Default act...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137607936/" title="java中的Map集合"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-10</div><div class="info-item-2">java中的Map集合</div></div><div class="info-2"><div class="info-item-1">原文 Map集合： 里面保留的数据是成对存在的，称之为双列集合，存储的数据，我们叫键值对。之前学的Collection集合叫单列集合。 特点：   可以存储两个元素（键值对元素） key元素不能重复，value元素可以重复 一个key元素只能对应一个value元素 存取元素不保证顺序 没有索引   java .util.Map（接口类） HashMap：（哈希表） LinkedHashMap(链表+哈希表) TreeMap:底层是红黑树 Map中常用的方法： V put(K key, V value)  Associates the specified value with the specified key in this map (optional operation). 把指定的键与指定的值添加到Map集合  V remove(Object key)  Removes the mapping for a key from this map if it is present (optional operation). 把指定的键 所对应的键值对元素在Map集合中删除，返回被删...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142768885/" title="nacos的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-11</div><div class="info-item-2">nacos的使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 安装Nacos 服务注册到nacos 1）引入依赖 2）配置nacos地址 服务分级存储模型 给服务的实例配置特定的集群 配置同集群优先的负载均衡 权重配置 环境隔离 创建namespace 给服务实例指定存在的环境，使用命名空间的ID Nacos与Eureka的区别  安装Nacos Nacos是阿里巴巴的产品，现在是SpringCloud中的一个组件。相比Eureka功能更加丰富，在国内受欢迎程度较高  下载nacos压缩包 然后进行解压  conf下的application.properties文件，配置的默认端口为8848   在bin目录下开启nacos 服务器 单例  startup.cmd -m standalone   密码账号都是nacos  服务注册到nacos Nacos是SpringCloudAlibaba的组件，而SpringCloudAlibaba也遵循SpringCloud中定义的服务注册、服务发现规范。因此使用Nacos和使用Eureka对于微服务来说，同样是使用ribbon负载均衡器组件来选择访问哪一个ip端口，并没有太大区别。 主要...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141871419/" title="项目技巧三"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-05</div><div class="info-item-2">项目技巧三</div></div><div class="info-2"><div class="info-item-1">原文 目录 我们现在要实现一个接口功能 1.我们先书写sql语句 2.编写接口 3.书写业务逻辑 4.书写mapper 结果： 缺点：没有根据涨跌幅区间的大小来排序 1.yml文件 2.在value object包下映射这个yml文件 3.开启这个配置类进行映射，并把它交给spring管理 4.修改后的业务逻辑 5.新的结果 6.第二种业务逻辑，使用lambda表达式 实现第二个接口：获取一段时间内，特定的股票每天的最大交易点的信息数据 1.返回的数据格式 2.domain类 3.sql语句分析 4.接口编写 5.业务逻辑 7.mapperXml文件 结果 把复杂的sql语句分步 1.mapper 2.mapperXml文件 3.业务逻辑  我们现在要实现一个接口功能 查询当前时间下股票的涨跌幅度区间统计功能  如果当前日期不在有效时间内，则以最近的一个股票交易时间作为查询点 股票涨跌幅区间定义: &quot;&lt;-7%&quot; 、 &quot;-7~-5%&quot;、 &quot;-5~-3%&quot; 、 &quot;-3~0%&quot; 、&quot;0~3%...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%89%80%E4%BB%A5%E6%88%91%E4%BB%AC%E8%BF%98%E8%A6%81%E5%BC%95%E5%85%A5%E7%BA%BF%E7%A8%8B%E6%B1%A0"><span class="toc-text">所以我们还要引入线程池</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%9C%A8yml%E6%96%87%E4%BB%B6%E4%B8%AD%E9%85%8D%E7%BD%AE%E7%BA%BF%E7%A8%8B%E6%B1%A0%E7%9A%84%E5%9F%BA%E6%9C%AC%E5%8F%82%E6%95%B0"><span class="toc-text">第一步：在yml文件中配置线程池的基本参数</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%9C%A8-value-object-vo-%E5%8C%85%E4%B8%8B%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E4%BF%A1%E6%81%AF-%E7%B1%BB-%EF%BC%8C%E6%9D%A5%E6%98%A0%E5%B0%84%E8%BF%99%E4%B8%AAyml%E6%96%87%E4%BB%B6%E7%9A%84%E5%B1%9E%E6%80%A7"><span class="toc-text">第二步：在 value object(vo)包下创建一个信息 类 ，来映射这个yml文件的属性</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E4%B9%A6%E5%86%99%E7%BA%BF%E7%A8%8B%E6%B1%A0%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%8C%E5%B9%B6%E5%BC%80%E5%90%AF%E4%BF%A1%E6%81%AF%E7%B1%BB"><span class="toc-text">第三步：书写线程池的配置类，并开启信息类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5%EF%BC%9A%E5%9C%A8%E5%88%86%E7%BB%84%E7%9A%84%E6%93%8D%E4%BD%9C%E4%B8%AD%E4%BD%BF%E7%94%A8%E7%BA%BF%E7%A8%8B%E6%B1%A0"><span class="toc-text">第四步：在分组的操作中使用线程池</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BA%BF%E7%A8%8B%E6%B1%A0%E7%9A%84%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B"><span class="toc-text">线程池的工作流程</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BA%BF%E7%A8%8B%E6%B1%A0%E7%9A%84%E6%8B%92%E7%BB%9D%E7%AD%96%E7%95%A5"><span class="toc-text">线程池的拒绝策略</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E8%A7%A6%E5%8F%91%E7%BA%BF%E7%A8%8B%E6%B1%A0%E7%9A%84%E6%8B%92%E7%BB%9D%E7%AD%96%E7%95%A5"><span class="toc-text">怎么触发线程池的拒绝策略</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%8B%92%E7%BB%9D%E7%AD%96%E7%95%A5%E7%9A%84%E7%B1%BB%E5%9E%8B"><span class="toc-text">拒绝策略的类型</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%AE%9A%E4%B9%89%E6%8B%92%E7%BB%9D%E7%AD%96%E7%95%A5"><span class="toc-text">自定义拒绝策略</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B9%B6%E5%8F%91%E6%83%85%E5%86%B5"><span class="toc-text">并发情况</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%B9%B6%E5%8F%91%E4%BB%BB%E5%8A%A1%E6%95%B0%E5%B0%8F%E4%BA%8E%E7%AD%89%E4%BA%8E%E6%A0%B8%E5%BF%83%E7%BA%BF%E7%A8%8B%E6%95%B0%E6%83%85%E5%86%B5"><span class="toc-text">1.并发任务数小于等于核心线程数情况</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E5%B9%B6%E5%8F%91%E4%BB%BB%E5%8A%A1%E6%95%B0%E5%A4%A7%E4%BA%8E%E6%A0%B8%E5%BF%83%E7%BA%BF%E7%A8%8B%E6%95%B0-%EF%BC%8C%E4%B8%94%E5%B0%8F%E4%BA%8E%E7%AD%89%E4%BA%8E%EF%BC%88%E6%A0%B8%E5%BF%83%E7%BA%BF%E7%A8%8B%E6%95%B0-%E4%BB%BB%E5%8A%A1%E9%98%9F%E5%88%97%E9%95%BF%E5%BA%A6%EF%BC%89"><span class="toc-text">2.并发任务数大于核心线程数 ，且小于等于（核心线程数+任务队列长度）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E9%98%BB%E5%A1%9E%E9%98%9F%E5%88%97%E5%B7%B2%E6%BB%A1%EF%BC%8C%E4%B8%94%E7%BA%BF%E7%A8%8B%E6%B1%A0%E4%B8%AD%E7%9A%84%E7%BA%BF%E7%A8%8B%E6%95%B0%E4%B8%BA%E6%9C%AA%E8%BE%BE%E5%88%B0%E6%9C%80%E5%A4%A7%E7%BA%BF%E7%A8%8B%E6%95%B0%EF%BC%9A"><span class="toc-text">3.阻塞队列已满，且线程池中的线程数为未达到最大线程数：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E5%B9%B6%E5%8F%91%E4%BB%BB%E5%8A%A1%E6%95%B0%E9%87%8F%E8%B6%85%E8%BF%87%EF%BC%88%E6%9C%80%E5%A4%A7%E7%BA%BF%E7%A8%8B%E6%95%B0-%E4%BB%BB%E5%8A%A1%E9%98%9F%E5%88%97%E9%95%BF%E5%BA%A6%EF%BC%89%E7%9A%84%E6%83%85%E5%86%B5%EF%BC%9B"><span class="toc-text">4.并发任务数量超过（最大线程数+任务队列长度）的情况；</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A6%82%E4%BD%95%E4%B8%BA%E7%BA%BF%E7%A8%8B%E6%B1%A0%E8%AE%BE%E7%BD%AE%E5%90%88%E9%80%82%E7%9A%84%E6%A0%B8%E5%BF%83%E7%BA%BF%E7%A8%8B%E6%95%B0%E9%87%8F"><span class="toc-text">如何为线程池设置合适的核心线程数量</span></a></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

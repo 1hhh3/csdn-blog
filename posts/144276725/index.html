@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>使用支付宝通用sdk在沙箱环境下完成支付交易 | 落落落的技术博客</title><meta name="author" content="落落落sss"><meta name="copyright" content="落落落sss"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="原文 目录 生成二维码 依赖 测试： 问题： 加密算法 1.对称加密 2.非对称加密 公钥（Public Key） 私钥（Private Key） 3.不可逆加密（哈希算法） 使用支付宝提供的通用sdk进行支付操作 1.准备环境 2.使用扫码进行支付 编写代码 1.生成二维码的代码 2.编写查询支付结果的代码 3.编写发送退款请求的代码 ​编辑 4.编写查询退款结果的请求  生成二维码 使用 Hu">
+<meta property="og:type" content="article">
+<meta property="og:title" content="使用支付宝通用sdk在沙箱环境下完成支付交易">
+<meta property="og:url" content="https://1hhh3.github.io/csdn-blog/posts/144276725/index.html">
+<meta property="og:site_name" content="落落落的技术博客">
+<meta property="og:description" content="原文 目录 生成二维码 依赖 测试： 问题： 加密算法 1.对称加密 2.非对称加密 公钥（Public Key） 私钥（Private Key） 3.不可逆加密（哈希算法） 使用支付宝提供的通用sdk进行支付操作 1.准备环境 2.使用扫码进行支付 编写代码 1.生成二维码的代码 2.编写查询支付结果的代码 3.编写发送退款请求的代码 ​编辑 4.编写查询退款结果的请求  生成二维码 使用 Hu">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png">
+<meta property="article:published_time" content="2025-02-04T04:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T02:03:10.922Z">
+<meta property="article:author" content="落落落sss">
+<meta property="article:tag" content="CSDN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://1hhh3.github.io/csdn-blog/media/avatar.png"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "使用支付宝通用sdk在沙箱环境下完成支付交易",
+  "url": "https://1hhh3.github.io/csdn-blog/posts/144276725/",
+  "image": "https://1hhh3.github.io/csdn-blog/media/avatar.png",
+  "datePublished": "2025-02-04T04:00:00.000Z",
+  "dateModified": "2026-12-26T02:03:10.922Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "落落落sss",
+      "url": "https://1hhh3.github.io/csdn-blog"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/csdn-blog/img/favicon.png"><link rel="canonical" href="https://1hhh3.github.io/csdn-blog/posts/144276725/index.html"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/csdn-blog/css/index.css?v=5.7.3"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        try {
+          const data = { value }
+
+          if (ttl != null) {
+            data.expiry = Date.now() + ttl * 86400000
+          }
+
+          localStorage.setItem(key, JSON.stringify(data))
+        } catch (e) {
+          console.error(e)
+        }
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return
+
+        try {
+          const data = JSON.parse(itemStr)
+
+          if (data.expiry && Date.now() > data.expiry) {
+            localStorage.removeItem(key)
+            return
+          }
+
+          return data.value
+        } catch {
+          localStorage.removeItem(key)
+        }
+      }
+    }
+
+    const scriptCache = new Map()
+    const cssCache = new Map()
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => {
+        if (scriptCache.has(url)) {
+          return scriptCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+
+          script.src = url
+          script.async = true
+
+          for (const key in attr) {
+            script.setAttribute(key, attr[key])
+          }
+
+          script.onload = resolve
+          script.onerror = reject
+
+          document.head.appendChild(script)
+        })
+
+        scriptCache.set(url, promise)
+
+        return promise
+      },
+      getCSS: (url, id) => {
+        if (cssCache.has(url)) {
+          return cssCache.get(url)
+        }
+
+        const promise = new Promise((resolve, reject) => {
+          const link = document.createElement('link')
+
+          link.rel = 'stylesheet'
+          link.href = url
+
+          if (id) {
+            link.id = id
+          }
+
+          link.onload = resolve
+          link.onerror = reject
+
+          document.head.appendChild(link)
+        })
+
+        cssCache.set(url, promise)
+
+        return promise
+      },
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!false && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      const metaThemeColor = document.querySelector('meta[name="theme-color"]')
+      const activateDarkMode = () => {
+        document.documentElement.dataset.theme = 'dark'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+      const activateLightMode = () => {
+        document.documentElement.dataset.theme = 'light'
+        if (metaThemeColor !== null) {
+          metaThemeColor.setAttribute('content', 'undefined')
+        }
+      }
+
+      btf.activateDarkMode = activateDarkMode
+      btf.activateLightMode = activateLightMode
+
+      const theme = saveToLocal.get('theme')
+    
+          theme === 'dark' ? activateDarkMode() : theme === 'light' ? activateLightMode() : null
+        
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/csdn-blog/',
+  algolia: undefined,
+  localSearch: {"path":"/csdn-blog/search.xml","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'null',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.jsdelivr.net/npm/@egjs/infinitegrid@4.13.1/dist/infinitegrid.min.js',
+    buttonText: '加载更多',
+    errorText: '画廊加载失败'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: false,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '使用支付宝通用sdk在沙箱环境下完成支付交易',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">使用支付宝通用sdk在沙箱环境下完成支付交易</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">使用支付宝通用sdk在沙箱环境下完成支付交易</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2025-02-04T04:00:00.000Z" title="发表于 2025-02-04 12:00:00">2025-02-04</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.922Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725">原文</a></p>
+<p><strong>目录</strong></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E7%94%9F%E6%88%90%E4%BA%8C%E7%BB%B4%E7%A0%81">生成二维码</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E4%BE%9D%E8%B5%96">依赖</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E6%B5%8B%E8%AF%95%EF%BC%9A">测试：</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%C2%A0%E9%97%AE%E9%A2%98%EF%BC%9A">问题：</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95">加密算法</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#1.%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86">1.对称加密</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%C2%A02.%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86">2.非对称加密</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E5%85%AC%E9%92%A5%EF%BC%88Public%20Key%EF%BC%89">公钥（Public Key）</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E7%A7%81%E9%92%A5%EF%BC%88Private%20Key%EF%BC%89">私钥（Private Key）</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#3.%E4%B8%8D%E5%8F%AF%E9%80%86%E5%8A%A0%E5%AF%86%EF%BC%88%E5%93%88%E5%B8%8C%E7%AE%97%E6%B3%95%EF%BC%89">3.不可逆加密（哈希算法）</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%C2%A0%E4%BD%BF%E7%94%A8%E6%94%AF%E4%BB%98%E5%AE%9D%E6%8F%90%E4%BE%9B%E7%9A%84%E9%80%9A%E7%94%A8sdk%E8%BF%9B%E8%A1%8C%E6%94%AF%E4%BB%98%E6%93%8D%E4%BD%9C">使用支付宝提供的通用sdk进行支付操作</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#1.%E5%87%86%E5%A4%87%E7%8E%AF%E5%A2%83">1.准备环境</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%C2%A02.%E4%BD%BF%E7%94%A8%E6%89%AB%E7%A0%81%E8%BF%9B%E8%A1%8C%E6%94%AF%E4%BB%98">2.使用扫码进行支付</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E7%BC%96%E5%86%99%E4%BB%A3%E7%A0%81">编写代码</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#1.%E7%94%9F%E6%88%90%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%9A%84%E4%BB%A3%E7%A0%81">1.生成二维码的代码</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#2.%E7%BC%96%E5%86%99%E6%9F%A5%E8%AF%A2%E6%94%AF%E4%BB%98%E7%BB%93%E6%9E%9C%E7%9A%84%E4%BB%A3%E7%A0%81">2.编写查询支付结果的代码</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%C2%A03.%E7%BC%96%E5%86%99%E5%8F%91%E9%80%81%E9%80%80%E6%AC%BE%E8%AF%B7%E6%B1%82%E7%9A%84%E4%BB%A3%E7%A0%81">3.编写发送退款请求的代码</a></p>
+<p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/144276725#%E2%80%8B%E7%BC%96%E8%BE%91%C2%A04.%E7%BC%96%E5%86%99%E6%9F%A5%E8%AF%A2%E9%80%80%E6%AC%BE%E7%BB%93%E6%9E%9C%E7%9A%84%E8%AF%B7%E6%B1%82">​编辑 4.编写查询退款结果的请求</a></p>
+<hr>
+<h2 id="生成二维码">生成二维码</h2>
+<p>使用 <a target="_blank" rel="noopener" href="https://www.hutool.cn/" title="Hutool">Hutool</a>，Hutool是一个Java工具包<br>
+类<br>
+库，对文件、流、加密解密、转码、正则、线程、XML等JDK方法进行封装，组成各种Util工具类。</p>
+<p>同时提供以下组件：</p>
+<table>
+<thead>
+<tr>
+<th>模块</th>
+<th>介绍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hutool-aop</td>
+<td>JDK动态代理封装，提供非IOC下的切面支持</td>
+</tr>
+<tr>
+<td>hutool-bloomFilter</td>
+<td>布隆过滤，提供一些Hash算法的布隆过滤</td>
+</tr>
+<tr>
+<td>hutool-cache</td>
+<td>简单缓存实现</td>
+</tr>
+<tr>
+<td>hutool-core</td>
+<td>核心，包括Bean操作、日期、各种Util等</td>
+</tr>
+<tr>
+<td>hutool-cron</td>
+<td>定时任务模块，提供类Crontab表达式的定时任务</td>
+</tr>
+<tr>
+<td>hutool-crypto</td>
+<td>加密解密模块，提供对称、非对称和摘要算法封装</td>
+</tr>
+<tr>
+<td>hutool-db</td>
+<td>JDBC封装后的数据操作，基于ActiveRecord思想</td>
+</tr>
+<tr>
+<td>hutool-dfa</td>
+<td>基于DFA模型的多关键字查找</td>
+</tr>
+<tr>
+<td>hutool-extra</td>
+<td>扩展模块，对第三方封装 （模板引擎、邮件、Servlet、二维码、Emoji、FTP、分词等）</td>
+</tr>
+<tr>
+<td>hutool-http</td>
+<td>基于HttpUrlConnection的Http客户端封装</td>
+</tr>
+<tr>
+<td>hutool-log</td>
+<td>自动识别日志实现的日志门面</td>
+</tr>
+<tr>
+<td>hutool-script</td>
+<td>脚本执行封装，例如Javascript</td>
+</tr>
+<tr>
+<td>hutool-setting</td>
+<td>功能更强大的Setting配置文件和Properties封装</td>
+</tr>
+<tr>
+<td>hutool-system</td>
+<td>系统参数调用封装（JVM信息等）</td>
+</tr>
+<tr>
+<td>hutool-json</td>
+<td>JSON实现</td>
+</tr>
+<tr>
+<td>hutool-captcha</td>
+<td>图片验证码实现</td>
+</tr>
+<tr>
+<td>hutool-poi</td>
+<td>针对POI中Excel和Word的封装</td>
+</tr>
+<tr>
+<td>hutool-socket</td>
+<td>基于Java的NIO和AIO的Socket封装</td>
+</tr>
+<tr>
+<td>hutool-jwt</td>
+<td>JSON Web Token (JWT)封装实现</td>
+</tr>
+</tbody>
+</table>
+<p>可以根据需求对每个模块单独引入，也可以通过引入<code>hutool-all</code>方式引入所有模块。</p>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>cn.hutool<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>hutool-all<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">version</span>&gt;</span>5.7.5<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<p>二维码快速生成见文档：<a target="_blank" rel="noopener" href="https://www.hutool.cn/docs/#/extra/%E4%BA%8C%E7%BB%B4%E7%A0%81%E5%B7%A5%E5%85%B7-QrCodeUtil" title="https://www.hutool.cn/docs/#/extra/二维码工具-QrCodeUtil">https://www.hutool.cn/docs/#/extra/二维码工具-QrCodeUtil</a></p>
+<h3 id="依赖">依赖</h3>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>com.google.zxing<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>core<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">version</span>&gt;</span>3.3.3<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>cn.hutool<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>hutool-all<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">    <span class="tag">&lt;<span class="name">version</span>&gt;</span>5.7.5<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h3 id="测试：">测试：</h3>
+<p>可以把百度地址转成二维码图片，并设置长和宽，并设置图片的存放位置</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 生成指定url对应的二维码到文件，宽和高都是300像素</span></span><br><span class="line">       QrCodeUtil.generate(<span class="string">&quot;http://www.baidu.com&quot;</span>, <span class="number">300</span>, <span class="number">300</span>, FileUtil.file(<span class="string">&quot;D:\\qrcode.jpg&quot;</span>));</span><br></pre></td></tr></table></figure></p>
+<p>但是这样有一个问题，图片是保存在本地磁盘，无法发送给前端，进行交互。所以我们可以把二维码经过base64编码，然后把base64编码发送给前端</p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">//生成Base64格式</span></span><br><span class="line">    <span class="type">String</span> <span class="variable">base64</span> <span class="operator">=</span> QrCodeUtil.</span><br><span class="line">            generateAsBase64(<span class="string">&quot;http://www.baidu.com&quot;</span>, <span class="keyword">new</span> <span class="title class_">QrConfig</span>(<span class="number">300</span>, <span class="number">300</span>), <span class="string">&quot;png&quot;</span>);</span><br><span class="line">    System.out.println(base64);</span><br></pre></td></tr></table></figure></p>
+<blockquote>
+<p>data:image/png;base64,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</p>
+</blockquote>
+<p>测试</p>
+<p>在线base64转图片工具：</p>
+<p><a target="_blank" rel="noopener" href="https://www.qvdv.net/tools/qvdv-img2base64.html" title="图片、Base64编码转换,图片在线转换成Base64编码">图片、Base64编码转换,图片在线转换成Base64编码</a></p>
+<h3 id="问题：">问题：</h3>
+<p>当生成订单支付图片的并发量很高时，<strong>在服务器需要频繁的生成图片，并把图片经过base64编码，然后又把base64编码发送给前端，让后台服务器的效率十分低下</strong>，<strong>我们可以把要生成二维码图片的路径先传给前端，然后让前端使用工具类把这个指定的路径变成二维码图片即可</strong></p>
+<h2 id="加密算法">加密算法</h2>
+<p>首先加密<br>
+算法<br>
+可以分为可逆加密和不可逆加密，可逆加密可以分为对称加密和不对称加密。</p>
+<h3 id="1-对称加密">1.对称加密</h3>
+<p>对称加密就是消息发送者和消息接收者使用 <strong>同一个密钥</strong> 进行加密和解密。加密和解密的速度较快，适合处理大量数据。</p>
+<ul>
+<li>
+<p>就好比说有一串数字 2 3 4 5，我通过密钥的算法运算加密成((2+3)x4-5)=15,将15这个被加密后的数字发送给接收者，然后接收者通过算法的逆运算可以把15解密成2 3 4 5。</p>
+</li>
+<li>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>加密和解密使用相同的密钥。</li>
+<li>密钥需要安全地共享给通信双方。</li>
+<li>算法效率高，适合加密大量数据。</li>
+</ul>
+</li>
+</ul>
+<p><strong>常见算法</strong>：</p>
+<ul>
+<li><strong>DES（Data Encryption Standard）</strong>：较早的对称加密算法，密钥长度较短（56 位），安全性较低。</li>
+<li><strong>3DES（Triple DES）</strong>：DES 的改进版本，使用三次 DES 加密，安全性更高。</li>
+</ul>
+<h3 id="2-非对称加密">2.非对称加密</h3>
+<p>非对称加密有公钥和私钥两个概念，私钥自己拥有，不能给别人，公钥公开。根据应用的不同，我们可以选择使用不同的密钥进行加密，可以使用私钥加密生成签名，公钥验签，或者使用公钥加密，私钥解密：</p>
+<ol>
+<li>签名：使用<strong>私钥加密</strong>，<strong>公钥解密</strong>。用于让所有公钥所有者验证私钥所有者的身份，并且用来防止私钥所有者发布的内容被篡改，但是不用来保证内容不被他人获得。</li>
+<li>加密：用<strong>公钥加密，私钥解密</strong>。用于向公钥所有者发布信息,这个信息可能被他人篡改,但是无法被他人获得。</li>
+</ol>
+<p>公钥与私钥的关系</p>
+<h4 id="公钥（Public-Key）"><strong>公钥（Public Key）</strong></h4>
+<ul>
+<li>公钥是公开的，可以分发给任何人。</li>
+<li>用于 <strong>加密数据</strong> 或 <strong>验证数字签名</strong>。</li>
+<li>例如，在 HTTPS 中，服务器的公钥用于加密客户端生成的对称密钥。</li>
+</ul>
+<h4 id="私钥（Private-Key）"><strong>私钥（Private Key）</strong></h4>
+<ul>
+<li>私钥是保密的，必须由密钥的所有者妥善保管。</li>
+<li>用于 <strong>解密数据</strong> 或 <strong>生成数字签名</strong>。</li>
+<li>例如，在 HTTPS 中，服务器使用私钥解密客户端发送的加密数据。</li>
+</ul>
+<p><strong>常见算法</strong>：</p>
+<ul>
+<li><strong>RSA</strong>：最常用的非对称加密算法，基于大整数分解的数学难题。</li>
+<li><strong>ECC（Elliptic Curve Cryptography）</strong>：基于椭圆曲线数学，提供与 RSA 相当的安全性，但密钥长度更短。</li>
+</ul>
+<h3 id="3-不可逆加密（哈希算法）">3.不可逆加密（哈希算法）</h3>
+<p>使用哈希算法是一种单向加密算法，将任意长度的数据映射为固定长度的哈希值。哈希值不可逆，常用于验证数据完整性。</p>
+<p>为什么不可逆：因为不同数的哈希值可能相同，导致哈希冲突，所以哈希值不可逆（如，3和9的模三都是0），因此使用哈希算法加密后的数据只能通过匹配的方法来判断数据是否相同。</p>
+<p>这种加密算法通常用于数据库中存放的支付密码数据，对支付密码数据进行不可逆加密，这样一来及时数据库泄露，支付密码数据也不会被解密出来。</p>
+<ul>
+<li>
+<p><strong>特点</strong>：</p>
+<ul>
+<li>不可逆性：无法从哈希值还原原始数据。</li>
+<li>唯一性：不同的输入数据几乎不可能生成相同的哈希值。</li>
+<li>固定长度：无论输入数据多大，哈希值的长度固定。</li>
+</ul>
+</li>
+</ul>
+<p><strong>常见算法</strong>：</p>
+<ul>
+<li><strong>MD5</strong>：生成 128 位哈希值，安全性较低，已不推荐使用。</li>
+<li><strong>SHA-1</strong>：生成 160 位哈希值，安全性较低，逐渐被淘汰。</li>
+<li><strong>SHA-2</strong>：包括 SHA-256、SHA-512 等，安全性高，广泛使用。</li>
+</ul>
+<h2 id="使用支付宝提供的-通用sdk-进行支付操作">使用支付宝提供的 通用sdk 进行支付操作</h2>
+<h3 id="1-准备环境">1.准备环境</h3>
+<p>创建沙箱环境创建应用id，应用私钥和应用密钥并获取支付宝的公钥</p>
+<p><img src="/csdn-blog/media/csdn/9a7fa8c76da62db5f20aacfa.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/bc7294acef36194ded4e201a.png" alt=""></p>
+<p><img src="/csdn-blog/media/csdn/65e8e39c5d529f9e061927e1.png" alt=""> <img src="/csdn-blog/media/csdn/c86e844b46855084d3bb751c.png" alt=""></p>
+<p><strong>点开里面有应用的私钥和应用的公钥还有支付宝的公钥</strong></p>
+<p>备注：</p>
+<ul>
+<li>应用公钥（public key）需提供给支付宝账号管理者上传到支付宝开放平台。</li>
+<li>应用私钥（private key）由开发者自己保存，需填写到代码中供签名时使用。</li>
+<li>生成的私钥需妥善保管，避免遗失，不要泄露。</li>
+<li>密钥和应用（APPID）一一对应，即开发者需要为名下的每个应用分别设置密钥，且不同应用的密钥不能混用。</li>
+</ul>
+<h3 id="2-使用扫码进行支付">2.使用扫码进行支付</h3>
+<p>我们需要去支付宝提供的官方文档里查询如何使用支付宝已经提供好的方法</p>
+<p><img src="/csdn-blog/media/csdn/c2f98bec538ed935b3a55842.png" alt=""></p>
+<p>支付宝提供的支付流程图：</p>
+<p><img src="/csdn-blog/media/csdn/a46a5c3e6d33fe179535d7ef.png" alt=""> <img src="/csdn-blog/media/csdn/d600266645b01a3a07916f55.png" alt=""></p>
+<h4 id="编写代码">编写代码</h4>
+<p><figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>cn.hutool<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>hutool-all<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">version</span>&gt;</span>5.7.5<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">       <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br><span class="line">      </span><br><span class="line">       <span class="tag">&lt;<span class="name">dependency</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">groupId</span>&gt;</span>com.alipay.sdk<span class="tag">&lt;/<span class="name">groupId</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">artifactId</span>&gt;</span>alipay-sdk-java<span class="tag">&lt;/<span class="name">artifactId</span>&gt;</span></span><br><span class="line">           <span class="tag">&lt;<span class="name">version</span>&gt;</span>4.9.9<span class="tag">&lt;/<span class="name">version</span>&gt;</span></span><br><span class="line">       <span class="tag">&lt;/<span class="name">dependency</span>&gt;</span></span><br></pre></td></tr></table></figure></p>
+<h5 id="1-生成二维码的代码">1.生成二维码的代码</h5>
+<p><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">String APP_ID = &quot;线上应用同步到沙箱后的APPID，该APPID跟线上应用一致&quot;;</span><br><span class="line">String APP_PRIVATE_KEY = &quot;沙箱分配的默认应用私钥&quot;;</span><br><span class="line">String ALIPAY_PUBLIC_KEY = &quot;沙箱分配的默认支付宝公钥&quot;;</span><br><span class="line">String BUYER_ID = &quot;建议使用开发平台默认分配的沙箱账号下面的买家信息&quot;;</span><br><span class="line">AlipayClient alipayClient = new DefaultAlipayClient(&quot;https://openapi-sandbox.dl.alipaydev.com/gateway.do&quot;,APP_ID,APP_PRIVATE_KEY,&quot;json&quot;,&quot;GBK&quot;,ALIPAY_PUBLIC_KEY,&quot;RSA2&quot;);</span><br></pre></td></tr></table></figure></p>
+<p>可以看到我们需要这四个数据才可以创建一个支付宝客户端，我们可以把这四个数据编写到yml文件中，然后在类中使用@ConfigurationProperties注解进行映射</p>
+<p><img src="/csdn-blog/media/csdn/9b4bd43afac0da8a1e2bd66d.png" alt=""></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@ConfigurationProperties(prefix = &quot;restkeeper.alipay&quot;)</span></span><br><span class="line"><span class="meta">@Data</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">AlipayConfig</span> &#123;</span><br><span class="line">    <span class="comment">// 商户appid</span></span><br><span class="line">    <span class="keyword">public</span>  String APPID;</span><br><span class="line">    <span class="comment">// 私钥 pkcs8格式的</span></span><br><span class="line">    <span class="keyword">public</span>  <span class="type">String</span> <span class="variable">RSA_PRIVATE_KEY</span> <span class="operator">=</span> <span class="string">&quot;&quot;</span>;</span><br><span class="line">    <span class="comment">// 服务器异步通知页面路径 需http://或者https://格式的完整路径，不能加?id=123这类自定义参数，必须外网可以正常访问</span></span><br><span class="line">    <span class="keyword">public</span>  <span class="type">String</span> <span class="variable">notify_url</span> <span class="operator">=</span> <span class="string">&quot;http://商户网关地址/alipay.trade.wap.pay-JAVA-UTF-8/notify_url.jsp&quot;</span>;</span><br><span class="line">    <span class="comment">// 页面跳转同步通知页面路径 需http://或者https://格式的完整路径，不能加?id=123这类自定义参数，必须外网可以正常访问 商户可以自定义同步跳转地址</span></span><br><span class="line">    <span class="keyword">public</span>  <span class="type">String</span> <span class="variable">return_url</span> <span class="operator">=</span> <span class="string">&quot;http://商户网关地址/alipay.trade.wap.pay-JAVA-UTF-8/return_url.jsp&quot;</span>;</span><br><span class="line">    <span class="comment">// 请求网关地址</span></span><br><span class="line">    <span class="keyword">public</span>  String URL;</span><br><span class="line">    <span class="comment">// 编码</span></span><br><span class="line">    <span class="keyword">public</span>  String CHARSET;</span><br><span class="line">    <span class="comment">//应用私钥</span></span><br><span class="line">    <span class="keyword">public</span> String APP_PRIVATE_KEY;</span><br><span class="line">    <span class="comment">//支付宝公钥</span></span><br><span class="line">    <span class="keyword">public</span> String ALIPAY_PUBLIC_KEY;</span><br><span class="line">    <span class="comment">// 返回格式</span></span><br><span class="line">    <span class="keyword">public</span>  String FORMAT;</span><br><span class="line">    <span class="comment">// 日志记录目录</span></span><br><span class="line">    <span class="keyword">public</span>  <span class="type">String</span> <span class="variable">log_path</span> <span class="operator">=</span> <span class="string">&quot;/log&quot;</span>;</span><br><span class="line">    <span class="comment">// RSA2</span></span><br><span class="line">    <span class="keyword">public</span>  String SIGNTYPE;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@RestController</span></span><br><span class="line"><span class="meta">@RequestMapping(&quot;alipay&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">PayController</span> &#123;</span><br><span class="line"><span class="meta">@Autowired</span></span><br><span class="line">    AlipayConfig alipayConfig;</span><br><span class="line"><span class="meta">@GetMapping(&quot;/precreate&quot;)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">preCreate</span><span class="params">(String ordId)</span>&#123;</span><br><span class="line">        <span class="comment">// 构造请求参数以调用接口</span></span><br><span class="line">        <span class="type">AlipayTradePrecreateRequest</span> <span class="variable">request</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradePrecreateRequest</span>();</span><br><span class="line">        <span class="type">AlipayTradePrecreateModel</span> <span class="variable">model</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradePrecreateModel</span>();</span><br><span class="line">        <span class="comment">//设置商品id</span></span><br><span class="line">        model.setOutTradeNo(ordId);</span><br><span class="line">        <span class="comment">//设置商品总价格</span></span><br><span class="line">        model.setTotalAmount(<span class="string">&quot;10&quot;</span>);</span><br><span class="line">        <span class="comment">//设置商品名称</span></span><br><span class="line">        model.setSubject(<span class="string">&quot;苹果&quot;</span>);</span><br><span class="line">        request.setBizModel(model);</span><br><span class="line">        <span class="comment">//初始化支付宝sdk</span></span><br><span class="line">        <span class="type">AlipayClient</span> <span class="variable">client</span> <span class="operator">=</span> getClient();</span><br><span class="line">        <span class="keyword">try</span> &#123;</span><br><span class="line">            <span class="comment">//发送请求</span></span><br><span class="line">            <span class="type">AlipayTradePrecreateResponse</span> <span class="variable">response</span> <span class="operator">=</span> client.execute(request);</span><br><span class="line">            <span class="comment">//将获得的二维码链接生成二维码图片</span></span><br><span class="line">            <span class="keyword">return</span> getBase64(response.getQrCode());</span><br><span class="line">        &#125; <span class="keyword">catch</span> (AlipayApiException e) &#123;</span><br><span class="line">            <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line"><span class="comment">//初始化支付宝sdk</span></span><br><span class="line">    <span class="keyword">private</span> <span class="type">AlipayClient</span> <span class="title function_">getClient</span><span class="params">()</span>&#123;</span><br><span class="line">        <span class="type">AlipayClient</span> <span class="variable">alipayClient</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">DefaultAlipayClient</span>(</span><br><span class="line">                alipayConfig.getURL(),</span><br><span class="line">                alipayConfig.getAPPID(),</span><br><span class="line">                alipayConfig.getAPP_PRIVATE_KEY()</span><br><span class="line">                ,alipayConfig.getFORMAT(),alipayConfig.getCHARSET(),</span><br><span class="line">                alipayConfig.getALIPAY_PUBLIC_KEY(),alipayConfig.getSIGNTYPE());</span><br><span class="line">        <span class="keyword">return</span> alipayClient;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="comment">//加二维码链接生成base64数据</span></span><br><span class="line">    <span class="keyword">private</span> <span class="type">String</span> <span class="title function_">getBase64</span><span class="params">(String code)</span>&#123;</span><br><span class="line">       <span class="keyword">return</span> QrCodeUtil.</span><br><span class="line">                generateAsBase64(code, <span class="keyword">new</span> <span class="title class_">QrConfig</span>(<span class="number">300</span>, <span class="number">300</span>), <span class="string">&quot;png&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>启动测试：</p>
+<p><img src="/csdn-blog/media/csdn/ab2d28fed9919aafe45e7ea7.png" alt=""></p>
+<p>然后我们使用下载好的沙箱版支付宝进行扫码，成功</p>
+<p><img src="/csdn-blog/media/csdn/d559ebc57a53226007cb5920.png" alt=""></p>
+<h5 id="2-编写查询支付结果的代码">2.编写查询支付结果的代码</h5>
+<p>查看官方文档，发现我们可以根据响应参数的trade_status参数进行确认订单状态</p>
+<p><img src="/csdn-blog/media/csdn/1492071acab4e817f5b10e28.png" alt=""></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@GetMapping(&quot;query&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">String</span> <span class="title function_">query</span><span class="params">(String ordId)</span>&#123;</span><br><span class="line">    <span class="comment">// 构造请求参数以调用接口</span></span><br><span class="line">    <span class="type">AlipayTradeQueryRequest</span> <span class="variable">request</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradeQueryRequest</span>();</span><br><span class="line">    <span class="type">AlipayTradeQueryModel</span> <span class="variable">model</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradeQueryModel</span>();</span><br><span class="line"> </span><br><span class="line">    <span class="comment">// 设置订单支付时传入的商户订单号</span></span><br><span class="line">    model.setOutTradeNo(ordId);</span><br><span class="line">    request.setBizModel(model);</span><br><span class="line">    <span class="type">AlipayClient</span> <span class="variable">client</span> <span class="operator">=</span> getClient();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="type">AlipayTradeQueryResponse</span> <span class="variable">response</span> <span class="operator">=</span> client.execute(request);</span><br><span class="line">        <span class="type">String</span> <span class="variable">tradeStatus</span> <span class="operator">=</span> response.getTradeStatus();</span><br><span class="line">        System.out.println(response.getBody());</span><br><span class="line">        <span class="keyword">if</span>(ObjectUtil.equal(tradeStatus,<span class="string">&quot;TRADE_SUCCESS&quot;</span>))&#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;交易成功&quot;</span>;</span><br><span class="line">        &#125;<span class="keyword">else</span>&#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;交易失败&quot;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">catch</span> (AlipayApiException e) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p>结果：</p>
+<p><img src="/csdn-blog/media/csdn/0867b32825dd8a6150453f78.png" alt=""></p>
+<h5 id="3-编写发送退款请求的代码">3.编写发送退款请求的代码</h5>
+<p>查看文档</p>
+<p><img src="/csdn-blog/media/csdn/9213905d76699f6653420d0a.png" alt=""></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@GetMapping(&quot;refund&quot;)</span></span><br><span class="line">   <span class="keyword">public</span> <span class="type">String</span> <span class="title function_">refund</span><span class="params">(String ordId,String refundNo)</span>&#123;</span><br><span class="line">       <span class="comment">// 构造请求参数以调用接口</span></span><br><span class="line">       <span class="type">AlipayTradeRefundRequest</span> <span class="variable">request</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradeRefundRequest</span>();</span><br><span class="line">       <span class="type">AlipayTradeRefundModel</span> <span class="variable">model</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradeRefundModel</span>();</span><br><span class="line">       <span class="comment">//设置订单号</span></span><br><span class="line">       model.setOutTradeNo(ordId);</span><br><span class="line">       <span class="comment">//设置退款金额</span></span><br><span class="line">       model.setRefundAmount(<span class="string">&quot;5&quot;</span>);</span><br><span class="line">       <span class="comment">//设置退款请求号，支持部分退款，保证多次请求只退一次款</span></span><br><span class="line">       <span class="comment">//<span class="doctag">TODO:</span>支付宝会保证同样的退款请求号多次请求只会退一次。</span></span><br><span class="line">       model.setOutRequestNo(refundNo);</span><br><span class="line">       request.setBizModel(model);</span><br><span class="line">       <span class="comment">//获取客户端sdk</span></span><br><span class="line">       <span class="type">AlipayClient</span> <span class="variable">client</span> <span class="operator">=</span> getClient();</span><br><span class="line">       <span class="keyword">try</span> &#123;</span><br><span class="line">           <span class="type">AlipayTradeRefundResponse</span> <span class="variable">response</span> <span class="operator">=</span> client.execute(request);</span><br><span class="line">           System.out.println(response.getBody());</span><br><span class="line">           <span class="keyword">return</span> response.isSuccess()?<span class="string">&quot;发送退款请求成功&quot;</span>:<span class="string">&quot;发送退款请求失败&quot;</span>;</span><br><span class="line">       &#125; <span class="keyword">catch</span> (AlipayApiException e) &#123;</span><br><span class="line">           <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">       &#125;</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure></p>
+<p><strong>注意：我们需要知道的是这个方法接口只是把退款请求发送支付宝服务端，是否真的把金额退给用户我们需要通过退款结果查询接口来查看。</strong></p>
+<p><strong>结果：</strong></p>
+<h5 id="4-编写查询退款结果的请求"><img src="/csdn-blog/media/csdn/9b2f61cde108791f94bb8c85.png" alt=""> 4.编写查询退款结果的请求</h5>
+<p><img src="/csdn-blog/media/csdn/5901eb74f55c2821c57150bb.png" alt=""></p>
+<p><figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@GetMapping(&quot;refundQuery&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="type">String</span> <span class="title function_">refundQ</span><span class="params">(String ordId,String refundNo)</span>&#123;</span><br><span class="line">    <span class="comment">// 构造请求参数以调用接口</span></span><br><span class="line">    <span class="type">AlipayTradeFastpayRefundQueryRequest</span> <span class="variable">request</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradeFastpayRefundQueryRequest</span>();</span><br><span class="line">    <span class="type">AlipayTradeFastpayRefundQueryModel</span> <span class="variable">model</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">AlipayTradeFastpayRefundQueryModel</span>();</span><br><span class="line">    <span class="comment">//设置订单号</span></span><br><span class="line">    model.setOutTradeNo(ordId);</span><br><span class="line">    <span class="comment">//设置退款请求号</span></span><br><span class="line">    model.setOutRequestNo(refundNo);</span><br><span class="line">    request.setBizModel(model);</span><br><span class="line">    <span class="type">AlipayClient</span> <span class="variable">client</span> <span class="operator">=</span> getClient();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="type">AlipayTradeFastpayRefundQueryResponse</span> <span class="variable">response</span> <span class="operator">=</span> client.execute(request);</span><br><span class="line">        <span class="type">String</span> <span class="variable">status</span> <span class="operator">=</span> response.getRefundStatus();</span><br><span class="line">        <span class="keyword">if</span>(ObjectUtil.equal(status,<span class="string">&quot;REFUND_SUCCESS&quot;</span>))&#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;退款成功，退款金额为&quot;</span>+response.getRefundAmount();</span><br><span class="line">        &#125;<span class="keyword">else</span>&#123;</span><br><span class="line">            <span class="keyword">return</span> <span class="string">&quot;退款失败&quot;</span>;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125; <span class="keyword">catch</span> (AlipayApiException e) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></p>
+<p><img src="/csdn-blog/media/csdn/635954f12377d7e80d28cd1b.png" alt=""></p>
+<p>如果我们需要把剩下的5块也退还给用户，需要把退款请求号修改成另一个，如bk,因为一个退款请求号只能退款一次，不论你发送多少次请求。</p>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/145500266/" title="工厂模式+枚举类的json序列化+redisson的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">工厂模式+枚举类的json序列化+redisson的使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 这里分享以下工厂模式+反射+IoC容器+多态的妙用 场景引入 环境准备 代码实现 1.设置枚举类来规定有哪些学习方式 2.设置作业的实体对象 3.获取学习方式的接口 4.进行学习的动作，有出题和搜题 5.使用小猿搜题这种学习方式进行的两种学习动作学习，并把这两个处理器都作为bean交给spring管理 ​编辑 6.使用作业帮这种学习方式进行的两种学习动作学习，并把这两个处理器都作为bean交给spring管理 7.重点操作，工厂类对象静态方法的实现 8.service操作 9.测试 好处 枚举类的json序列化和反序列化 json序列化 1.默认情况下 2. 使用 @JsonValue 注解 json反序列化 Redission的使用 1.导入依赖 2.配置yml文件 3.编写配置类，维护一个RedissionClient的bean,用于操作Redisson的客户端 4.开始操作  这里分享以下工厂模式+反射+IoC容器+多态的妙用 场景引入 现在举一个具体的例子，现在有两种学习方式，通过作业帮学习或者通过小猿搜题进行学习，进行搜题时可以选择其中一个应用进行搜题。 我...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/144250679/" title="运费微服务和redis存热点数据"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">运费微服务和redis存热点数据</div></div><div class="info-2"><div class="info-item-1">原文 目录 运费模板微服务 接收前端发送的模板实体类 插入数据时使用的entity类对象 BaseEntity类 查询运费模板服务 新增和修改运费模块 整体流程 代码实现 运费计算 整体流程 总的代码 查找运费模板方法 计算重量方法 Redis存入热点数据 1.从nacos导入共享redis配置 2.自定义RedisTemplate，自定义序列化和反序列化方式 3.修改代码 4.存入数据时报错  运费模板微服务 接收前端发送的模板 实体类  这里对实体类的每一个成员类变量使用了javax.validation.constraints注解来限制成员变量的值  1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556575859606162636465666768697071727374757677787980818283848586878889909192package com.sl.ms.carriage.domain.dto; i...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/136355905/" title="Linux中死锁种类和解决方法"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-28</div><div class="info-item-2">Linux中死锁种类和解决方法</div></div><div class="info-2"><div class="info-item-1">原文 死锁： 第一种： 加了两次锁，导致还没解锁就想获得锁，一直阻塞： 1234567891011121314void*mythread(void *arg)&#123;	int n=5000;	int x;	while(n--)	&#123;		pthread_mutex_lock(&amp;mutex);        pthread_mutex_lock(&amp;mutex);		x=number;		x++;		number=x;		pthread_mutex_unlock(&amp;mutex);	&#125;&#125; 第二种： 加了锁，却没解锁： 12345678910111213void*mythread(void *arg)&#123;	int n=5000;	int x;	while(n--)	&#123;		pthread_mutex_lock(&amp;mutex);        pthread_mutex_lock(&amp;mutex);		x=number;		x++;		number=x;	&#125;&#125; 第三种： 线程A拥有A锁，...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145862034/" title="hutool工具类的DateUtil和LocalDateTimeUtil"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-25</div><div class="info-item-2">hutool工具类的DateUtil和LocalDateTimeUtil</div></div><div class="info-2"><div class="info-item-1">原文 目录 java中的Date和LocalDateTime的区别 1.1 设计理念 1.2 功能和特性 1.3 线程安全性 1.4 使用场景 2.1 MySQL 的 DATETIME 类型 2.2 映射关系 hutool工具类的DateUtil和LocalDatetimeUtil工具类 DateUtil使用 LocalDatetimeUtil使用  java中的Date和LocalDateTime的区别 1.1 设计理念   java.time.LocalDateTime  是 Java 8 引入的 java.time 包中的一个类，属于新的日期时间 API（JSR-310）。 它是不可变的、线程安全的，并且专注于本地日期和时间（不包含时区信息）。 设计上更加灵活，提供了丰富的日期时间操作方法，如日期加减、格式化等。    java.util.Date  是 Java 早期的日期时间类，存在于 Java 1.0 中。 它是一个可变类，线程不安全。 同时包含日期和时间信息，但功能较为有限，且存在一些设计上的缺陷（如月份从 0 开始）。    1.2 功能和特性   LocalDa...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-29</div><div class="info-item-2">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</div></div><div class="info-2"><div class="info-item-1">原文 目录 0. 预训练 Pipeline 总览 1. 语料工程：大规模文本数据的采集与治理 1.1 设计目标与约束 1.2 数据源：Common Crawl 与种子扩展策略 1.3 多级数据治理 Pipeline Stage 1: URL-Level Filtering Stage 2: Content Extraction &amp; Boilerplate Removal Stage 3: Language Identification &amp; Filtering Stage 4: Document-Level &amp; Passage-Level Deduplication Stage 5: PII Redaction 1.4 语料统计特征 2. Tokenization：从连续文本到离散符号序列 2.1 问题定义与核心 Trade-off 2.2 编码层级与压缩递进 2.3 Byte Pair Encoding 算法 2.4 Tokenization 的工程特性 3. 神经网络训练：基于 Transformer 的自监督预训练 3.1 训练范式：Causal La...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136286761/" title="线程的介绍和pthread_create的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-26</div><div class="info-item-2">线程的介绍和pthread_create的使用</div></div><div class="info-2"><div class="info-item-1">原文 线程： 线程是轻量级 的进程。 进程：拥有独立的地址空间，拥有PCB,相当于独居 线程：有PCB,但没有独立的地址空间，多个线程共享进程空间，相当于合租 进程可以蜕变为线程 ps -Lf 进程id --&gt;可以查看此进程的线程 线程共享资源：  文件描述符表 每种信号的处理方式 当前工作目录 用户ID和组ID 内存地址空间  线程非共享资源：  线程id 栈 errno变量 信号屏蔽字 调度优先级  特点：  系统分配资源的基本单位是：进程 系统调度进程执行的最小单位是：线程 多个子线程和主线程共享一个地址空间，只有一个相同的PID 通过使用线程号来区分不同的线程 除了栈空间的资源，其余资源都可以共享 主线程和子线程谁先抢到cpu时间片谁先执行  pthread_create函数 函数原型：int pthread_create(pthread_t *thread, const pthread_attr_t *attr,                           void *(*start_routine) (void *), void *arg); 返回值： ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145444543/" title="实现支付宝easy-sdk和微信支付功能以及异步通知"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-08</div><div class="info-item-2">实现支付宝easy-sdk和微信支付功能以及异步通知</div></div><div class="info-2"><div class="info-item-1">原文 目录 使用支付宝的easy-sdk来实现支付功能 1.引入依赖 2.编写配置文件 3.编写属性配置类与yml文件内容相互映射 4.编写代码： 使用微信进行支付 1.环境准备 2.查看文档编写代码 下单生成二维码代码 查询是否交易成功 发送退款请求 查看退款结果 思考：如何主动的知道订单是否交易成功 第一种：使用notify_url请求参数，这是一个通知地址，在进行生成交易二维码操作时向支付宝或者微信提交的请求参数，如果这个订单交易成功，支付包或者微信就会主动回调这个地址的接口方法，进行订单交易成功后的下一部操作。 第二种：我们使用xxl-job定时任务主动轮询在数据库中状态为未支付的订单，然后主动调用query方法来查看此时订单的状态。 现在我们使用微信异步通知的方法 来实现操作 第一步：准备内网穿透 ​编辑 第二步：查看微信文档开始编写代码 1.产生交易二维码时指定回调路径 2.编写回调方法 支付宝异步通知  使用支付宝的easy-sdk来实现支付功能 1.引入依赖 12345&lt;dependency&gt;           &lt;groupId&gt;com....</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142768885/" title="nacos的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-11</div><div class="info-item-2">nacos的使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 安装Nacos 服务注册到nacos 1）引入依赖 2）配置nacos地址 服务分级存储模型 给服务的实例配置特定的集群 配置同集群优先的负载均衡 权重配置 环境隔离 创建namespace 给服务实例指定存在的环境，使用命名空间的ID Nacos与Eureka的区别  安装Nacos Nacos是阿里巴巴的产品，现在是SpringCloud中的一个组件。相比Eureka功能更加丰富，在国内受欢迎程度较高  下载nacos压缩包 然后进行解压  conf下的application.properties文件，配置的默认端口为8848   在bin目录下开启nacos 服务器 单例  startup.cmd -m standalone   密码账号都是nacos  服务注册到nacos Nacos是SpringCloudAlibaba的组件，而SpringCloudAlibaba也遵循SpringCloud中定义的服务注册、服务发现规范。因此使用Nacos和使用Eureka对于微服务来说，同样是使用ribbon负载均衡器组件来选择访问哪一个ip端口，并没有太大区别。 主要...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%9F%E6%88%90%E4%BA%8C%E7%BB%B4%E7%A0%81"><span class="toc-text">生成二维码</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BE%9D%E8%B5%96"><span class="toc-text">依赖</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%B5%8B%E8%AF%95%EF%BC%9A"><span class="toc-text">测试：</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%97%AE%E9%A2%98%EF%BC%9A"><span class="toc-text">问题：</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A0%E5%AF%86%E7%AE%97%E6%B3%95"><span class="toc-text">加密算法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86"><span class="toc-text">1.对称加密</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E9%9D%9E%E5%AF%B9%E7%A7%B0%E5%8A%A0%E5%AF%86"><span class="toc-text">2.非对称加密</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%85%AC%E9%92%A5%EF%BC%88Public-Key%EF%BC%89"><span class="toc-text">公钥（Public Key）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%A7%81%E9%92%A5%EF%BC%88Private-Key%EF%BC%89"><span class="toc-text">私钥（Private Key）</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E4%B8%8D%E5%8F%AF%E9%80%86%E5%8A%A0%E5%AF%86%EF%BC%88%E5%93%88%E5%B8%8C%E7%AE%97%E6%B3%95%EF%BC%89"><span class="toc-text">3.不可逆加密（哈希算法）</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8%E6%94%AF%E4%BB%98%E5%AE%9D%E6%8F%90%E4%BE%9B%E7%9A%84-%E9%80%9A%E7%94%A8sdk-%E8%BF%9B%E8%A1%8C%E6%94%AF%E4%BB%98%E6%93%8D%E4%BD%9C"><span class="toc-text">使用支付宝提供的 通用sdk 进行支付操作</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%87%86%E5%A4%87%E7%8E%AF%E5%A2%83"><span class="toc-text">1.准备环境</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E4%BD%BF%E7%94%A8%E6%89%AB%E7%A0%81%E8%BF%9B%E8%A1%8C%E6%94%AF%E4%BB%98"><span class="toc-text">2.使用扫码进行支付</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BC%96%E5%86%99%E4%BB%A3%E7%A0%81"><span class="toc-text">编写代码</span></a><ol class="toc-child"><li class="toc-item toc-level-5"><a class="toc-link" href="#1-%E7%94%9F%E6%88%90%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%9A%84%E4%BB%A3%E7%A0%81"><span class="toc-text">1.生成二维码的代码</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#2-%E7%BC%96%E5%86%99%E6%9F%A5%E8%AF%A2%E6%94%AF%E4%BB%98%E7%BB%93%E6%9E%9C%E7%9A%84%E4%BB%A3%E7%A0%81"><span class="toc-text">2.编写查询支付结果的代码</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#3-%E7%BC%96%E5%86%99%E5%8F%91%E9%80%81%E9%80%80%E6%AC%BE%E8%AF%B7%E6%B1%82%E7%9A%84%E4%BB%A3%E7%A0%81"><span class="toc-text">3.编写发送退款请求的代码</span></a></li><li class="toc-item toc-level-5"><a class="toc-link" href="#4-%E7%BC%96%E5%86%99%E6%9F%A5%E8%AF%A2%E9%80%80%E6%AC%BE%E7%BB%93%E6%9E%9C%E7%9A%84%E8%AF%B7%E6%B1%82"><span class="toc-text"> 4.编写查询退款结果的请求</span></a></li></ol></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
