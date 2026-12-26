@@ -188,16 +188,25 @@
   isHighlightShrink: false,
   isToc: false,
   pageType: 'home'
-}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background: linear-gradient(125deg, #153a38 0%, #075b53 62%, #0c6d68 100%);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">落落落的技术博客</h1><div id="site-subtitle"><span id="subtitle"></span></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145763811/" title="MongoDB">MongoDB</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-21T04:00:00.000Z" title="发表于 2025-02-21 12:00:00">2025-02-21</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 数据库的种类 关系型数据库 非关系型数据库 MongoDB 1. 简单介绍 2.使用场景： 3.什么时侯选择MongoDB 4.基本概念 (也mysql对比) 5.docker安装mongoDB 6.简单使用mongoDB 库和表的操作 插入数据 更新数据 删除数据 查询数据 索引 使用mongoDB-ui -》studio-3t 下载 连接服务端  数据库的种 类 常见的数据库有关系型数据库，非关系型数据库。 关系型数据库 mysql    关系型数据库：  基于关系模型，数据以表格的形式存储，每个表由行（记录）和列（字段）组成。 表与表之间通过外键等关系进行关联，形成复杂的结构。 数据的结构化程度高，适合存储结构化数据。 强调 ACID（原子性、一致性、隔离性、持久性）特性，确保数据的完整性和一致性。 适合对数据一致性要求较高的场景，如金融交易系统。 适合复杂查询(多表关联等)、事务处理、数据完整性要求高的场景，如企业资源规划（ERP）、金融系统、库存管理等。     非关系型数据库    非关系型数据库：   不依赖于传统的表格结构，有多种类型，包括键值存储（如...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145704759/" title="id生成系统和mp条件简化">id生成系统和mp条件简化</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-18T04:00:00.000Z" title="发表于 2025-02-18 12:00:00">2025-02-18</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 场景引入: 有哪些生成id的方式？ 1.UUID 2.雪花算法方案 3.数据库生成 4.美团Leaf方案 Leaf-segment数据库方案 使用场景： 美团leaf的docker镜像安装 在leaf.properties中配置数据库的信息 创建sl_leaf数据库脚本： 测试： 业务封装 使用 mp-条件简化  场景引入: 我们在业务里需要经常的创建id号，什么是id号？ id号就是在复杂分布式系统中，往往需要对大量的数据和消息进行唯一标识。 如在美团点评的金融、支付、餐饮、酒店、猫眼电影等产品的系统中，数据日渐增长，对数据分库分表后需要有一个唯一ID来标识一条数据或消息，数据库的自增ID显然不能满足需求；特别一点的如订单、骑手、优惠券也都需要有唯一ID做标识。此时一个能够生成全局唯一ID的系统是非常必要的。概括下来，那业务系统对ID号的要求有哪些呢？  全局唯一性：不能出现重复的ID号，既然是唯一标识，这是最基本的要求。 趋势递增：在MySQL InnoDB引擎中使用的是聚集索引，由于多数RDBMS使用B-tree的数据结构来存储索引数据，在主键的选择上面我们应该...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145640108/" title="JSONObject,TreeUtil,EagelMap,BeanUtil使用">JSONObject,TreeUtil,EagelMap,BeanUtil使用</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-15T04:00:00.000Z" title="发表于 2025-02-15 12:00:00">2025-02-15</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 JSONObject的使用 TreeUtil的使用 EagleMap使用 安装 application.yml配置 springboot导入依赖 配置信息 简单使用 如果想获取这个json字符串里面的distance的值 BeanUtil拷贝注意  JSONObject的使用 假如我现在要处理这样的json数据  可以直接使用JSONUtil.parseObj()方法将其解析成 JSONObject对象 1JSONObject jsonObject = JSONUtil.parseObj(msg);  现在要获取里面的值，因为type是字符串 类 型，所以使用getStr(key)方法 12 String type = jsonObject.getStr(&quot;type&quot;);String operation = jsonObject.getStr(&quot;operation&quot;); 获取 数组 类型的值，使用getJSONArray()方法，然后获取下标为0的值，并且强转为JSONObject类型。 1JSONObject content ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145620770/" title="封装neo4j的持久层和服务层">封装neo4j的持久层和服务层</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-14T04:00:00.000Z" title="发表于 2025-02-14 12:00:00">2025-02-14</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 持久层 mp 模仿： 1.抽取出通用的接口类 2.创建自定义的repository接口 服务层 mp 模仿： 1.抽取出一个IService通用服务类 2.创建ServiceImpl类实现IService接口 3.自定义的服务接口 4.创建自定义的服务类 工厂模式 为什么可以使用工厂模式 如何使用工厂模式 枚举类 工厂类 第一种方式：使用switch方式来判断要返回哪一种服务类型 第二种：通过反射来判断 使用工厂模式  这里我来分享以下参考mybatis-plus的格式来封装 neo4j 的持久层，和设计出一个服务层 持久层 mp 这里我们先看以下mp持久层的是如何操作的  可以发现mp抽取出了一个通用的BaseMapper接口，并使用泛型T代指对实体类对象的统一操作  12345678public interface BaseMapper&lt;T&gt; extends Mapper&lt;T&gt; &#123;    int insert(T entity);     int deleteById(Serializable id);     int delet...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145589625/" title="Spring Data Neo4j使用">Spring Data Neo4j使用</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-13T04:00:00.000Z" title="发表于 2025-02-13 12:00:00">2025-02-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 SDN 一.创建工程，导入依赖 二.编写yml配置文件，配置neo4j的密码，和服务端地址 三.编写实体类，与neo4j存储的节点属性一一对应 四.编写实体类，与关系对应 五.基础CURD操作 六.进阶CURD操作（使用JPA自定义方法规则） 七.复杂查询（重点） 与前端的交互dto数据封装 定义Repository cql语句 ​编辑 定义实现类 八.练习 1.实现寻找成本最低的路径 2.实现通用机构中的自定义查询  这里分享以下Spring Data Neo4j的使用方法 Spring Data Neo4j简称SDN，是Spring对Neo4j数据库操作的封装，其底层基于neo4j-java-driver实现。 SDN 一.创建工程，导入依赖 1234567891011121314151617181920212223242526272829303132&lt;!--SDN依赖--&gt;       &lt;dependency&gt;           &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145538158/" title="Neo4j入门">Neo4j入门</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-12T04:00:00.000Z" title="发表于 2025-02-12 12:00:00">2025-02-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 Neo4j Neo4j概述 为什么使用Neo4j Neo4j部署安装 ​编辑Neo4j数据结构 Cypher入门 1.创建数据 2.查询数据 3.关系深度查询（重点） 4.分页查询 5.更新数据 6.删除数据 7.索引  Neo4j Neo4j概述 Neo4j是用Java实现的开源NoSQL图数据库。从2003年开始开发，2007年正式发布第一版，其源码托管于GitHtb。Neo4j作为图数据库中的代表产品，已经在众多的行业项目中进行了应用，如：网络管理、软件分析、组织和项目管理、社交项目等方面。 Neo4j实现了专业数据库级别的图数据模型的存储，提供了完整的数据库特性，包括ACID事务的支持、集群的支持、备份和故障转移等。 Neo4j提供了申明式的查询语言Cypher，它 类 似于关系型数据库中的SQL语言，其具有表现力丰富、使用简单、查询效率高、高扩展性等特点。 它存储的数据大致是这样的：  其中，紫色圆圈是【人】数据，橙色圆圈是【电影】数据，表示人与电影之间参演或导演的数据关系。 为什么使用Neo4j 我们最熟悉的就是mysql关系型数据库，采用行-列的模式存数...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145530209/" title="xxl-job的分片广播">xxl-job的分片广播</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-09T04:00:00.000Z" title="发表于 2025-02-09 12:00:00">2025-02-09</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="content">原文 目录 xxl-job的分片广播 场景引入 xxl-job简介 xxl-job的部署安装 代码编写 1.导入依赖 2.yml文件编写 3.编写xxl-job执行器配置类，维护一个xxl-job执行器的bean 4.编写第一个任务，任务名字叫firstJob 5.进入服务端，增加执行器和任务 ​编辑 6.启动两个服务实例 7.执行任务 8.使用分片广播的任务（重点操作）  xxl-job的分片广播 这里分享以下xxl-job的分片广播的使用 场景引入 在分布式架构下，一个服务往往会部署多个实例来运行我们的业务，如果在这种分布式系统环境下运行任务调度，我们称之为分布式任务调度。 在单体项目中，可以直接使用SpringTask来完成，但如果在集群项目中，不同的项目之间无法知道任务的完成情况。那为什么要使用分布式集群项目，以下是分布式的优点：  分布式系统的特点，并且提高任务的调度处理能力：   并行任务调度    集群部署单个服务，这样就可以多台计算机共同去完成任务调度，我们可以将任务分割为若干个分片，由不同的实例并行执行（这就是分片广播），来提高任务调度的处理效率。    高可用...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145444543/" title="实现支付宝easy-sdk和微信支付功能以及异步通知">实现支付宝easy-sdk和微信支付功能以及异步通知</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-08T04:00:00.000Z" title="发表于 2025-02-08 12:00:00">2025-02-08</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="content">原文 目录 使用支付宝的easy-sdk来实现支付功能 1.引入依赖 2.编写配置文件 3.编写属性配置类与yml文件内容相互映射 4.编写代码： 使用微信进行支付 1.环境准备 2.查看文档编写代码 下单生成二维码代码 查询是否交易成功 发送退款请求 查看退款结果 思考：如何主动的知道订单是否交易成功 第一种：使用notify_url请求参数，这是一个通知地址，在进行生成交易二维码操作时向支付宝或者微信提交的请求参数，如果这个订单交易成功，支付包或者微信就会主动回调这个地址的接口方法，进行订单交易成功后的下一部操作。 第二种：我们使用xxl-job定时任务主动轮询在数据库中状态为未支付的订单，然后主动调用query方法来查看此时订单的状态。 现在我们使用微信异步通知的方法 来实现操作 第一步：准备内网穿透 ​编辑 第二步：查看微信文档开始编写代码 1.产生交易二维码时指定回调路径 2.编写回调方法 支付宝异步通知  使用支付宝的easy-sdk来实现支付功能 1.引入依赖 12345&lt;dependency&gt;           &lt;groupId&gt;com....</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145500266/" title="工厂模式+枚举类的json序列化+redisson的使用">工厂模式+枚举类的json序列化+redisson的使用</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-07T04:00:00.000Z" title="发表于 2025-02-07 12:00:00">2025-02-07</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 这里分享以下工厂模式+反射+IoC容器+多态的妙用 场景引入 环境准备 代码实现 1.设置枚举类来规定有哪些学习方式 2.设置作业的实体对象 3.获取学习方式的接口 4.进行学习的动作，有出题和搜题 5.使用小猿搜题这种学习方式进行的两种学习动作学习，并把这两个处理器都作为bean交给spring管理 ​编辑 6.使用作业帮这种学习方式进行的两种学习动作学习，并把这两个处理器都作为bean交给spring管理 7.重点操作，工厂类对象静态方法的实现 8.service操作 9.测试 好处 枚举类的json序列化和反序列化 json序列化 1.默认情况下 2. 使用 @JsonValue 注解 json反序列化 Redission的使用 1.导入依赖 2.配置yml文件 3.编写配置类，维护一个RedissionClient的bean,用于操作Redisson的客户端 4.开始操作  这里分享以下工厂模式+反射+IoC容器+多态的妙用 场景引入 现在举一个具体的例子，现在有两种学习方式，通过作业帮学习或者通过小猿搜题进行学习，进行搜题时可以选择其中一个应用进行搜题。 我...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/144276725/" title="使用支付宝通用sdk在沙箱环境下完成支付交易">使用支付宝通用sdk在沙箱环境下完成支付交易</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-04T04:00:00.000Z" title="发表于 2025-02-04 12:00:00">2025-02-04</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="content">原文 目录 生成二维码 依赖 测试： 问题： 加密算法 1.对称加密 2.非对称加密 公钥（Public Key） 私钥（Private Key） 3.不可逆加密（哈希算法） 使用支付宝提供的通用sdk进行支付操作 1.准备环境 2.使用扫码进行支付 编写代码 1.生成二维码的代码 2.编写查询支付结果的代码 3.编写发送退款请求的代码 ​编辑 4.编写查询退款结果的请求  生成二维码 使用 Hutool，Hutool是一个Java工具包 类 库，对文件、流、加密解密、转码、正则、线程、XML等JDK方法进行封装，组成各种Util工具类。 同时提供以下组件：    模块 介绍     hutool-aop JDK动态代理封装，提供非IOC下的切面支持   hutool-bloomFilter 布隆过滤，提供一些Hash算法的布隆过滤   hutool-cache 简单缓存实现   hutool-core 核心，包括Bean操作、日期、各种Util等   hutool-cron 定时任务模块，提供类Crontab表达式的定时任务   hutool-crypto 加密解密模块，提供对...</div></div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/csdn-blog/"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/csdn-blog/">1</a><span class="page-number current">2</span><a class="page-number" href="/csdn-blog/page/3/#content-inner">3</a><span class="space">&hellip;</span><a class="page-number" href="/csdn-blog/page/19/#content-inner">19</a><a class="extend next" rel="next" href="/csdn-blog/page/3/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="page" id="body-wrap"><header class="full_page" id="page-header" style="background: linear-gradient(125deg, #153a38 0%, #075b53 62%, #0c6d68 100%);"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="site-info"><h1 id="site-title">落落落的技术博客</h1><div id="site-subtitle"><span id="subtitle"></span></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div class="recent-posts nc" id="recent-posts"><div class="recent-post-items"><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145936413/" title="物流信息的二级缓存">物流信息的二级缓存</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-28T04:00:00.000Z" title="发表于 2025-02-28 12:00:00">2025-02-28</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 物流信息的存储 场景引入 实现存储物流信息和查询物流信息的功能 获取物流信息 ​编辑 多级缓存 什么是多级缓存 ​编辑 Caffeine 使用 驱逐策略 使用caffeine作为物流信息的一级缓存 SpringCache Redis配置 使用 缓存更新问题 redis二级缓存更新 caffeine一级缓存更新问题 测试： 分布式场景下的问题 问题解决 使用 Redis的缓存问题 缓存击穿 说明 解决方案 实现 缓存雪崩 说明 解决方案 实现 缓存穿透 说明 6.3.2、解决方案 6.3.3、布隆过滤器 6.3.4、实现  物流信息的存储 场景引入 在项目开发中，我们需要经常存储物流信息等数据，物流信息有状态、时间、具体信息、快递员姓名、快递员联系方式等信息。 物流信息的特点：  数据量大 查询频率高（签收后查询频率低）  对于数据量大这一个方面，我们可以选择关系型数据库和非 关系型数据库 如果我们要选择mysql这样的关系型数据库，存储这个一个运单的物流信息时，每到一次新的机构节点，我们都需要往表中存入一个新的数据，数据量就十分的庞大。这也是关系性数据库的一个缺点，不...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145773742/" title="spring-data-mongoDB">spring-data-mongoDB</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-25T04:00:00.000Z" title="发表于 2025-02-25 12:00:00">2025-02-25</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 spring-data-mongoDB使用 1.导入mongoDB依赖 2.编写配置文件 3.编写实体类，与mongoDB中的文档相对应，使用@Document注解 4.编写service层方法 一.实现保存方法 二.实现修改方法 三.实现删除方法 四.实现查询方法 项目使用mongoDB实现作业范围 1.实体类 2.业务实现  这里介绍以下spring-data-mongoDB的用法 spring-data-mongoDB使用 1.导入mongoDB依赖 1234&lt;dependency&gt;          &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;          &lt;artifactId&gt;spring-boot-starter-data-mongodb&lt;/artifactId&gt;      &lt;/dependency&gt; 2.编写配置文件 123456789101112spring:  application:    name: sl-express-mo...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145862034/" title="hutool工具类的DateUtil和LocalDateTimeUtil">hutool工具类的DateUtil和LocalDateTimeUtil</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-25T04:00:00.000Z" title="发表于 2025-02-25 12:00:00">2025-02-25</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 java中的Date和LocalDateTime的区别 1.1 设计理念 1.2 功能和特性 1.3 线程安全性 1.4 使用场景 2.1 MySQL 的 DATETIME 类型 2.2 映射关系 hutool工具类的DateUtil和LocalDatetimeUtil工具类 DateUtil使用 LocalDatetimeUtil使用  java中的Date和LocalDateTime的区别 1.1 设计理念   java.time.LocalDateTime  是 Java 8 引入的 java.time 包中的一个类，属于新的日期时间 API（JSR-310）。 它是不可变的、线程安全的，并且专注于本地日期和时间（不包含时区信息）。 设计上更加灵活，提供了丰富的日期时间操作方法，如日期加减、格式化等。    java.util.Date  是 Java 早期的日期时间类，存在于 Java 1.0 中。 它是一个可变类，线程不安全。 同时包含日期和时间信息，但功能较为有限，且存在一些设计上的缺陷（如月份从 0 开始）。    1.2 功能和特性   LocalDa...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145763811/" title="MongoDB">MongoDB</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-21T04:00:00.000Z" title="发表于 2025-02-21 12:00:00">2025-02-21</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 数据库的种类 关系型数据库 非关系型数据库 MongoDB 1. 简单介绍 2.使用场景： 3.什么时侯选择MongoDB 4.基本概念 (也mysql对比) 5.docker安装mongoDB 6.简单使用mongoDB 库和表的操作 插入数据 更新数据 删除数据 查询数据 索引 使用mongoDB-ui -》studio-3t 下载 连接服务端  数据库的种 类 常见的数据库有关系型数据库，非关系型数据库。 关系型数据库 mysql    关系型数据库：  基于关系模型，数据以表格的形式存储，每个表由行（记录）和列（字段）组成。 表与表之间通过外键等关系进行关联，形成复杂的结构。 数据的结构化程度高，适合存储结构化数据。 强调 ACID（原子性、一致性、隔离性、持久性）特性，确保数据的完整性和一致性。 适合对数据一致性要求较高的场景，如金融交易系统。 适合复杂查询(多表关联等)、事务处理、数据完整性要求高的场景，如企业资源规划（ERP）、金融系统、库存管理等。     非关系型数据库    非关系型数据库：   不依赖于传统的表格结构，有多种类型，包括键值存储（如...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145704759/" title="id生成系统和mp条件简化">id生成系统和mp条件简化</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-18T04:00:00.000Z" title="发表于 2025-02-18 12:00:00">2025-02-18</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 场景引入: 有哪些生成id的方式？ 1.UUID 2.雪花算法方案 3.数据库生成 4.美团Leaf方案 Leaf-segment数据库方案 使用场景： 美团leaf的docker镜像安装 在leaf.properties中配置数据库的信息 创建sl_leaf数据库脚本： 测试： 业务封装 使用 mp-条件简化  场景引入: 我们在业务里需要经常的创建id号，什么是id号？ id号就是在复杂分布式系统中，往往需要对大量的数据和消息进行唯一标识。 如在美团点评的金融、支付、餐饮、酒店、猫眼电影等产品的系统中，数据日渐增长，对数据分库分表后需要有一个唯一ID来标识一条数据或消息，数据库的自增ID显然不能满足需求；特别一点的如订单、骑手、优惠券也都需要有唯一ID做标识。此时一个能够生成全局唯一ID的系统是非常必要的。概括下来，那业务系统对ID号的要求有哪些呢？  全局唯一性：不能出现重复的ID号，既然是唯一标识，这是最基本的要求。 趋势递增：在MySQL InnoDB引擎中使用的是聚集索引，由于多数RDBMS使用B-tree的数据结构来存储索引数据，在主键的选择上面我们应该...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145640108/" title="JSONObject,TreeUtil,EagelMap,BeanUtil使用">JSONObject,TreeUtil,EagelMap,BeanUtil使用</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-15T04:00:00.000Z" title="发表于 2025-02-15 12:00:00">2025-02-15</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/">编程与工具</a></span></div><div class="content">原文 目录 JSONObject的使用 TreeUtil的使用 EagleMap使用 安装 application.yml配置 springboot导入依赖 配置信息 简单使用 如果想获取这个json字符串里面的distance的值 BeanUtil拷贝注意  JSONObject的使用 假如我现在要处理这样的json数据  可以直接使用JSONUtil.parseObj()方法将其解析成 JSONObject对象 1JSONObject jsonObject = JSONUtil.parseObj(msg);  现在要获取里面的值，因为type是字符串 类 型，所以使用getStr(key)方法 12 String type = jsonObject.getStr(&quot;type&quot;);String operation = jsonObject.getStr(&quot;operation&quot;); 获取 数组 类型的值，使用getJSONArray()方法，然后获取下标为0的值，并且强转为JSONObject类型。 1JSONObject content ...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145620770/" title="封装neo4j的持久层和服务层">封装neo4j的持久层和服务层</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-14T04:00:00.000Z" title="发表于 2025-02-14 12:00:00">2025-02-14</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 持久层 mp 模仿： 1.抽取出通用的接口类 2.创建自定义的repository接口 服务层 mp 模仿： 1.抽取出一个IService通用服务类 2.创建ServiceImpl类实现IService接口 3.自定义的服务接口 4.创建自定义的服务类 工厂模式 为什么可以使用工厂模式 如何使用工厂模式 枚举类 工厂类 第一种方式：使用switch方式来判断要返回哪一种服务类型 第二种：通过反射来判断 使用工厂模式  这里我来分享以下参考mybatis-plus的格式来封装 neo4j 的持久层，和设计出一个服务层 持久层 mp 这里我们先看以下mp持久层的是如何操作的  可以发现mp抽取出了一个通用的BaseMapper接口，并使用泛型T代指对实体类对象的统一操作  12345678public interface BaseMapper&lt;T&gt; extends Mapper&lt;T&gt; &#123;    int insert(T entity);     int deleteById(Serializable id);     int delet...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145589625/" title="Spring Data Neo4j使用">Spring Data Neo4j使用</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-13T04:00:00.000Z" title="发表于 2025-02-13 12:00:00">2025-02-13</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 SDN 一.创建工程，导入依赖 二.编写yml配置文件，配置neo4j的密码，和服务端地址 三.编写实体类，与neo4j存储的节点属性一一对应 四.编写实体类，与关系对应 五.基础CURD操作 六.进阶CURD操作（使用JPA自定义方法规则） 七.复杂查询（重点） 与前端的交互dto数据封装 定义Repository cql语句 ​编辑 定义实现类 八.练习 1.实现寻找成本最低的路径 2.实现通用机构中的自定义查询  这里分享以下Spring Data Neo4j的使用方法 Spring Data Neo4j简称SDN，是Spring对Neo4j数据库操作的封装，其底层基于neo4j-java-driver实现。 SDN 一.创建工程，导入依赖 1234567891011121314151617181920212223242526272829303132&lt;!--SDN依赖--&gt;       &lt;dependency&gt;           &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145538158/" title="Neo4j入门">Neo4j入门</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-12T04:00:00.000Z" title="发表于 2025-02-12 12:00:00">2025-02-12</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/">数据库与缓存</a></span></div><div class="content">原文 目录 Neo4j Neo4j概述 为什么使用Neo4j Neo4j部署安装 ​编辑Neo4j数据结构 Cypher入门 1.创建数据 2.查询数据 3.关系深度查询（重点） 4.分页查询 5.更新数据 6.删除数据 7.索引  Neo4j Neo4j概述 Neo4j是用Java实现的开源NoSQL图数据库。从2003年开始开发，2007年正式发布第一版，其源码托管于GitHtb。Neo4j作为图数据库中的代表产品，已经在众多的行业项目中进行了应用，如：网络管理、软件分析、组织和项目管理、社交项目等方面。 Neo4j实现了专业数据库级别的图数据模型的存储，提供了完整的数据库特性，包括ACID事务的支持、集群的支持、备份和故障转移等。 Neo4j提供了申明式的查询语言Cypher，它 类 似于关系型数据库中的SQL语言，其具有表现力丰富、使用简单、查询效率高、高扩展性等特点。 它存储的数据大致是这样的：  其中，紫色圆圈是【人】数据，橙色圆圈是【电影】数据，表示人与电影之间参演或导演的数据关系。 为什么使用Neo4j 我们最熟悉的就是mysql关系型数据库，采用行-列的模式存数...</div></div></div><div class="recent-post-item"><div class="recent-post-info no-cover"><a class="article-title" href="/csdn-blog/posts/145530209/" title="xxl-job的分片广播">xxl-job的分片广播</a><div class="article-meta-wrap"><span class="post-meta-date"><i class="far fa-calendar-alt"></i><span class="article-meta-label">发表于</span><time datetime="2025-02-09T04:00:00.000Z" title="发表于 2025-02-09 12:00:00">2025-02-09</time></span><span class="article-meta"><span class="article-meta-separator">|</span><i class="fas fa-inbox"></i><a class="article-meta__categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="content">原文 目录 xxl-job的分片广播 场景引入 xxl-job简介 xxl-job的部署安装 代码编写 1.导入依赖 2.yml文件编写 3.编写xxl-job执行器配置类，维护一个xxl-job执行器的bean 4.编写第一个任务，任务名字叫firstJob 5.进入服务端，增加执行器和任务 ​编辑 6.启动两个服务实例 7.执行任务 8.使用分片广播的任务（重点操作）  xxl-job的分片广播 这里分享以下xxl-job的分片广播的使用 场景引入 在分布式架构下，一个服务往往会部署多个实例来运行我们的业务，如果在这种分布式系统环境下运行任务调度，我们称之为分布式任务调度。 在单体项目中，可以直接使用SpringTask来完成，但如果在集群项目中，不同的项目之间无法知道任务的完成情况。那为什么要使用分布式集群项目，以下是分布式的优点：  分布式系统的特点，并且提高任务的调度处理能力：   并行任务调度    集群部署单个服务，这样就可以多台计算机共同去完成任务调度，我们可以将任务分割为若干个分片，由不同的实例并行执行（这就是分片广播），来提高任务调度的处理效率。    高可用...</div></div></div></div><nav id="pagination"><div class="pagination"><a class="extend prev" rel="prev" href="/csdn-blog/"><i class="fas fa-chevron-left fa-fw"></i></a><a class="page-number" href="/csdn-blog/">1</a><span class="page-number current">2</span><a class="page-number" href="/csdn-blog/page/3/#content-inner">3</a><span class="space">&hellip;</span><a class="page-number" href="/csdn-blog/page/19/#content-inner">19</a><a class="extend next" rel="next" href="/csdn-blog/page/3/#content-inner"><i class="fas fa-chevron-right fa-fw"></i></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-03/" title="Netty 第三课 · Netty 入门">Netty 第三课 · Netty 入门</a><time datetime="2026-12-26T08:00:03.000Z" title="发表于 2026-12-26 16:00:03">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-02/" title="Netty 第二课 · Java NIO 网络编程">Netty 第二课 · Java NIO 网络编程</a><time datetime="2026-12-26T08:00:02.000Z" title="发表于 2026-12-26 16:00:02">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-01/" title="Netty 第一课 · Java NIO 基础">Netty 第一课 · Java NIO 基础</a><time datetime="2026-12-26T08:00:01.000Z" title="发表于 2026-12-26 16:00:01">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div></div></div><div class="card-widget card-categories"><div class="item-headline"><i class="fas fa-folder-open"></i><span>分类</span></div>
           <ul class="card-category-list" id="aside-cat-list">
-            <li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/AI/"><span class="card-category-list-name">AI</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/Java/"><span class="card-category-list-name">Java</span><span class="card-category-list-count">31</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/"><span class="card-category-list-name">Linux 与网络编程</span><span class="card-category-list-count">56</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/"><span class="card-category-list-name">后端工程</span><span class="card-category-list-count">26</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/"><span class="card-category-list-name">数据库与缓存</span><span class="card-category-list-count">32</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/"><span class="card-category-list-name">编程与工具</span><span class="card-category-list-count">35</span></a></li>
-          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/csdn-blog/tags/CSDN/" style="font-size: 1.1em; color: #999">CSDN</a></div></div><div class="card-widget card-archives">
+            <li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/AI/"><span class="card-category-list-name">AI</span><span class="card-category-list-count">2</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/Java/"><span class="card-category-list-name">Java</span><span class="card-category-list-count">34</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/"><span class="card-category-list-name">Linux 与网络编程</span><span class="card-category-list-count">56</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/"><span class="card-category-list-name">后端工程</span><span class="card-category-list-count">26</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/"><span class="card-category-list-name">数据库与缓存</span><span class="card-category-list-count">32</span></a></li><li class="card-category-list-item "><a class="card-category-list-link" href="/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/"><span class="card-category-list-name">编程与工具</span><span class="card-category-list-count">35</span></a></li>
+          </ul></div><div class="card-widget card-tags"><div class="item-headline"><i class="fas fa-tags"></i><span>标签</span></div><div class="card-tag-cloud"><a href="/csdn-blog/tags/CSDN/" style="font-size: 1.5em; color: #99a9bf">CSDN</a> <a href="/csdn-blog/tags/Netty/" style="font-size: 1.1em; color: #999">Netty</a></div></div><div class="card-widget card-archives">
     <div class="item-headline"><i class="fas fa-archive"></i><span>归档</span><a class="card-more-btn" href="/csdn-blog/archives/"
             title="查看更多">
             <i class="fas fa-angle-right"></i>
           </a></div>
   
     <ul class="card-archive-list">
+      
+        <li class="card-archive-list-item">
+          <a class="card-archive-list-link" href="/csdn-blog/archives/2026/12/">
+            <span class="card-archive-list-date">
+              十二月 2026
+            </span>
+            <span class="card-archive-list-count">3</span>
+          </a>
+        </li>
       
         <li class="card-archive-list-item">
           <a class="card-archive-list-link" href="/csdn-blog/archives/2026/03/">
@@ -262,17 +271,8 @@
           </a>
         </li>
       
-        <li class="card-archive-list-item">
-          <a class="card-archive-list-link" href="/csdn-blog/archives/2024/10/">
-            <span class="card-archive-list-date">
-              十月 2024
-            </span>
-            <span class="card-archive-list-count">14</span>
-          </a>
-        </li>
-      
     </ul>
-  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">182</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-26T07:54:00.902Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>window.typedJSFn = {
+  </div><div class="card-widget card-webinfo"><div class="item-headline"><i class="fas fa-chart-line"></i><span>网站信息</span></div><div class="webinfo"><div class="webinfo-item"><div class="item-name">文章数目 :</div><div class="item-count">185</div></div><div class="webinfo-item"><div class="item-name">本站访客数 :</div><div class="item-count" id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">本站总浏览量 :</div><div class="item-count" id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin"></i></div></div><div class="webinfo-item"><div class="item-name">最后更新时间 :</div><div class="item-count" id="last-push-date" data-lastPushDate="2026-12-26T08:17:12.453Z"><i class="fa-solid fa-spinner fa-spin"></i></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>window.typedJSFn = {
   _seq: 0,
   init: str => {
     window.typed = new Typed('#subtitle', Object.assign({
@@ -340,4 +340,368 @@ btf.addGlobalFn('pjaxSendOnce', () => {
 </script><script>function subtitleType () {
   typedJSFn.processSubtitle(["Java 后端、Linux 与 AI 的学习记录"])
 }
-typedJSFn.run(subtitleType)</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
+typedJSFn.run(subtitleType)</script><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}<\/body><\/html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners and stale content before re-rendering
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      const oldError = item.querySelector('.mermaid-error')
+      if (oldError) oldError.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

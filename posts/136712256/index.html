@@ -206,7 +206,7 @@
   isHighlightShrink: false,
   isToc: true,
   pageType: 'post'
-}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">libevent常用的API函数</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">libevent常用的API函数</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-03-14T04:00:00.000Z" title="发表于 2024-03-14 12:00:00">2024-03-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.937Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/136712256">原文</a></p>
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">libevent常用的API函数</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">libevent常用的API函数</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-03-14T04:00:00.000Z" title="发表于 2024-03-14 12:00:00">2024-03-14</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.937Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/">Linux 与网络编程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss/article/details/136712256">原文</a></p>
 <h2 id="libevent-的地基：-event-base">libevent 的地基：-event_base;</h2>
 <p>使用libevent函数之前需要分配一个或多个event_base结构体 ，每个event_base结构体持有一个事件集合，可以检测以确定是哪个事件激活的，event_base相当于epoll红黑树的树根节点。</p>
 <h2 id="常用的API-函数：-1-struct-event-base-event-base-new-void-event-h的337行">常用的API 函数： 1 struct event_base*event_base_new(void);//event.h的337行</h2>
@@ -333,4 +333,368 @@
  */</p>
 </blockquote>
 <p>这两个函数的区别是如果正在执行激活事件的回调函数，那么会在事件回调函数执行结束后终止循环（如果时间tv 为非NULL,那么将等待tv设置的时间后立即结束循环），而  event_base_loopbreak立刻终止循环</p>
-</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/github-avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/136716538/" title="libevent的结构体struct event"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">libevent的结构体struct event</div></div><div class="info-2"><div class="info-item-1">原文 使用libevent 库的步骤： 1 创建根（地基）节点--event_base_new(); 2 设置监听事件和数据可读可写的事件的回调函数 ； 设置了事件对应的回调函数后，当事件产生的时候会自动调用回调函数 3 进入事件循环--event_base_dispatch（）； 相当于while(1),在循环内部等待事件的发生，若有事件发生会触发事件对应的回调函数。 4 释放地基--event_base_free(); 释放地基 libevent的事件驱动结构体 是struct event(epoll使用的结构体是struct epoll_event)。 typedef void  (*event_callback_fn)(evutil_socket_t, short, void *);//回调函数 struct event *event_new(struct event_base *, evutil_socket_t, short, event_callback_fn, void *); 函数说明：event_new负责创建event结构体指针。  /** Allocate...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136691445/" title="本地socket通信服务器，客户端"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">本地socket通信服务器，客户端</div></div><div class="info-2"><div class="info-item-1">原文 创建步骤： 1 创建socket : lfd=unix_socket = socket(AF_UNIX, SOCK_STREAM, 0);//选择tcp 协议 2 绑定： （此结构体 通过 man 7 unix 查看） struct  sockaddr_un serv; bzero(&amp;serv,sizeof(serv)); serv.sun_family=AF_UNIX; strcpy(serv.sun_path,&quot;./serv.sock&quot;);//创建sock文件的路径，该文件最好不存在，否则报错 bind(lfd,(struct sockaddr*)&amp;serv,sizeof(serv)); 3 监听： listen; 4 接收新的客户端连接 cfd=accept(); 5 while(1) { read (); write(); } 6 close(lfd); close(cfd); 服务端 ： 12345678910111213141516171819202122232425262728293031323334353637383940...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/136416021/" title="OSI七层模型&#x2F;TCP四层模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-02</div><div class="info-item-2">OSI七层模型&#x2F;TCP四层模型</div></div><div class="info-2"><div class="info-item-1">原文 协议： 协议是双方共同指定的一组规则，在网络通信中表示通信双方传递数据和解释数据的一组规则。 从A上传文件到服务器B,需要在A和B之间制定一个双方都认可的规则，这个规则就叫文件传输协议，该协议是ftp协议的一个初级版本，后来经过不断的完善，优化，最终形成了一个完整的ftp协议。 注意：协议与具体平台无关。 OSI七层模型： 物理层：双绞线，光纤（传输介质），调用解调器modemn(模数转换，数模转换)，将模拟信号转换为数字信号。 数据链路层：数据校验，定义了网络传输的基本单位-帧，ARP协议，RARP协议。 网络层：定义网络，两台机器之间传输的路径选择点到点的传输，IP协议---路由器。 传输层：传输数据TCP ,UDP协议，定义端到端的传输。 会话层：通过传输层建立数据传输 的通道（建立会话和保持会话） 表示层：编解码，翻译工作 应用层：为客户提供各种应用服务，如email服务，ftp服务，ssh服务，http服务  TCP四层模型： 应用层：对应会话层，表示层，应用层 传输层：对应传输层 网络层：对应网络层 网络接口层：对应物理层，数据链路层 数据传输过程： 在数据发送...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136534569/" title="Linux多线程版本的服务器开发"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-07</div><div class="info-item-2">Linux多线程版本的服务器开发</div></div><div class="info-2"><div class="info-item-1">原文 开发大致步骤： 主线程负责监听，子线程负责通信 1 先创建一个监听文件描述符 lfd--socket(); 2 将lfd于PROT，IP进行绑定--bind(); 3 将lfd变成被动态--listen(); 4 while(1) { int cfd=accpet();//获取一个通信文件描述符 创建子线程--pthread_create(); 将子线程设置为分离状态--pthread_detach(); } 5 close(lfd);//关闭监听文件描述符 实现代码： 123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;unistd.h&gt;#include&lt;sys/type...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/140617427/" title="SpringMVC入门"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-07-25</div><div class="info-item-2">SpringMVC入门</div></div><div class="info-2"><div class="info-item-1">原文 目录 SpringMVC概述 SpringMVC快速入门 第一步：创建Maven工程，并导入相关的依赖 第二步：创建控制器类 第三步：初始化SpringMVC环境 第四步：创建Tomcat的Servlet容器配置类 第五步：导入tomcat插件，并设置war方式打包 第六步：启动 测试 注意：需要在main目录下面新建一个webapp目录 请求路径优化 指定请求方法 请求参数处理 六种常规类型 第一种：普通请求参数 第二种：pojo类型请求参数 第三种：数组类型请求参数 第四种：List集合类型 第五种：map集合类型 日期请求参数传递 文件类型参数传递 1.先导入依赖 2.编写文件解析器，并交给SringMVC管理（第三方bean）使用注解@Bean JSON类型参数传递 第一步：导入解析json对象的依赖 第二步：让SpringMVC开启辅助功能，如日期类型转换，json类型转换 第三步：编写Controller类，并使用注解@RequestBody，一个方法只能使用一次(解析前端传来的json对象) ​编辑 数组类型的pojo类型 处理中文请求乱码问题 1.GET请求...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136436743/" title="socketAPI函数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-04</div><div class="info-item-2">socketAPI函数</div></div><div class="info-2"><div class="info-item-1">原文 int socket (int domain, int type, int protocol); 函数说明：创建socket 函数说明： domain:协议 版本，一般用AF_INET 123456789101112131415161718Name         Purpose                                    Man page      AF_UNIX      Local communication                        unix(7)      AF_LOCAL     Synonym for AF_UNIX      AF_INET      IPv4 Internet protocols                    ip(7)      AF_AX25      Amateur radio AX.25 protocol               ax25(4)      AF_IPX       IPX - Novell protocols      AF_APPLETALK AppleTa...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137474785/" title="java中Collection集合常用的API"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-07</div><div class="info-item-2">java中Collection集合常用的API</div></div><div class="info-2"><div class="info-item-1">原文 Collection集合特点： List系列集合：添加的元素是有序，可重复，有索引。 如：ArrayList,LinekdList:有序，可重复，有索引 Set系列集合：添加的元素是无序，不重复，无索引 如：HashSet:无序，不可重复，无索引 LinkedHashSet:有序，不重复，无索引 TreeSet:按照大小默认升序排序，不重复，无索引 Collection中常用的API: public interface Collection&lt;E&gt;  该 类 是一个接口类 boolean add(E e)  Ensures that this collection contains the specified element (optional operation). Returns true if this collection changed as a result of the call. 添加成功返回trueAPI  void  clear()  Removes all of the elements from this collection (optio...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143258304/" title="es实现自动补全"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-26</div><div class="info-item-2">es实现自动补全</div></div><div class="info-2"><div class="info-item-1">原文 目录 自动补全 拼音分词器 安装拼音分词器 第一步：下载zip包，并解压缩 第二步：去docker找到es-plugins数据卷挂载的位置，并进入这个目录 第三步：把拼音分词器的安装包拖到这个目录下 第四步：重启es 第五步：测试拼音分词器 自定义分词器 如何自定义分词器呢 ​编辑 声明自定义分词器的语法如下： 测试自定义的分词器 总结： 自动补全查询 实现酒店搜索框自动补全 修改酒店索引库的映射结构 修改HotelDoc实体类 批量插入数据到es的hotel库中 自动补全查询的JavaAPI 实现搜索框自动补全 controller service 结果 分析  自动补全 当用户在搜索框输入字符时，我们应该提示出与该字符有关的搜索项，如图：  这种根据用户输入的字母，提示完整词条的功能，就是自动补全了。 因为需要根据拼音字母来推断，因此要用到拼音分词功能。 拼音 分词器 要实现根据字母做补全，就必须对文档按照拼音分词。在 GitHub 上恰好有elasticsearch的拼音分词插件。地址：GitHub - infinilabs/analysis-pinyin: 🛵 T...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#libevent-%E7%9A%84%E5%9C%B0%E5%9F%BA%EF%BC%9A-event-base"><span class="toc-text">libevent 的地基：-event_base;</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E7%9A%84API-%E5%87%BD%E6%95%B0%EF%BC%9A-1-struct-event-base-event-base-new-void-event-h%E7%9A%84337%E8%A1%8C"><span class="toc-text">常用的API 函数： 1 struct event_base*event_base_new(void);&#x2F;&#x2F;event.h的337行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-void-event-base-free-struct-event-base-event-h%E7%9A%84561%E8%A1%8C"><span class="toc-text">2 void event_base_free(struct event_base*);&#x2F;&#x2F;event.h的561行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#int-event-reinit-struct-event-base-base-event-h%E7%9A%84349%E8%A1%8C"><span class="toc-text">int event_reinit(struct event_base *base);&#x2F;&#x2F;event.h的349行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#const-char-event-get-supported-methods-void"><span class="toc-text">const char **event_get_supported_methods(void);</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#const-char-event-base-get-method-const-struct-event-base"><span class="toc-text">const char *event_base_get_method(const struct event_base *);</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#int-event-base-loop-struct-event-base-int-event-h-660%E8%A1%8C"><span class="toc-text">int event_base_loop(struct event_base *, int);&#x2F;&#x2F;event.h 660行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#int-event-base-dispatch-struct-event-base-event-h-364"><span class="toc-text">int event_base_dispatch(struct event_base *);&#x2F;&#x2F;event.h 364</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E6%9D%9F%E5%BE%AA%E7%8E%AF%E7%9A%84API%EF%BC%9A"><span class="toc-text">结束循环的API：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#int-event-base-loopexit-struct-event-base-const-struct-timeval"><span class="toc-text">int event_base_loopexit(struct event_base *, const struct timeval *);</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#int-event-base-loopbreak-struct-event-base"><span class="toc-text">int event_base_loopbreak(struct event_base *);</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/github-avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/136716538/" title="libevent的结构体struct event"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">libevent的结构体struct event</div></div><div class="info-2"><div class="info-item-1">原文 使用libevent 库的步骤： 1 创建根（地基）节点--event_base_new(); 2 设置监听事件和数据可读可写的事件的回调函数 ； 设置了事件对应的回调函数后，当事件产生的时候会自动调用回调函数 3 进入事件循环--event_base_dispatch（）； 相当于while(1),在循环内部等待事件的发生，若有事件发生会触发事件对应的回调函数。 4 释放地基--event_base_free(); 释放地基 libevent的事件驱动结构体 是struct event(epoll使用的结构体是struct epoll_event)。 typedef void  (*event_callback_fn)(evutil_socket_t, short, void *);//回调函数 struct event *event_new(struct event_base *, evutil_socket_t, short, event_callback_fn, void *); 函数说明：event_new负责创建event结构体指针。  /** Allocate...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136691445/" title="本地socket通信服务器，客户端"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">本地socket通信服务器，客户端</div></div><div class="info-2"><div class="info-item-1">原文 创建步骤： 1 创建socket : lfd=unix_socket = socket(AF_UNIX, SOCK_STREAM, 0);//选择tcp 协议 2 绑定： （此结构体 通过 man 7 unix 查看） struct  sockaddr_un serv; bzero(&amp;serv,sizeof(serv)); serv.sun_family=AF_UNIX; strcpy(serv.sun_path,&quot;./serv.sock&quot;);//创建sock文件的路径，该文件最好不存在，否则报错 bind(lfd,(struct sockaddr*)&amp;serv,sizeof(serv)); 3 监听： listen; 4 接收新的客户端连接 cfd=accept(); 5 while(1) { read (); write(); } 6 close(lfd); close(cfd); 服务端 ： 12345678910111213141516171819202122232425262728293031323334353637383940...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/135896842/" title="Linux中的知识点"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-01-28</div><div class="info-item-2">Linux中的知识点</div></div><div class="info-2"><div class="info-item-1">原文 一：shell 的概念 1： 用户在终端输入命令，由shell命令解析器对命令进行解析，解析成内核能够识别的指令，然后由内核执行命令，最终由终端显示命令执行的结果给用户。 shell命令解析器相当于应用层和内核层的翻译官。 2： 常用的命令解析器： /bin/bash 在终端输入echo  $SHELL可以查看当前系统使用shell。 输入cat /etc/shells可以查看有多少种shell。 以下是输出结果 /bin/sh /bin/bash /usr/bin/bash /bin/rbash /usr/bin/rbash /bin/dash /usr/bin/dash 3： linux 的快捷键 1.tab键：1补齐命令 如：输入I然后按下tab键，会显示所有以I开头的命令。 2补齐文件（包含目录和文件） 如：如果在执行ls ,然后按下tab键，会显示当前目录下的所有文件。 2.使用history命令可以查看用户输入的所有命令。 3.光标 移动到头部：ctrl+a. 尾部：ctrl+e. 4.删除光标前所有内容：ctrl+u. 删除光标后所有内容：ctrl+k. 二：...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145640108/" title="JSONObject,TreeUtil,EagelMap,BeanUtil使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-15</div><div class="info-item-2">JSONObject,TreeUtil,EagelMap,BeanUtil使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 JSONObject的使用 TreeUtil的使用 EagleMap使用 安装 application.yml配置 springboot导入依赖 配置信息 简单使用 如果想获取这个json字符串里面的distance的值 BeanUtil拷贝注意  JSONObject的使用 假如我现在要处理这样的json数据  可以直接使用JSONUtil.parseObj()方法将其解析成 JSONObject对象 1JSONObject jsonObject = JSONUtil.parseObj(msg);  现在要获取里面的值，因为type是字符串 类 型，所以使用getStr(key)方法 12 String type = jsonObject.getStr(&quot;type&quot;);String operation = jsonObject.getStr(&quot;operation&quot;); 获取 数组 类型的值，使用getJSONArray()方法，然后获取下标为0的值，并且强转为JSONObject类型。 1JSONObject content ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142683983/" title="nginx"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-03</div><div class="info-item-2">nginx</div></div><div class="info-2"><div class="info-item-1">原文 目录 nginx nginx概述 nginx的下载 nginx的命令使用 一.配置环境变量 二.常用命令 nginx应用 一.配置文件接口 ​编辑 二.部署静态资源 三.测试 反向代理 1). 正向代理 2). 反向代理 负载均衡 在nginx中配置负载均衡 负载均衡策略 权重的配置： docker 安装nginx 下载nginx 创建Nginx配置文件 创建Nginx容器 nginx部署前端项目 一.前端资源打包 二.Nginx部署静态资源 三. 配置反向代理 linux基于docker配置后端项目 第一步:在父工程创建docker目录，用于保存jar包和dockerfile文件 第二步:修改两个子工程的打包位置和jar包名称 第三步:测试打包 第四步:dockerfile文件编写 第五步:在docker目录下定义docker-compose.yml文件 第六步:先在linux拉取代码，使用maven生成jar包 部署说明 在docker目录下创建bootStart.sh文件 在dokcer 目录下执行脚本文件 使用以下命令来查看容器的日志  nginx nginx概述 ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142184105/" title="xxl-job"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-13</div><div class="info-item-2">xxl-job</div></div><div class="info-2"><div class="info-item-1">原文 目录 XXL-JOB XXL-JOB概述 配置xxl-job-admin(xxl-job管理系统) 1. 使用数据库初始化脚本生成xxl-job所需要的数据库表 2.基于docker布置xxl-job-admin 3.基于windows主机访问xxl-job-admin服务 配置xxl-job任务 1.springboot导入xxl-job依赖 2.配置application连接xxl-job-admin(通过心跳端口让xxl-job-admin来管理不同的xxl-job) 3.通过XxlJobConfig配置类加载配置信息，实现xxljob相关资源的初始化工作 4.配置任务（通过@xxlJob注解） 5.启动springboot项目（xxl-job执行器启动） 在xxl-job-admin管理xxl-job(执行器) 1.在手动xxl-job-admin手动添加执行器 2.在xxl-job-admin手动添加任务执行器 3.启动任务执行器 cron表达式 cron表达式时间取值范围： cron表达式语法 cron表达式阅读练习 使用xxl-job来定时采集股票数据 1.定...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145589625/" title="Spring Data Neo4j使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-13</div><div class="info-item-2">Spring Data Neo4j使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 SDN 一.创建工程，导入依赖 二.编写yml配置文件，配置neo4j的密码，和服务端地址 三.编写实体类，与neo4j存储的节点属性一一对应 四.编写实体类，与关系对应 五.基础CURD操作 六.进阶CURD操作（使用JPA自定义方法规则） 七.复杂查询（重点） 与前端的交互dto数据封装 定义Repository cql语句 ​编辑 定义实现类 八.练习 1.实现寻找成本最低的路径 2.实现通用机构中的自定义查询  这里分享以下Spring Data Neo4j的使用方法 Spring Data Neo4j简称SDN，是Spring对Neo4j数据库操作的封装，其底层基于neo4j-java-driver实现。 SDN 一.创建工程，导入依赖 1234567891011121314151617181920212223242526272829303132&lt;!--SDN依赖--&gt;       &lt;dependency&gt;           &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/137607936/" title="java中的Map集合"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-04-10</div><div class="info-item-2">java中的Map集合</div></div><div class="info-2"><div class="info-item-1">原文 Map集合： 里面保留的数据是成对存在的，称之为双列集合，存储的数据，我们叫键值对。之前学的Collection集合叫单列集合。 特点：   可以存储两个元素（键值对元素） key元素不能重复，value元素可以重复 一个key元素只能对应一个value元素 存取元素不保证顺序 没有索引   java .util.Map（接口类） HashMap：（哈希表） LinkedHashMap(链表+哈希表) TreeMap:底层是红黑树 Map中常用的方法： V put(K key, V value)  Associates the specified value with the specified key in this map (optional operation). 把指定的键与指定的值添加到Map集合  V remove(Object key)  Removes the mapping for a key from this map if it is present (optional operation). 把指定的键 所对应的键值对元素在Map集合中删除，返回被删...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#libevent-%E7%9A%84%E5%9C%B0%E5%9F%BA%EF%BC%9A-event-base"><span class="toc-text">libevent 的地基：-event_base;</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E7%94%A8%E7%9A%84API-%E5%87%BD%E6%95%B0%EF%BC%9A-1-struct-event-base-event-base-new-void-event-h%E7%9A%84337%E8%A1%8C"><span class="toc-text">常用的API 函数： 1 struct event_base*event_base_new(void);&#x2F;&#x2F;event.h的337行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#2-void-event-base-free-struct-event-base-event-h%E7%9A%84561%E8%A1%8C"><span class="toc-text">2 void event_base_free(struct event_base*);&#x2F;&#x2F;event.h的561行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#int-event-reinit-struct-event-base-base-event-h%E7%9A%84349%E8%A1%8C"><span class="toc-text">int event_reinit(struct event_base *base);&#x2F;&#x2F;event.h的349行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#const-char-event-get-supported-methods-void"><span class="toc-text">const char **event_get_supported_methods(void);</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#const-char-event-base-get-method-const-struct-event-base"><span class="toc-text">const char *event_base_get_method(const struct event_base *);</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#int-event-base-loop-struct-event-base-int-event-h-660%E8%A1%8C"><span class="toc-text">int event_base_loop(struct event_base *, int);&#x2F;&#x2F;event.h 660行</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#int-event-base-dispatch-struct-event-base-event-h-364"><span class="toc-text">int event_base_dispatch(struct event_base *);&#x2F;&#x2F;event.h 364</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%BB%93%E6%9D%9F%E5%BE%AA%E7%8E%AF%E7%9A%84API%EF%BC%9A"><span class="toc-text">结束循环的API：</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#int-event-base-loopexit-struct-event-base-const-struct-timeval"><span class="toc-text">int event_base_loopexit(struct event_base *, const struct timeval *);</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#int-event-base-loopbreak-struct-event-base"><span class="toc-text">int event_base_loopbreak(struct event_base *);</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-03/" title="Netty 第三课 · Netty 入门">Netty 第三课 · Netty 入门</a><time datetime="2026-12-26T08:00:03.000Z" title="发表于 2026-12-26 16:00:03">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-02/" title="Netty 第二课 · Java NIO 网络编程">Netty 第二课 · Java NIO 网络编程</a><time datetime="2026-12-26T08:00:02.000Z" title="发表于 2026-12-26 16:00:02">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-01/" title="Netty 第一课 · Java NIO 基础">Netty 第一课 · Java NIO 基础</a><time datetime="2026-12-26T08:00:01.000Z" title="发表于 2026-12-26 16:00:01">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}<\/body><\/html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners and stale content before re-rendering
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      const oldError = item.querySelector('.mermaid-error')
+      if (oldError) oldError.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>

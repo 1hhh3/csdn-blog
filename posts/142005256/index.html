@@ -206,7 +206,7 @@
   isHighlightShrink: false,
   isToc: true,
   pageType: 'post'
-}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">使用rabbitmq发送消息和caffeineCache保存本地</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">使用rabbitmq发送消息和caffeineCache保存本地</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-09-08T04:00:00.000Z" title="发表于 2024-09-08 12:00:00">2024-09-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.906Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142005256">原文</a></p>
+}</script><link rel="stylesheet" href="/csdn-blog/css/archive.css"><meta name="generator" content="Hexo 8.1.2"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="site-data text-center"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="not-top-img" id="page-header"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/csdn-blog/"><span class="site-name">落落落的技术博客</span></a><a class="nav-page-title" href="/csdn-blog/"><span class="site-name">使用rabbitmq发送消息和caffeineCache保存本地</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/csdn-blog/"><i class="fa-fw fas fa-house"></i><span> 首页</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/archives/"><i class="fa-fw fas fa-clock"></i><span> 时间轴</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/csdn-blog/about/"><i class="fa-fw fas fa-circle-info"></i><span> 关于</span></a></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fa-fw fas fa-arrow-up-right-from-square"></i><span> CSDN</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav></header><main class="layout" id="content-inner"><div id="post"><div id="post-info"><h1 class="post-title">使用rabbitmq发送消息和caffeineCache保存本地</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2024-09-08T04:00:00.000Z" title="发表于 2024-09-08 12:00:00">2024-09-08</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-26T02:03:10.906Z" title="更新于 2026-12-26 10:03:10">2026-12-26</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/">后端工程</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv" id="" data-flag-title=""><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">浏览量:</span><span id="busuanzi_value_page_pv"><i class="fa-solid fa-spinner fa-spin"></i></span></span></div></div></div><article class="container post-content" id="article-container"><p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142005256">原文</a></p>
 <p><strong>目录</strong></p>
 <p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142005256#t0">使用stock_job工程采集到国内大盘的最新交易时间的信息并插入数据库，使用rabbitmq发送消息</a></p>
 <p><a target="_blank" rel="noopener" href="https://wwwhhh.blog.csdn.net/article/details/142005256#t1">1.导入依赖</a></p>
@@ -268,4 +268,368 @@
 <h4 id="成功缓存key为innerMarketInfosKey">成功缓存key为innerMarketInfosKey</h4>
 <h4 id="的数据">的数据</h4>
 <p><img src="/csdn-blog/media/csdn/4a792ad9046f20d1c3d3c3dd.png" alt=""></p>
-</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/github-avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/142184105/" title="xxl-job"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">xxl-job</div></div><div class="info-2"><div class="info-item-1">原文 目录 XXL-JOB XXL-JOB概述 配置xxl-job-admin(xxl-job管理系统) 1. 使用数据库初始化脚本生成xxl-job所需要的数据库表 2.基于docker布置xxl-job-admin 3.基于windows主机访问xxl-job-admin服务 配置xxl-job任务 1.springboot导入xxl-job依赖 2.配置application连接xxl-job-admin(通过心跳端口让xxl-job-admin来管理不同的xxl-job) 3.通过XxlJobConfig配置类加载配置信息，实现xxljob相关资源的初始化工作 4.配置任务（通过@xxlJob注解） 5.启动springboot项目（xxl-job执行器启动） 在xxl-job-admin管理xxl-job(执行器) 1.在手动xxl-job-admin手动添加执行器 2.在xxl-job-admin手动添加任务执行器 3.启动任务执行器 cron表达式 cron表达式时间取值范围： cron表达式语法 cron表达式阅读练习 使用xxl-job来定时采集股票数据 1.定...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141969782/" title="使用RestTemplate获取国内大盘股票数据的基本信息并存入数据库中"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">使用RestTemplate获取国内大盘股票数据的基本信息并存入数据库中</div></div><div class="info-2"><div class="info-item-1">原文 目录 使用RestTemplate获取国内大盘股票数据的基本信息并存入数据库中 第一步：导入RestTemplate依赖，并配置RestTemplate让其加入到SpringIoC容器中 第二步：在yml文件定义股票的相关参数 第三步：向新浪网发送请求，获取国内大盘股票的JS格式数据 第四步：使用正则表达式解析JS数据格式，并把解析后的数据封装到entity对象中 第五步：使用mybatis把entities集合批量入库 mapper mapperXml文件 第六步：查看数据库是否插入成功 把JS数据封装成entity类对象的功能抽取出来，成为一个工具类 在配置类中把工具类交给bean管理，并给成员变量进行依赖注入 使用RestTemplate获取国内A股股票的基本信息，并存入数据库 返回的个股JS数据 查询思路：我们把查询到的A股个股股票编码进行分组，15个股票编码一组，使用foreach方法进行循环 查询所有个股股票编码实现 总体业务实现 mapper mapperXml 结果：​编辑 使用RestTemplate获取国内板块的信息，并存入数据库 返回的JS数据 解析思...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/141270673/" title="Redis的数据类型及操作命令"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-08-17</div><div class="info-item-2">Redis的数据类型及操作命令</div></div><div class="info-2"><div class="info-item-1">原文 目录 Redis数据类型 字符串类型string 1.set命令 2.get命令 3.del命令 4.setex命令 5.expire命令 6.setnx命令 补充 操作示例 hash类型 1.hset命令 2.hget命令 3.hmset命令 4.hmget命令 5.hdel命令 6.hgetall命令 7.hkeys命令 8.hvals命令 示例 List类型 1.lpush命令 2.rpush命令 3.lpop命令 4.rpop命令 5.lrange命令 6.lindex命令 7.lset命令 8.llen命令 9.brpop命令 10.lrem命令 示例 set类型 1.sadd命令 2.smembers命令 3.sismember命令 4.srem命令 5.sinter命令 6.scard命令 实例 sorted set类型（zset类型） 1.zadd命令 2.zrange命令 3.zrevrange命令 4.zrem命令 5.zcard命令 6.zrank命令 7.zsocre命令 示例 其他常用命令 1.keys命令 2.del命令 3.exists命令 4...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/138391088/" title="java中的动态代理和xml文件解析（使用DOM4J）"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-02</div><div class="info-item-2">java中的动态代理和xml文件解析（使用DOM4J）</div></div><div class="info-2"><div class="info-item-1">原文 12345678910111213141516171819202122232425262728293031323334353637383940414243444546474849505152535455565758596061626364656667686970717273public class user &#123;    private int id;    private String name;     public user() &#123;    &#125;     public user(int id, String name) &#123;        this.id = id;        this.name = name;    &#125;     public int getId() &#123;        return id;    &#125;     public void setId(int id) &#123;        this.id = id;    &#125;     public String getName() ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136121161/" title="Linux中sigaction函数和SIGCHLD信号的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-15</div><div class="info-item-2">Linux中sigaction函数和SIGCHLD信号的使用</div></div><div class="info-2"><div class="info-item-1">原文 sigaction函数： 函数说明：注册一个信号处理函数 函数原型：int sigaction(int signum, const struct sigaction *act,                      struct sigaction *oldact); 函数参数：  signum:捕捉的信号 act:传入参数，新的处理方式 oldact:传出参数，旧的处理方式  123456789The sigaction structure is defined as something like:          struct sigaction &#123;              void     (*sa_handler)(int);//信号处理函数              void     (*sa_sigaction)(int, siginfo_t *, void *);              sigset_t   sa_mask;//信号处理函数执行期间需要阻塞的信号，信号处理函数结束后，就不阻塞了              int      ...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145500266/" title="工厂模式+枚举类的json序列化+redisson的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-07</div><div class="info-item-2">工厂模式+枚举类的json序列化+redisson的使用</div></div><div class="info-2"><div class="info-item-1">原文 目录 这里分享以下工厂模式+反射+IoC容器+多态的妙用 场景引入 环境准备 代码实现 1.设置枚举类来规定有哪些学习方式 2.设置作业的实体对象 3.获取学习方式的接口 4.进行学习的动作，有出题和搜题 5.使用小猿搜题这种学习方式进行的两种学习动作学习，并把这两个处理器都作为bean交给spring管理 ​编辑 6.使用作业帮这种学习方式进行的两种学习动作学习，并把这两个处理器都作为bean交给spring管理 7.重点操作，工厂类对象静态方法的实现 8.service操作 9.测试 好处 枚举类的json序列化和反序列化 json序列化 1.默认情况下 2. 使用 @JsonValue 注解 json反序列化 Redission的使用 1.导入依赖 2.配置yml文件 3.编写配置类，维护一个RedissionClient的bean,用于操作Redisson的客户端 4.开始操作  这里分享以下工厂模式+反射+IoC容器+多态的妙用 场景引入 现在举一个具体的例子，现在有两种学习方式，通过作业帮学习或者通过小猿搜题进行学习，进行搜题时可以选择其中一个应用进行搜题。 我...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136747814/" title="libevent中bufferevent事件及常用的API函数"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-03-16</div><div class="info-item-2">libevent中bufferevent事件及常用的API函数</div></div><div class="info-2"><div class="info-item-1">原文 自带buffer的事件-bufferevent bufferevent实际上也是一个event，只不过比普通的event高级，他的内部有两个缓冲区，以及一个文件描述符（网络套接字 ）。一个网络套接字有读写两个缓冲区，bufferevent同样也带有两个缓冲区。所以有四个缓冲区。  bufferevent的读事件回调触发时机： 当数据由内核的读缓冲区到bufferevent的读缓存区时，会触发bufferevent的读事件回调，需要注意的是：数据由内核到bufferevent的过程不是用户程序执行的，而是bufferevent内部操作的。 bufferevent的写事件回调函数 触发时机： 当用户程序将数据写到bufferevent的写缓冲区之后，bufferevent会自动触发写事件回调函数。需要注意的是：数据由bufferevent到内核的过程不是用户程序执行的，而是bufferevent内部操作的。 事件回调： 当bufferevent绑定的socket 连接，断开或者异常的时候触发事件回调。 bufferevent常用的API 函数： struct buffereve...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136054239/" title="linux中dup&#x2F;dup2&#x2F;fcntl函数的简单使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-08</div><div class="info-item-2">linux中dup&#x2F;dup2&#x2F;fcntl函数的简单使用</div></div><div class="info-2"><div class="info-item-1">原文 dup函数： 作用：复制文件描述符 原型：int dup(int oldfd); oldfd是要复制的文件描述符 函数返回值： 成功返回最小且未被占用的文件描述符 失败返回-1 newfd =dup(int oldfd); 注意：在调用dup函数时，newfd和oldfd都指向了同一个文件，内核区会在内部维护一个计数，此时计数为2，当close一个文件描述符之后，这个计数会变成1，只有当计数为0时，文件才会真正被关闭。验证newfd和oldfd指向同一个文件的操作：通过oldfd写，newfd读，内容一致则可以验证指向同一个文件。 这是我写的dup.c文件来验证：  编译后可证：  因此可知：newfd和oldfd的值不一样，指向的文件一样。 dup2函数： 函数原型：int dup2(int oldfd, int newfd); 注意：当调用dup2函数时 假如newfd原先已经打开了一个文件，则会先关闭这个文件，然后会指向了和oldfd相同的文件。 若newfd原先没有打开文件，则newfd直接指向和oldfd相同的文件。 验证：打开两个文件得到newfd和oldfd,...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">182</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">1</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8stock-job%E5%B7%A5%E7%A8%8B%E9%87%87%E9%9B%86%E5%88%B0%E5%9B%BD%E5%86%85%E5%A4%A7%E7%9B%98%E7%9A%84%E6%9C%80%E6%96%B0%E4%BA%A4%E6%98%93%E6%97%B6%E9%97%B4%E7%9A%84%E4%BF%A1%E6%81%AF%E5%B9%B6%E6%8F%92%E5%85%A5%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%8C%E4%BD%BF%E7%94%A8rabbitmq%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF"><span class="toc-text">使用stock_job工程采集到国内大盘的最新交易时间的信息并插入数据库，使用rabbitmq发送消息</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%AF%BC%E5%85%A5%E4%BE%9D%E8%B5%96"><span class="toc-text">1.导入依赖</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%BC%96%E5%86%99yml%E6%96%87%E4%BB%B6%EF%BC%8C%E9%85%8D%E7%BD%AE%E8%BF%9E%E6%8E%A5rabbitmq%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="toc-text">2.编写yml文件，配置连接rabbitmq的信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E7%BC%96%E5%86%99mq%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%8C%E7%94%9F%E6%88%90%E4%BA%A4%E6%8D%A2%E6%9C%BA%EF%BC%8C%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97%EF%BC%8C%E5%B9%B6%E5%B0%86%E4%BB%96%E4%BB%AC%E7%BB%91%E5%AE%9A"><span class="toc-text">3.编写mq的配置类，生成交换机，消息队列，并将他们绑定</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E9%87%87%E9%9B%86%E6%9C%80%E6%96%B0%E5%88%B0%E6%9C%80%E6%96%B0%E7%9A%84%E5%9B%BD%E5%86%85%E5%A4%A7%E7%9B%98%E6%95%B0%E6%8D%AE%E4%BF%A1%E6%81%AF%EF%BC%8C%E5%B9%B6%E6%8F%92%E5%85%A5%E5%88%B0%E6%95%B0%E6%8D%AE%E6%97%B6%E6%97%B6%EF%BC%8C%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF"><span class="toc-text">4.采集最新到最新的国内大盘数据信息，并插入到数据时时，发送消息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%9F%A5%E7%9C%8B%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%E6%B6%88%E6%81%AF"><span class="toc-text">5.查看消息队列是否存在消息</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8stock-backend%E5%B7%A5%E7%A8%8B%E4%B8%AD%E5%AE%9A%E4%B9%89%E6%B6%88%E6%81%AF%E7%9B%91%E5%90%AC%E7%B1%BB%EF%BC%8C%E5%B9%B6%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98"><span class="toc-text">在stock_backend工程中定义消息监听类，并配置本地缓存</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%AF%BC%E5%85%A5mq%E4%BE%9D%E8%B5%96%E5%92%8C-caffeine"><span class="toc-text">1.导入mq依赖和 caffeine</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%BC%96%E5%86%99yml%E6%96%87%E4%BB%B6"><span class="toc-text">2.编写yml文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E7%BC%96%E5%86%99caffeine%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%8C%E5%92%8Cmq%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB"><span class="toc-text">3.编写caffeine的配置类，和mq的配置类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%BC%96%E5%86%99%E6%B6%88%E6%81%AF%E7%9B%91%E5%90%AC%E7%B1%BB"><span class="toc-text">4.编写消息监听类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-stockService-getInnerMarket-%E6%96%B9%E6%B3%95"><span class="toc-text">5. stockService.getInnerMarket()方法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-debug-%E5%90%AF%E5%8A%A8SpringBoot%E5%BC%95%E5%AF%BC%E7%B1%BB"><span class="toc-text">6. debug 启动SpringBoot引导类</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E5%8A%A8%E8%B7%B3%E5%88%B0%E6%B6%88%E6%81%AF%E7%9B%91%E5%90%AC%E7%B1%BB"><span class="toc-text">自动跳到消息监听类</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B8%85%E7%A9%BA%E7%BC%93%E5%AD%98%EF%BC%8C%E7%84%B6%E5%90%8E%E8%B0%83%E7%94%A8mapper%E6%96%B9%E6%B3%95%E9%87%8D%E6%96%B0%E5%90%91%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2%E6%9C%80%E6%96%B0%E7%9A%84%E5%9B%BD%E5%86%85%E5%A4%A7%E7%9B%98%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E9%87%8D%E6%96%B0%E4%BF%9D%E5%AD%98%E5%88%B0%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98%E4%B8%AD"><span class="toc-text">清空缓存，然后调用mapper方法重新向数据库查询最新的国内大盘数据，再重新保存到本地缓存中</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8BcaffeineCache%E6%88%90%E5%91%98%E5%8F%98%E9%87%8F%E7%9A%84%E5%80%BC"><span class="toc-text"> 查看caffeineCache成员变量的值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%88%90%E5%8A%9F%E7%BC%93%E5%AD%98key%E4%B8%BAinnerMarketInfosKey"><span class="toc-text">成功缓存key为innerMarketInfosKey</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="toc-text">的数据</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155713949/" title="Agent表设计">Agent表设计</a><time datetime="2025-12-08T04:00:00.000Z" title="发表于 2025-12-08 12:00:00">2025-12-08</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/150011320/" title="SpringAI">SpringAI</a><time datetime="2025-08-07T04:00:00.000Z" title="发表于 2025-08-07 12:00:00">2025-08-07</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/146248533/" title="nexus的使用">nexus的使用</a><time datetime="2025-03-14T04:00:00.000Z" title="发表于 2025-03-14 12:00:00">2025-03-14</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
+</article><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/csdn-blog/tags/CSDN/">CSDN</a></div><div class="post-share"><div class="social-share" data-image="/csdn-blog/media/github-avatar.png" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/butterfly-extsrc@1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/csdn-blog/posts/142184105/" title="xxl-job"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">xxl-job</div></div><div class="info-2"><div class="info-item-1">原文 目录 XXL-JOB XXL-JOB概述 配置xxl-job-admin(xxl-job管理系统) 1. 使用数据库初始化脚本生成xxl-job所需要的数据库表 2.基于docker布置xxl-job-admin 3.基于windows主机访问xxl-job-admin服务 配置xxl-job任务 1.springboot导入xxl-job依赖 2.配置application连接xxl-job-admin(通过心跳端口让xxl-job-admin来管理不同的xxl-job) 3.通过XxlJobConfig配置类加载配置信息，实现xxljob相关资源的初始化工作 4.配置任务（通过@xxlJob注解） 5.启动springboot项目（xxl-job执行器启动） 在xxl-job-admin管理xxl-job(执行器) 1.在手动xxl-job-admin手动添加执行器 2.在xxl-job-admin手动添加任务执行器 3.启动任务执行器 cron表达式 cron表达式时间取值范围： cron表达式语法 cron表达式阅读练习 使用xxl-job来定时采集股票数据 1.定...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/141969782/" title="使用RestTemplate获取国内大盘股票数据的基本信息并存入数据库中"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">使用RestTemplate获取国内大盘股票数据的基本信息并存入数据库中</div></div><div class="info-2"><div class="info-item-1">原文 目录 使用RestTemplate获取国内大盘股票数据的基本信息并存入数据库中 第一步：导入RestTemplate依赖，并配置RestTemplate让其加入到SpringIoC容器中 第二步：在yml文件定义股票的相关参数 第三步：向新浪网发送请求，获取国内大盘股票的JS格式数据 第四步：使用正则表达式解析JS数据格式，并把解析后的数据封装到entity对象中 第五步：使用mybatis把entities集合批量入库 mapper mapperXml文件 第六步：查看数据库是否插入成功 把JS数据封装成entity类对象的功能抽取出来，成为一个工具类 在配置类中把工具类交给bean管理，并给成员变量进行依赖注入 使用RestTemplate获取国内A股股票的基本信息，并存入数据库 返回的个股JS数据 查询思路：我们把查询到的A股个股股票编码进行分组，15个股票编码一组，使用foreach方法进行循环 查询所有个股股票编码实现 总体业务实现 mapper mapperXml 结果：​编辑 使用RestTemplate获取国内板块的信息，并存入数据库 返回的JS数据 解析思...</div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/csdn-blog/posts/138324533/" title="jdbc的工具类和三层架构模型"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-05-01</div><div class="info-item-2">jdbc的工具类和三层架构模型</div></div><div class="info-2"><div class="info-item-1">原文 jdbc工具 类 由于JDBC的注册驱动，连接数据库，关闭资源的步骤是相同的，所以我们可以写一个JDBC工具类。 1234567891011121314151617181920212223242526272829303132333435363738394041424344454647484950515253545556/*工具类：私有化构造方法提供静态方法 */public class jdbcUtil &#123;    private final static String DRIVER = &quot;com.mysql.cj.jdbc.Driver&quot;;    private final static String URL = &quot;jdbc:mysql://127.0.0.1:3306/mysql_day2&quot;;    private final static String NAME = &quot;root&quot;;    private final static String PASSWORD = &quot;123456&quot;...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136087075/" title="Linux中ps&#x2F;kill&#x2F;execl的使用"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-09</div><div class="info-item-2">Linux中ps&#x2F;kill&#x2F;execl的使用</div></div><div class="info-2"><div class="info-item-1">原文 ps命令： ps -aus或者ps -ajx或者 **ps -ef可以查看有哪些进程。**加上 | grep &quot;xxx&quot; 可以查看名为”xxx&quot;的进程。 ps -aus | grep &quot;xxx&quot; kill命令： kill -9 pid 杀死某个进程 kill -l 查看系统有哪些信号 execl函数： 如果想在一个进程内部执行系统命令或者应用程序，优先应该想到如下方式： 先fork()，然后在子进程里面执行execl拉起可执行程序或者命令。 调用execl函数后，子进程的代码段会被替代。 但是子进程的地址空间没有变化，子进程的PID也没有变换。 函数原型： int execl(const char *pathname, const char *arg, .../* (char  *) NULL */);  path :要执行程序的路径 变参 arg:要执行的程序的需要的参数 arg:占位，通常写应用程序的名字 arg后面的：命令的参数 参数写完写NULL  返回值：成功，不返回。 拉起命令：  结果： 执行成功不会打印per...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/145620770/" title="封装neo4j的持久层和服务层"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2025-02-14</div><div class="info-item-2">封装neo4j的持久层和服务层</div></div><div class="info-2"><div class="info-item-1">原文 目录 持久层 mp 模仿： 1.抽取出通用的接口类 2.创建自定义的repository接口 服务层 mp 模仿： 1.抽取出一个IService通用服务类 2.创建ServiceImpl类实现IService接口 3.自定义的服务接口 4.创建自定义的服务类 工厂模式 为什么可以使用工厂模式 如何使用工厂模式 枚举类 工厂类 第一种方式：使用switch方式来判断要返回哪一种服务类型 第二种：通过反射来判断 使用工厂模式  这里我来分享以下参考mybatis-plus的格式来封装 neo4j 的持久层，和设计出一个服务层 持久层 mp 这里我们先看以下mp持久层的是如何操作的  可以发现mp抽取出了一个通用的BaseMapper接口，并使用泛型T代指对实体类对象的统一操作  12345678public interface BaseMapper&lt;T&gt; extends Mapper&lt;T&gt; &#123;    int insert(T entity);     int deleteById(Serializable id);     int delet...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/136328546/" title="Linux中如何在创建子线程的时候设置为分离属性"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-02-27</div><div class="info-item-2">Linux中如何在创建子线程的时候设置为分离属性</div></div><div class="info-2"><div class="info-item-1">原文 123456789101112131415161718192021222324252627282930313233343536373839#include&lt;stdio.h&gt;#include&lt;stdlib.h&gt;#include&lt;string.h&gt;#include&lt;sys/types.h&gt;#include&lt;unistd.h&gt;#include &lt;pthread.h&gt;void *mythread(void *arg)&#123;	printf(&quot;id==[%ld]\n&quot;,pthread_self());&#125;int main()&#123;//定义pthread_attr_t类型的变量	pthread_attr_t attr;//初始化attr变量	pthread_attr_init(&amp;attr);//设置attr为分离属性	pthread_attr_setdetachstate(&amp;attr,PTHREAD_CREATE_DETACHED);	//int pthread...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/142216030/" title="线程池"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-09-14</div><div class="info-item-2">线程池</div></div><div class="info-2"><div class="info-item-1">原文 123456789101112131415161718192021222324252627282930313233343536//把编码信息分组进行查询，不然请求url过长，会出现错误       //使用google的guava包       Lists.partition(allCodes,15).forEach(codes-&gt;&#123;//15个股票编码为一组           //TODO:使用RestTemplate发送请求，获取个股的JS格式信息           //设置url           String url=stockInfoConfig.getMarketUrl()+String.join(&quot;,&quot;,codes);          /* //设置请求头           HttpHeaders headers = new HttpHeaders();           //必须填写，否则数据采集不到           headers.add(&quot;Referer&quot;,&quot;https://...</div></div></div></a><a class="pagination-related" href="/csdn-blog/posts/143022887/" title="es索引库操作和使用RestHignLevelClient客户端操作es"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2024-10-17</div><div class="info-item-2">es索引库操作和使用RestHignLevelClient客户端操作es</div></div><div class="info-2"><div class="info-item-1">原文 目录 es索引库操作 mapping映射操作 索引库的CURD操作 1.创建索引库和映射 ​编辑 2.查询索引库 3.删除索引库 4.修改索引库 5.总结 文档的CURD操作 1.新增文档 2.查询文档 3.删除文档 4.修改文档 全量修改 增量修改 5.总结 RestAPI 使用API例子 需要的数据库表结构 分析这个数据表的结构，然后构建索引库和mapping 索引库结构说明： 初始化RestClient 1.导入es的RestHighLevelClient依赖： 2.因为SpringBoot默认的ES版本是7.6.2，所以我们需要覆盖默认的ES版本，换成自己的es版本： 3.初始化RestHighLevelClient，即维护一个bean到IoC容器 使用RestHighLevelClient构建索引库及其mapping 1.构建json数据常量 2.创建索引库 3.测试是否构建成功 使用RestHighLevelClient查询索引库和删除索引库 总结 RestClient操作文档 新增文档 构建索引库实体类 因此，我们需要定义一个新的类型，与索引库结构吻合： 新增...</div></div></div></a></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/csdn-blog/media/github-avatar.png" onerror="this.onerror=null;this.src='/csdn-blog/img/friend_404.gif'" alt="avatar"/></div><div class="author-info-name">落落落sss</div><div class="author-info-description">Java 后端、Linux 与 AI 的学习记录</div><div class="site-data"><a href="/csdn-blog/archives/"><div class="headline">文章</div><div class="length-num">185</div></a><a href="/csdn-blog/tags/"><div class="headline">标签</div><div class="length-num">2</div></a><a href="/csdn-blog/categories/"><div class="headline">分类</div><div class="length-num">6</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://blog.csdn.net/luosuss"><i class="fas fa-arrow-up-right-from-square"></i><span>CSDN 博客</span></a></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%BF%E7%94%A8stock-job%E5%B7%A5%E7%A8%8B%E9%87%87%E9%9B%86%E5%88%B0%E5%9B%BD%E5%86%85%E5%A4%A7%E7%9B%98%E7%9A%84%E6%9C%80%E6%96%B0%E4%BA%A4%E6%98%93%E6%97%B6%E9%97%B4%E7%9A%84%E4%BF%A1%E6%81%AF%E5%B9%B6%E6%8F%92%E5%85%A5%E6%95%B0%E6%8D%AE%E5%BA%93%EF%BC%8C%E4%BD%BF%E7%94%A8rabbitmq%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF"><span class="toc-text">使用stock_job工程采集到国内大盘的最新交易时间的信息并插入数据库，使用rabbitmq发送消息</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%AF%BC%E5%85%A5%E4%BE%9D%E8%B5%96"><span class="toc-text">1.导入依赖</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%BC%96%E5%86%99yml%E6%96%87%E4%BB%B6%EF%BC%8C%E9%85%8D%E7%BD%AE%E8%BF%9E%E6%8E%A5rabbitmq%E7%9A%84%E4%BF%A1%E6%81%AF"><span class="toc-text">2.编写yml文件，配置连接rabbitmq的信息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E7%BC%96%E5%86%99mq%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%8C%E7%94%9F%E6%88%90%E4%BA%A4%E6%8D%A2%E6%9C%BA%EF%BC%8C%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97%EF%BC%8C%E5%B9%B6%E5%B0%86%E4%BB%96%E4%BB%AC%E7%BB%91%E5%AE%9A"><span class="toc-text">3.编写mq的配置类，生成交换机，消息队列，并将他们绑定</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E9%87%87%E9%9B%86%E6%9C%80%E6%96%B0%E5%88%B0%E6%9C%80%E6%96%B0%E7%9A%84%E5%9B%BD%E5%86%85%E5%A4%A7%E7%9B%98%E6%95%B0%E6%8D%AE%E4%BF%A1%E6%81%AF%EF%BC%8C%E5%B9%B6%E6%8F%92%E5%85%A5%E5%88%B0%E6%95%B0%E6%8D%AE%E6%97%B6%E6%97%B6%EF%BC%8C%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF"><span class="toc-text">4.采集最新到最新的国内大盘数据信息，并插入到数据时时，发送消息</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-%E6%9F%A5%E7%9C%8B%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97%E6%98%AF%E5%90%A6%E5%AD%98%E5%9C%A8%E6%B6%88%E6%81%AF"><span class="toc-text">5.查看消息队列是否存在消息</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8stock-backend%E5%B7%A5%E7%A8%8B%E4%B8%AD%E5%AE%9A%E4%B9%89%E6%B6%88%E6%81%AF%E7%9B%91%E5%90%AC%E7%B1%BB%EF%BC%8C%E5%B9%B6%E9%85%8D%E7%BD%AE%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98"><span class="toc-text">在stock_backend工程中定义消息监听类，并配置本地缓存</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#1-%E5%AF%BC%E5%85%A5mq%E4%BE%9D%E8%B5%96%E5%92%8C-caffeine"><span class="toc-text">1.导入mq依赖和 caffeine</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#2-%E7%BC%96%E5%86%99yml%E6%96%87%E4%BB%B6"><span class="toc-text">2.编写yml文件</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#3-%E7%BC%96%E5%86%99caffeine%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB%EF%BC%8C%E5%92%8Cmq%E7%9A%84%E9%85%8D%E7%BD%AE%E7%B1%BB"><span class="toc-text">3.编写caffeine的配置类，和mq的配置类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#4-%E7%BC%96%E5%86%99%E6%B6%88%E6%81%AF%E7%9B%91%E5%90%AC%E7%B1%BB"><span class="toc-text">4.编写消息监听类</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#5-stockService-getInnerMarket-%E6%96%B9%E6%B3%95"><span class="toc-text">5. stockService.getInnerMarket()方法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#6-debug-%E5%90%AF%E5%8A%A8SpringBoot%E5%BC%95%E5%AF%BC%E7%B1%BB"><span class="toc-text">6. debug 启动SpringBoot引导类</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E5%8A%A8%E8%B7%B3%E5%88%B0%E6%B6%88%E6%81%AF%E7%9B%91%E5%90%AC%E7%B1%BB"><span class="toc-text">自动跳到消息监听类</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B8%85%E7%A9%BA%E7%BC%93%E5%AD%98%EF%BC%8C%E7%84%B6%E5%90%8E%E8%B0%83%E7%94%A8mapper%E6%96%B9%E6%B3%95%E9%87%8D%E6%96%B0%E5%90%91%E6%95%B0%E6%8D%AE%E5%BA%93%E6%9F%A5%E8%AF%A2%E6%9C%80%E6%96%B0%E7%9A%84%E5%9B%BD%E5%86%85%E5%A4%A7%E7%9B%98%E6%95%B0%E6%8D%AE%EF%BC%8C%E5%86%8D%E9%87%8D%E6%96%B0%E4%BF%9D%E5%AD%98%E5%88%B0%E6%9C%AC%E5%9C%B0%E7%BC%93%E5%AD%98%E4%B8%AD"><span class="toc-text">清空缓存，然后调用mapper方法重新向数据库查询最新的国内大盘数据，再重新保存到本地缓存中</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%9F%A5%E7%9C%8BcaffeineCache%E6%88%90%E5%91%98%E5%8F%98%E9%87%8F%E7%9A%84%E5%80%BC"><span class="toc-text"> 查看caffeineCache成员变量的值</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%88%90%E5%8A%9F%E7%BC%93%E5%AD%98key%E4%B8%BAinnerMarketInfosKey"><span class="toc-text">成功缓存key为innerMarketInfosKey</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%9A%84%E6%95%B0%E6%8D%AE"><span class="toc-text">的数据</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-03/" title="Netty 第三课 · Netty 入门">Netty 第三课 · Netty 入门</a><time datetime="2026-12-26T08:00:03.000Z" title="发表于 2026-12-26 16:00:03">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-02/" title="Netty 第二课 · Java NIO 网络编程">Netty 第二课 · Java NIO 网络编程</a><time datetime="2026-12-26T08:00:02.000Z" title="发表于 2026-12-26 16:00:02">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/netty-01/" title="Netty 第一课 · Java NIO 基础">Netty 第一课 · Java NIO 基础</a><time datetime="2026-12-26T08:00:01.000Z" title="发表于 2026-12-26 16:00:01">2026-12-26</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/159616668/" title="大规模语言模型预训练全链路深度解析：从语料工程到自回归推断">大规模语言模型预训练全链路深度解析：从语料工程到自回归推断</a><time datetime="2026-03-29T04:00:00.000Z" title="发表于 2026-03-29 12:00:00">2026-03-29</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/csdn-blog/posts/155751921/" title="动态配置中心的搭建">动态配置中心的搭建</a><time datetime="2025-12-09T04:00:00.000Z" title="发表于 2025-12-09 12:00:00">2025-12-09</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 落落落sss</span><span class="framework-info"><span>框架 </span><a target="_blank" rel="noopener" href="https://hexo.io">Hexo 8.1.2</a><span class="footer-separator">|</span><span>主题 </span><a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">Butterfly 5.7.3</a></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="日间和夜间模式切换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/csdn-blog/js/utils.js?v=5.7.3"></script><script src="/csdn-blog/js/main.js?v=5.7.3"></script><div class="js-pjax"><script>(() => {
+  const parseViewBox = viewBox => {
+    if (!viewBox) return null
+    const parts = viewBox.trim().split(/[\s,]+/).map(n => Number(n))
+    if (parts.length !== 4 || parts.some(n => Number.isNaN(n))) return null
+    return parts
+  }
+
+  const getSvgViewBox = svg => {
+    const attr = parseViewBox(svg.getAttribute('viewBox'))
+    if (attr) return attr
+
+    // Fallback: use bbox to build a viewBox
+    try {
+      const bbox = svg.getBBox()
+      if (bbox && bbox.width && bbox.height) return [bbox.x, bbox.y, bbox.width, bbox.height]
+    } catch (e) {
+      // getBBox may fail on some edge cases; ignore
+    }
+
+    const w = Number(svg.getAttribute('width')) || 0
+    const h = Number(svg.getAttribute('height')) || 0
+    if (w > 0 && h > 0) return [0, 0, w, h]
+    return [0, 0, 100, 100]
+  }
+
+  const setSvgViewBox = (svg, vb) => {
+    svg.setAttribute('viewBox', `${vb[0]} ${vb[1]} ${vb[2]} ${vb[3]}`)
+  }
+
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v))
+
+  const openSvgInNewTab = ({ source, initViewBox }) => {
+    const getClonedSvg = () => {
+      if (typeof source === 'string') {
+        const template = document.createElement('template')
+        template.innerHTML = source.trim()
+        const svg = template.content.querySelector('svg')
+        return svg ? svg.cloneNode(true) : null
+      }
+      if (source && typeof source.cloneNode === 'function') {
+        return source.cloneNode(true)
+      }
+      return null
+    }
+
+    const clone = getClonedSvg()
+    if (!clone) return
+    if (initViewBox && initViewBox.length === 4) {
+      clone.setAttribute('viewBox', initViewBox.join(' '))
+    }
+    if (!clone.getAttribute('xmlns')) clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg')
+    if (!clone.getAttribute('xmlns:xlink') && clone.innerHTML.includes('xlink:')) {
+      clone.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink')
+    }
+    // inject background to match current theme
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+    const bg = getComputedStyle(document.body).backgroundColor || (isDark ? '#1e1e1e' : '#ffffff')
+    if (!clone.style.background) clone.style.background = bg
+
+    const serializer = new XMLSerializer()
+    const svgSource = serializer.serializeToString(clone)
+    const htmlSource = `<!doctype html><html><head><meta charset="utf-8" />
+      <style>
+        html, body { width: 100%; height: 100%; margin: 0; display: flex; align-items: center; justify-content: center; background: ${bg}; }
+        svg { max-width: 100%; max-height: 100%; height: auto; width: auto; }
+      </style>
+      </head><body>${svgSource}<\/body><\/html>`
+    const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    window.open(url, '_blank', 'noopener')
+
+    setTimeout(() => URL.revokeObjectURL(url), 5000)
+  }
+
+  const attachMermaidViewerButton = wrap => {
+    let btn = wrap.querySelector('.mermaid-open-btn')
+    if (!btn) {
+      btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'mermaid-open-btn'
+      wrap.appendChild(btn)
+    }
+
+    btn.innerHTML = '<i class="fa fa-search fa-fw" aria-hidden="true"></i>'
+
+    if (!btn.__mermaidViewerBound) {
+      btn.addEventListener('click', e => {
+        e.preventDefault()
+        e.stopPropagation()
+        const svg = wrap.__mermaidOriginalSvg || wrap.querySelector('svg')
+        if (!svg) return
+        const initViewBox = wrap.__mermaidInitViewBox
+        openSvgInNewTab({ source: svg, initViewBox })
+      })
+      btn.__mermaidViewerBound = true
+    }
+  }
+
+  // Zoom around a point (px, py) in the SVG viewport (in viewBox coordinates)
+  const zoomAtPoint = (vb, factor, px, py) => {
+    const w = vb[2] * factor
+    const h = vb[3] * factor
+    const nx = px - (px - vb[0]) * factor
+    const ny = py - (py - vb[1]) * factor
+    return [nx, ny, w, h]
+  }
+
+  const initMermaidGestures = wrap => {
+    // Clean up previous event listeners and pending frames
+    if (wrap.__mermaidAbortController) {
+      wrap.__mermaidAbortController.abort()
+      if (wrap.__mermaidRafId) cancelAnimationFrame(wrap.__mermaidRafId)
+    }
+    const ac = new AbortController()
+    wrap.__mermaidAbortController = ac
+    const svg = wrap.querySelector('svg')
+    if (!svg) return
+
+    // Ensure viewBox exists so gestures always work
+    const initVb = getSvgViewBox(svg)
+    wrap.__mermaidInitViewBox = initVb
+    wrap.__mermaidCurViewBox = initVb.slice()
+    setSvgViewBox(svg, initVb)
+    // Disable default gestures to prevent scroll chaining and pinch-zoom penetration in Chrome
+    svg.style.touchAction = 'none'
+
+    // Cache BoundingClientRect, throttled on scroll to reduce reflow
+    let cachedRect = svg.getBoundingClientRect()
+    let rectDirty = false
+    const markRectDirty = () => { rectDirty = true }
+    window.addEventListener('resize', markRectDirty, { signal: ac.signal })
+    window.addEventListener('scroll', markRectDirty, { signal: ac.signal, capture: true })
+    const getRect = () => {
+      if (rectDirty) {
+        cachedRect = svg.getBoundingClientRect()
+        rectDirty = false
+      }
+      return cachedRect
+    }
+
+    // Precompute clamp bounds from initial viewBox
+    const minW = initVb[2] * 0.1
+    const maxW = initVb[2] * 10
+    const minH = initVb[3] * 0.1
+    const maxH = initVb[3] * 10
+    const clampVb = vb => {
+      const out = vb.slice()
+      out[2] = clamp(out[2], minW, maxW)
+      out[3] = clamp(out[3], minH, maxH)
+      return out
+    }
+
+    // Throttle DOM updates using requestAnimationFrame
+    let pendingVb = null
+    let rafId = null
+    const applyVb = () => {
+      if (pendingVb) {
+        wrap.__mermaidCurViewBox = pendingVb
+        setSvgViewBox(svg, pendingVb)
+        pendingVb = null
+      }
+      rafId = null
+      wrap.__mermaidRafId = null
+    }
+    const setCurVb = vb => {
+      pendingVb = clampVb(vb)
+      if (!rafId) {
+        rafId = requestAnimationFrame(applyVb)
+        wrap.__mermaidRafId = rafId
+      }
+    }
+
+    const state = {
+      pointers: new Map(),
+      startVb: null,
+      startDist: 0,
+      lastPointerX: 0,
+      lastPointerY: 0
+    }
+
+    const onPointerDown = e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return
+      svg.setPointerCapture(e.pointerId)
+      const curVb = wrap.__mermaidCurViewBox
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      if (state.pointers.size === 1) {
+        state.startVb = curVb.slice()
+        state.lastPointerX = e.clientX
+        state.lastPointerY = e.clientY
+      } else if (state.pointers.size === 2) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        state.startDist = Math.hypot(dx, dy)
+        state.startVb = curVb.slice()
+      }
+    }
+
+    const onPointerMove = e => {
+      if (!state.pointers.has(e.pointerId)) return
+      state.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      if (state.pointers.size === 1 && state.startVb) {
+        const p = state.pointers.values().next().value
+        const dxClient = p.x - state.lastPointerX
+        const dyClient = p.y - state.lastPointerY
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+        const dx = dxClient * (curVb[2] / rect.width)
+        const dy = dyClient * (curVb[3] / rect.height)
+        setCurVb([curVb[0] - dx, curVb[1] - dy, curVb[2], curVb[3]])
+        return
+      }
+      if (state.pointers.size === 2 && state.startVb && state.startDist > 0) {
+        const pts = [...state.pointers.values()]
+        const dx = pts[0].x - pts[1].x
+        const dy = pts[0].y - pts[1].y
+        const dist = Math.hypot(dx, dy)
+        if (!dist) return
+        const factor = state.startDist / dist
+        const cx = (pts[0].x + pts[1].x) / 2
+        const cy = (pts[0].y + pts[1].y) / 2
+        const px = curVb[0] + (cx - rect.left) * (curVb[2] / rect.width)
+        const py = curVb[1] + (cy - rect.top) * (curVb[3] / rect.height)
+        setCurVb(zoomAtPoint(state.startVb, factor, px, py))
+      }
+    }
+
+    const onPointerUpOrCancel = e => {
+      // Release PointerCapture to avoid event capture anomalies
+      if (svg.hasPointerCapture && svg.hasPointerCapture(e.pointerId)) {
+        svg.releasePointerCapture(e.pointerId)
+      }
+      state.pointers.delete(e.pointerId)
+      if (state.pointers.size === 0) {
+        state.startVb = null
+        state.startDist = 0
+      } else if (state.pointers.size === 1) {
+        const p = state.pointers.values().next().value
+        state.lastPointerX = p.x
+        state.lastPointerY = p.y
+      }
+    }
+
+    const onWheel = e => {
+      // Prevent event bubbling from triggering external scroll
+      e.preventDefault()
+      e.stopPropagation()
+      // Normalize deltaY across deltaMode (Chrome uses pixels, Safari uses lines)
+      let delta = e.deltaY
+      if (e.deltaMode === 1) delta *= 16
+      else if (e.deltaMode === 2) delta *= 400
+
+      // Continuous zoom factor: smoother than fixed 1.1/0.9 steps
+      const zoomFactor = Math.pow(1.001, delta)
+
+      const curVb = wrap.__mermaidCurViewBox
+      const rect = getRect()
+      const px = curVb[0] + (e.clientX - rect.left) * (curVb[2] / rect.width)
+      const py = curVb[1] + (e.clientY - rect.top) * (curVb[3] / rect.height)
+      setCurVb(zoomAtPoint(curVb, zoomFactor, px, py))
+    }
+
+    const onDblClick = () => {
+      const init = wrap.__mermaidInitViewBox
+      if (init) setCurVb(init)
+    }
+
+    svg.addEventListener('pointerdown', onPointerDown, { signal: ac.signal })
+    svg.addEventListener('pointermove', onPointerMove, { signal: ac.signal })
+    svg.addEventListener('pointerup', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('pointercancel', onPointerUpOrCancel, { signal: ac.signal })
+    svg.addEventListener('wheel', onWheel, { passive: false, signal: ac.signal })
+    svg.addEventListener('dblclick', onDblClick, { signal: ac.signal })
+  }
+
+  const runMermaid = ele => {
+    window.loadMermaid = true
+    const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default'
+    ele.forEach((item, index) => {
+      const mermaidSrc = item.firstElementChild
+      // Clean up event listeners and stale content before re-rendering
+      if (item.__mermaidAbortController) {
+        item.__mermaidAbortController.abort()
+      }
+      const oldSvg = item.querySelector('svg')
+      if (oldSvg) oldSvg.remove()
+      const oldError = item.querySelector('.mermaid-error')
+      if (oldError) oldError.remove()
+      let config = {}
+      try {
+        config = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}
+      } catch (e) {
+        console.warn('[mermaid] failed to parse dataset.config:', e)
+      }
+      if (!config.theme) {
+        config.theme = theme
+      }
+      const mermaidThemeConfig = `%%{init: ${JSON.stringify(config)}}%%\n`
+      const mermaidID = `mermaid-${index}`
+      const mermaidDefinition = mermaidThemeConfig + mermaidSrc.textContent
+
+      const renderMermaid = svg => {
+        mermaidSrc.insertAdjacentHTML('afterend', svg)
+        if (true) initMermaidGestures(item)
+        item.__mermaidOriginalSvg = svg
+        if (true) attachMermaidViewerButton(item)
+      }
+
+      const handleError = err => {
+        console.error(`[mermaid] render failed for block #${index}:`, err)
+        const errorEl = document.createElement('div')
+        errorEl.className = 'mermaid-error'
+        errorEl.textContent = `Mermaid render error: ${err.message || err}`
+        mermaidSrc.insertAdjacentElement('afterend', errorEl)
+      }
+
+      try {
+        const renderFn = mermaid.render(mermaidID, mermaidDefinition)
+        // mermaid v9 and v10 compatibility
+        if (typeof renderFn === 'string') {
+          renderMermaid(renderFn)
+        } else {
+          renderFn.then(({ svg }) => renderMermaid(svg)).catch(handleError)
+        }
+      } catch (err) {
+        handleError(err)
+      }
+    })
+  }
+
+  const codeToMermaid = $article => {
+    const codeMermaidEle = $article.querySelectorAll('pre > code.mermaid')
+    if (codeMermaidEle.length === 0) return
+
+    codeMermaidEle.forEach(ele => {
+      const preEle = document.createElement('pre')
+      preEle.className = 'mermaid-src'
+      preEle.hidden = true
+      preEle.textContent = ele.textContent
+      const newEle = document.createElement('div')
+      newEle.className = 'mermaid-wrap'
+      newEle.appendChild(preEle)
+      ele.parentNode.replaceWith(newEle)
+    })
+  }
+
+  const loadMermaid = () => {
+    const $article = document.getElementById('article-container')
+    if (!$article) return
+
+    if (true) codeToMermaid($article)
+    const $mermaid = $article.querySelectorAll('.mermaid-wrap')
+    if ($mermaid.length === 0) return
+
+    const runMermaidFn = () => runMermaid($mermaid)
+    btf.addGlobalFn('themeChange', runMermaidFn, 'mermaid')
+    window.loadMermaid ? runMermaidFn() : btf.getScript('https://cdn.jsdelivr.net/npm/mermaid@12.4.0/dist/mermaid.min.js').then(runMermaidFn)
+  }
+
+  btf.addGlobalFn('encrypt', loadMermaid, 'mermaid')
+  window.pjax ? loadMermaid() : document.addEventListener('DOMContentLoaded', loadMermaid)
+})()</script></div><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索文章" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/csdn-blog/js/search/local-search.js?v=5.7.3"></script></div></div></body></html>
