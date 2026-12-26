@@ -39,7 +39,7 @@ aside:
       text: CSDN 博客
       link: https://blog.csdn.net/luosuss
 avatar:
-  img: /media/avatar.png
+  img: /media/github-avatar.png
   effect: false
 post_copyright:
   enable: false
