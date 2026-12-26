@@ -1,0 +1,57 @@
+menu:
+  首页: / || fas fa-house
+  时间轴: /archives/ || fas fa-clock
+  分类: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
+  关于: /about/ || fas fa-circle-info
+  CSDN: https://blog.csdn.net/luosuss || fas fa-arrow-up-right-from-square
+search:
+  use: local_search
+  local_search:
+    preload: false
+    top_n_per_article: 1
+index_img: 'linear-gradient(125deg, #153a38 0%, #075b53 62%, #0c6d68 100%)'
+index_top_img_height: 330px
+index_site_info_top: 40%
+subtitle:
+  enable: true
+  effect: false
+  source: false
+  sub:
+    - Java 后端、Linux 与 AI 的学习记录
+default_top_img: false
+archive_img: false
+disable_top_img: false
+cover:
+  index_enable: false
+  aside_enable: false
+  archives_enable: false
+aside:
+  enable: true
+  card_announcement:
+    enable: false
+  card_author:
+    enable: true
+    description: Java 后端、Linux 与 AI 的学习记录
+    button:
+      enable: true
+      icon: fas fa-arrow-up-right-from-square
+      text: CSDN 博客
+      link: https://blog.csdn.net/luosuss
+avatar:
+  img: /media/avatar.png
+  effect: false
+post_copyright:
+  enable: false
+toc:
+  post: true
+  page: false
+  number: false
+theme_color:
+  enable: true
+  main: '#076f68'
+  button_hover: '#064e49'
+  text_selection: '#c7efe8'
+inject:
+  head:
+    - '<link rel="stylesheet" href="/css/archive.css">'
