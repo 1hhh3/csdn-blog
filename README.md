@@ -2,7 +2,7 @@
 
 归档了我在 CSDN 写的 Java、Linux、数据库、后端工程和 AI 技术文章。
 
-[![在线博客 · GitHub Pages](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E5%8D%9A%E5%AE%A2-GitHub%20Pages-0f766e?style=flat-square)](https://1hhh3.github.io/csdn-blog/) [![CSDN · 落落落sss](https://img.shields.io/badge/CSDN-%E8%90%BD%E8%90%BD%E8%90%BDsss-c43c2c?style=flat-square)](https://blog.csdn.net/luosuss)
+[![在线博客 · GitHub Pages](.github/readme/pages.png)](https://1hhh3.github.io/csdn-blog/) [![CSDN · 落落落sss](.github/readme/csdn.png)](https://blog.csdn.net/luosuss)
 
 [时间轴](https://1hhh3.github.io/csdn-blog/archives/) · [全部分类](https://1hhh3.github.io/csdn-blog/categories/)
 
@@ -27,12 +27,12 @@
 
 ## 🏷️ 按分类浏览
 
-[![Linux 与网络编程 · 56 篇](https://img.shields.io/badge/Linux%20%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B-56%20%E7%AF%87-0f766e?style=flat-square)](https://1hhh3.github.io/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/)
-[![编程与工具 · 35 篇](https://img.shields.io/badge/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7-35%20%E7%AF%87-5262a8?style=flat-square)](https://1hhh3.github.io/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/)
-[![数据库与缓存 · 32 篇](https://img.shields.io/badge/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98-32%20%E7%AF%87-1769aa?style=flat-square)](https://1hhh3.github.io/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/)
-[![Java · 31 篇](https://img.shields.io/badge/Java-31%20%E7%AF%87-b45d14?style=flat-square)](https://1hhh3.github.io/csdn-blog/categories/Java/)
-[![后端工程 · 26 篇](https://img.shields.io/badge/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B-26%20%E7%AF%87-8053a8?style=flat-square)](https://1hhh3.github.io/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/)
-[![AI · 2 篇](https://img.shields.io/badge/AI-2%20%E7%AF%87-b23969?style=flat-square)](https://1hhh3.github.io/csdn-blog/categories/AI/)
+[![Linux 与网络编程 · 56 篇](.github/readme/linux.png)](https://1hhh3.github.io/csdn-blog/categories/Linux-%E4%B8%8E%E7%BD%91%E7%BB%9C%E7%BC%96%E7%A8%8B/)
+[![编程与工具 · 35 篇](.github/readme/tools.png)](https://1hhh3.github.io/csdn-blog/categories/%E7%BC%96%E7%A8%8B%E4%B8%8E%E5%B7%A5%E5%85%B7/)
+[![数据库与缓存 · 32 篇](.github/readme/data.png)](https://1hhh3.github.io/csdn-blog/categories/%E6%95%B0%E6%8D%AE%E5%BA%93%E4%B8%8E%E7%BC%93%E5%AD%98/)
+[![Java · 31 篇](.github/readme/java.png)](https://1hhh3.github.io/csdn-blog/categories/Java/)
+[![后端工程 · 26 篇](.github/readme/backend.png)](https://1hhh3.github.io/csdn-blog/categories/%E5%90%8E%E7%AB%AF%E5%B7%A5%E7%A8%8B/)
+[![AI · 2 篇](.github/readme/ai.png)](https://1hhh3.github.io/csdn-blog/categories/AI/)
 
 ## 🔥 阅读量前 10 篇
 
