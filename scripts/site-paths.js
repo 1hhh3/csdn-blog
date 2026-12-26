@@ -5,7 +5,7 @@ hexo.extend.filter.register('after_render:html', (html) => {
   if (root === '/') return html;
 
   return html.replace(
-    /\b(src|href)="\/(media\/csdn\/|posts\/|css\/archive\.css")/g,
+    /\b(src|href)="\/(media\/(?:csdn|netty)\/|posts\/|css\/archive\.css")/g,
     (_, attribute, path) => `${attribute}="${root}${path}`
   );
 });
